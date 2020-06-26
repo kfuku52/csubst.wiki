@@ -17,9 +17,10 @@ branch_id_1 | branch_id_2 | Sany2any | Sspe2any | Sany2spe | Sspe2spe | Nany2any
 - **Sany2any** to **Nspe2spe**: Number of combinatorial substitutions.
   - **S/N**: **S** for synonymous substitutions and **N** for nonsynonymous substitutions.
   - **any/spe/dif**: Substitutions from/to **any** codons, **spe**cific codons, or **dif**ferent codons among **branch_id_N**.
-  - *any2any is so-called "paired substitutions", which can be further categorized into "convergent substitutions" (*any2spe) and "divergent substitutions" (*any2dif).
   - e.g., Nany2spe means the number of substitutions from any **anc**estral codons to(**2**) the **spe**cific codons, namely, convergent nonsynonymous substitutions.
+  - *any2any is so-called "paired substitutions", which can be further categorized into "convergent substitutions" (*any2spe) and "divergent substitutions" (*any2dif).
   - Number of divergent nonsynonymous substitutions (Nany2dif) can be calculated by Nany2any - Nany2spe.
+  - *spe2spe is strictly parallel substitutions.
 - **dist_node_num**:
 - **dist_bl**:
 - **S_sub_***:
