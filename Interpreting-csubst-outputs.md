@@ -21,20 +21,20 @@ branch_id_1 | branch_id_2 | Sany2any | Sspe2any | Sany2spe | Sspe2spe | Nany2any
   - *any2any is so-called "paired substitutions", which can be further categorized into "convergent substitutions" (*any2spe) and "divergent substitutions" (*any2dif).
   - Number of divergent nonsynonymous substitutions (Nany2dif) can be calculated by Nany2any - Nany2spe.
   - *spe2spe is strictly parallel substitutions.
-- **dist_node_num**:
-- **dist_bl**:
-- **S_sub_***:
-- **N_sub_***:
-- **S_sub_pattern_id**:
-- **N_sub_pattern_id**:
-- **ENany2any** to **ESany2dif**:
-- **omega_any2any**:
-- **omega_any2spe**:
-- **omega_any2dif**:
-- **NCoD**:
-- **SCoD**:
-- **NCoDoSCoD**:
-- **S_linreg_residual**:
+- **dist_node_num**: Number of nodes between branches. When combinations of 3+ branches are analyzed, the maximum of pairwise distances is reported.
+- **dist_bl**: Total branch length between branches. When combinations of 3+ branches are analyzed, the maximum of pairwise distances is reported.
+- **S_sub_***: Number of synonymous substitutions in branches (not combinatorial substitutions).
+- **N_sub_***: Number of nonsynonymous substitutions in branches (not combinatorial substitutions).
+- **S_sub_pattern_id**: (future deprecation)
+- **N_sub_pattern_id**: (future deprecation)
+- **ENany2any** to **ESany2dif**: Expected numbers of combinatorial substitutions. These values vary depending on --omega_method and --asrv.
+- **omega_any2any**: omega values for paired substitutions
+- **omega_any2spe**: omega values for convergent substitutions
+- **omega_any2dif**: omega values for divergent substitutions
+- **NCoD**: So-called Convergence/Divergence (or C/D) values. See [this paper](https://academic.oup.com/mbe/article/32/6/1373/1072360) for example.
+- **SCoD**: C/D for synonymous substitutions
+- **NCoDoSCoD**: NCoD/SCoD
+- **S_linreg_residual**: 
 - **N_linreg_residual**:
 - **fg_branch_num**:
 - **is_foreground**:
