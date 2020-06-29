@@ -77,7 +77,8 @@ arity | elapsed_sec | fg_conc_factor | fg_median_dist_bl | fg_median_dist_node_n
 
 - **arity**: Arity of the branch combinations. It is 2 for a pairwise comparison, and 3 for analysis of 3 branches.
 - **elapsed_sec**: How many seconds it took for computation
-- **fg_conc_factor**: The concentration factor of foreground branch combinations calculated by: 
+- **fg_conc_factor**: The concentration factor of foreground branch combinations calculated by:
+![image](https://user-images.githubusercontent.com/19270515/86013248-3ab64e00-ba1f-11ea-8ac9-8e4fa161039a.png)
 - **fg_median_dist_bl**: Median branch distance among foreground branch combinations
 - **fg_median_dist_node_num**: Median node number distance among foreground branch combinations
 - **min_stat**: The threshold of **target_stat** to drop branch combinations when stepping up to the one-arity-higher analysis
