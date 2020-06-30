@@ -62,8 +62,8 @@ branch_id_1 | branch_id_2 | Sany2any | Sspe2any | Sany2spe | Sspe2spe | Nany2any
 - **NCoD**: So-called Convergence/Divergence (or C/D) values. See [this paper](https://academic.oup.com/mbe/article/32/6/1373/1072360) for example.
 - **SCoD**: C/D for synonymous substitutions
 - **NCoDoSCoD**: NCoD/SCoD
-- **S_linreg_residual**: Residuals of a linear regression (Sany2spe ~ Sany2any) with a zero-fixed intersect.
-- **N_linreg_residual**: Residuals of a linear regression (Nany2spe ~ Nany2any) with a zero-fixed intersect. Similar linear regressions can be seen in some papers [1](https://www.pnas.org/content/106/22/8986),[2](https://www.nature.com/articles/s41559-016-0059). [This paper](https://www.nature.com/articles/s41559-020-1209-3) uses the residuals to detect excess convergence.
+- **S_linreg_residual**: Residuals of a linear regression (Sany2spe ~ Sany2any) with no intersect (b=0).
+- **N_linreg_residual**: Residuals of a linear regression (Nany2spe ~ Nany2any) with no intersect (b=0). Similar linear regressions can be seen in some papers [1](https://www.pnas.org/content/106/22/8986),[2](https://www.nature.com/articles/s41559-016-0059). [This paper](https://www.nature.com/articles/s41559-020-1209-3) uses the residuals to detect excess convergence.
 - **fg_branch_num**: Number of foreground branches in branch combinations. If --foreground is not set, all branches are treated as foreground.
 - **is_foreground**: Whether branch combinations are foreground or not. Please note that some branch combinations are not foreground even if all branches are foreground members. This is due to some parameters, such as --fg_exclude_wg.
 
@@ -75,7 +75,7 @@ arity | elapsed_sec | fg_conc_factor | fg_median_dist_bl | fg_median_dist_node_n
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 2 | 186 | 0 | 2.65842037 | 13.5 | 0 | foreground | 7332 | 0 | 0 | 7332 | Nany2spe
 
-- **arity**: Arity of the branch combinations. It is 2 for a pairwise comparison, and 3 for analysis of 3 branches.
+- **arity**: Arity of the branch combinations. It is 2 for pairwise comparison, and 3 for analysis of 3 branches.
 - **elapsed_sec**: How many seconds it took for computation
 - **fg_conc_factor**: The concentration factor of foreground branch combinations calculated by:
 ![image](https://user-images.githubusercontent.com/19270515/86013248-3ab64e00-ba1f-11ea-8ac9-8e4fa161039a.png)
