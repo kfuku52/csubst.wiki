@@ -1,3 +1,4 @@
+## On Terminal
 ```
 csubst dataset --name PGK
 
@@ -34,6 +35,7 @@ csubst site \
 --untrimmed_cds untrimmed_cds.fa
 ```
 
+## On UCSF Chimera
 ```
 # Presets -> Interactive 3 (hydrophobicity surface)
 # Favorites -> Command Line
