@@ -31,3 +31,13 @@ csubst site \
 --ml_anc no \
 --untrimmed_cds untrimmed_cds.fa
 ```
+
+```
+# Presets -> Interactive 3 (hydrophobicity surface)
+# Favorites -> Command Line
+set bg_color white
+color grey
+set silhouette
+# Tools -> Structure Analysis -> Define Attribute -> File name: 
+
+```
