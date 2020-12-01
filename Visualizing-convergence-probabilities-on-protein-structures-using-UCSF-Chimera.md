@@ -29,5 +29,5 @@ csubst site \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51 \
 --ml_anc no \
---untrimmed_cds untrimmed_gene.fa
+--untrimmed_cds untrimmed_cds.fa
 ```
