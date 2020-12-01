@@ -38,6 +38,6 @@ csubst site \
 set bg_color white
 color grey
 set silhouette
-# Tools -> Structure Analysis -> Define Attribute -> File name: 
+# Tools -> Structure Analysis -> Define Attribute -> File name: csubst_site_Homo_sapiens_ENSG00000170950.chimera.txt -> Open
 
 ```
