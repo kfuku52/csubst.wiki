@@ -23,11 +23,11 @@ csubst analyze \
 
 
 csubst site \
---nslots 2 \
+--nslots 4 \
 --codon_table 1 \
 --alignment_file alignment.fa \
 --rooted_tree_file tree.nwk \
---branch_id 2,7 \
+--branch_id 23,51 \
 --ml_anc no \
 --untrimmed_seq untrimmed_gene.fa
 ```
