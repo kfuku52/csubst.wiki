@@ -1,0 +1,32 @@
+```
+iqtree \
+-s alignment.fa \
+-te tree.nwk \
+-m ECMK07+F+R4 \
+--seqtype CODON1 \
+--threads-max 4 \
+--ancestral \
+--rate \
+--redo
+
+# Run csubst analyze
+csubst analyze \
+--alignment_file alignment.fa \
+--rooted_tree_file tree.nwk \
+--codon_table 1 \
+--omega_method rec \
+--foreground foreground.txt \
+--force_exhaustive yes \
+--max_arity 2 \
+--nslots 4
+
+
+csubst site \
+--nslots 2 \
+--codon_table 1 \
+--alignment_file alignment.fa \
+--rooted_tree_file tree.nwk \
+--branch_id 2,7 \
+--ml_anc no \
+--untrimmed_seq untrimmed_gene.fa
+```
