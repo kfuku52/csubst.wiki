@@ -1,4 +1,6 @@
 ```
+csubst dataset --name PGK
+
 iqtree \
 -s alignment.fa \
 -te tree.nwk \
