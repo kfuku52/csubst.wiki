@@ -16,6 +16,7 @@ csubst analyze \
 --codon_table 1 \
 --omega_method rec \
 --foreground foreground.txt \
+--fg_stem_only yes \
 --force_exhaustive yes \
 --max_arity 2 \
 --nslots 4
