@@ -8,7 +8,7 @@
 [Interpreting csubst outputs](https://github.com/kfuku52/csubst/wiki/Interpreting-csubst-outputs)
 
 
-## Analysis
+## Advanced analysis
 
 [Simulating molecular convergence](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence)
 
