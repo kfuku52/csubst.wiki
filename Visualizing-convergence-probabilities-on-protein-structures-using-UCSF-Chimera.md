@@ -1,33 +1,23 @@
 ## On Terminal
 ```
+# Obtain an example dataset
 csubst dataset --name PGK
-
-iqtree \
--s alignment.fa \
--te tree.nwk \
--m ECMK07+F+R4 \
---seqtype CODON1 \
---threads-max 4 \
---ancestral \
---rate \
---redo
 
 # Run csubst analyze
 csubst analyze \
 --alignment_file alignment.fa \
 --rooted_tree_file tree.nwk \
---codon_table 1 \
---omega_method rec \
+--iqtree_model ECMK07+F+R4 \
+--omega_method submodel \
 --foreground foreground.txt \
 --fg_stem_only yes \
 --force_exhaustive yes \
 --max_arity 2 \
---nslots 4
+--threads 4
 
-
+# Run csubst site
 csubst site \
---nslots 4 \
---codon_table 1 \
+--threads 4 \
 --alignment_file alignment.fa \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51 \
