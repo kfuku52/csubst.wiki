@@ -2,7 +2,7 @@
 ```
 # Run csubst simulate
 csubst simulate \
---codon_table 1 \
+--genetic_code 1 \
 --alignment_file alignment.fa \
 --rooted_tree_file tree.nwk \
 --infile_type iqtree \
@@ -16,20 +16,10 @@ csubst simulate \
 --convergent_amino_acids random1 \
 --num_partition 100
 
-# Run IQ-TREE
-iqtree \
--s simulate.fa \
--te tree.nwk \
--m ECMK07 \
---seqtype CODON1 \
---threads-max 4 \
---ancestral \
---rate \
---redo
-
 # Run csubst analyze
 csubst analyze \
---codon_table 1 \
+--genetic_code 1 \
+--iqtree_model ECMK07 \
 --alignment_file simulate.fa \
 --rooted_tree_file tree.nwk \
 --infile_type iqtree \
@@ -38,6 +28,6 @@ csubst analyze \
 --fg_stem_only yes \
 --force_exhaustive yes \
 --asrv each \
---nslots 4
+--threads 4
 
 ```
