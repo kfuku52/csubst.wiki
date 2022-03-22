@@ -10,7 +10,8 @@
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
-[Simulating molecular convergence](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence)
+[Analysis of higher order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 
 [Mapping convergent substitutions on protein structures](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures)
 
+[Simulating molecular convergence](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence)
