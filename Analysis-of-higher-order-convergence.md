@@ -74,5 +74,5 @@ csubst analyze \
 --fg_exclude_wg no \
 --cutoff_stat 'Nany2spe,2.0|omega_any2spe,5.0' \
 --max_arity 10 \
---exhaustive_until 1
+--exhaustive_until 3
 ```
