@@ -36,7 +36,11 @@ The above command will produce some files in the newly created subdirectory `csu
 
 <img width="589" alt="image" src="https://user-images.githubusercontent.com/19270515/159485099-9c60a6d3-4346-4c1b-b8ff-73d2b9b59ac4.png">
 
-`csubst_site.2X15.pymol.pse` is a PyMOL session in which convergent/divergent amino acid substitutions are already mapped.
+`csubst_site.2X15.pymol.pse` is a PyMOL session in which convergent/divergent amino acid substitutions are already mapped. 
+- red: Convergent site with the joint substitution probability greater than `--pymol_min_combinat_prob`.
+- blue: Divergent site with the joint substitution probability greater than `--pymol_min_combinat_prob`.
+- dark gray: Site with substitutions in not all foreground branches (with probability greater than `--pymol_min_single_prob`).
+- light gray: Others
 
 <img width="645" alt="image" src="https://user-images.githubusercontent.com/19270515/159486751-c15977f9-6031-4c16-a307-399af6cfbfc9.png">
 
@@ -93,3 +97,5 @@ Your substitutions go structural. Enjoy!
 
 ![image](https://user-images.githubusercontent.com/19270515/108719802-50cdcd00-7520-11eb-8eae-44243e4e0aa9.png)
 
+## Visualizing higher-order convergence
+Convergence/Divergence in more than two branches can be visualized by simply increasing the number of branches passed to `--branch_id` (e.g., `23,37,51`).
