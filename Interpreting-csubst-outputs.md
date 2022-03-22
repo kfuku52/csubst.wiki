@@ -81,15 +81,18 @@ Summary statistics of **csubst_cb_K.tsv**
 - **arity**: Number of branches in a combination (**K**). K=2 means pairwise comparison, and K=3 for analysis of 3 branches.
 - **elapsed_sec**: How many seconds it took for computation.
 - **cutoff_stat**: Statistic and its value used for the cutoff to generate higher-order branch combinations. This cutoff is not be applied if `--exhaustive_until` is equal to or greater than **K**.
-- **fg_enrichment_factor**: The concentration factor of foreground branch combinations calculated by:
-![image](https://user-images.githubusercontent.com/19270515/86013248-3ab64e00-ba1f-11ea-8ac9-8e4fa161039a.png)
+- **fg_enrichment_factor**: The concentration factor of foreground branch combinations calculated by: `(num_fg_satisfy/num_satisfy) / (num_fg/num_all)`
+  - `num_fg_satisfy`: Number of foreground branch combinations that satisfy **cutoff_stat**.
+  - `num_satisfy`: Number of all branch combinations that satisfy **cutoff_stat**.
+  - `num_fg`: Number of foreground branch combinations.
+  - `num_all`: Number of all branch combinations.
 - **mode**: search mode. 
   - "foreground": Only foreground branch combinations (+ marginal combinations if specified) are examined. 
   - "exhaustive": All possible independent branch combinations are examined.
   - "branch_and_bound": Only K-1 branch combinations that satisfy **cutoff_stat** are used to generate combinations at K.
 - **dSc_calibration**: Y/N. Whether the dS<sub>C</sub> calibration is applied.
 - **num_[all|fg|mf|mg]**: Number of branch combinations in groups of branches.
-- **num_qualified_[all|fg|mf|mg]**: Number of branch combinations that qualify **cutoff_stat**.
+- **num_qualified_[all|fg|mf|mg]**: Number of branch combinations that satisfy **cutoff_stat**.
 - **[median|total]_STAT_[all|fg|mf|mg]**: Median/total of statistics in groups of branches. 
 
 
