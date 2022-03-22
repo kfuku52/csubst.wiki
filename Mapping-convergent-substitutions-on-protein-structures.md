@@ -40,7 +40,15 @@ The above command will produce some files in the newly created subdirectory `csu
 
 <img width="645" alt="image" src="https://user-images.githubusercontent.com/19270515/159486751-c15977f9-6031-4c16-a307-399af6cfbfc9.png">
 
-Site-wise substitution probabilities and other statistics are available in `csubst_site.2X15.tsv`. You should also check `csubst_site.2X15.fa` to make sure that `2X15` is well-aligned with the input sequences.
+Site-wise substitution probabilities and other statistics are available in `csubst_site.2X15.tsv`. 
+| codon_site_alignment | nuc_site_alignment | Sany2any | Sspe2any | Sany2spe | Sspe2spe | Sany2dif | Nany2any | Nspe2any | Nany2spe | Nspe2spe | Nany2dif | gap_rate_all | gap_rate_target | S_sub  | N_sub  | S_sub_23 | S_sub_51 | N_sub_23 | N_sub_51 | cdn_23 | cdn_51 | cdn_23_anc | cdn_51_anc | aa_23 | aa_51 | aa_23_anc | aa_51_anc | aa_23_hydrophobicity | aa_51_hydrophobicity | aa_23_anc_hydrophobicity | aa_51_anc_hydrophobicity | aa_2X15_A | codon_site_2X15_A | codon_site_pdb_2X15_A |
+|----------------------|--------------------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|--------------|-----------------|--------|--------|----------|----------|----------|----------|--------|--------|------------|------------|-------|-------|-----------|-----------|----------------------|----------------------|--------------------------|--------------------------|-----------|-------------------|-----------------------|
+| 1                    | 1                  | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0            | 0               | 0.0001 | 1.0019 | 0.0001   | 0        | 0.9984   | 0        | ATA    | ATG    | ATG        | ATG        | I     | M     | M         | M         | 197                  | 224                  | 224                      | 224                      |           | 0                 | 0                     |
+| 2                    | 4                  | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0            | 0               | 6.468  | 2.013  | 0.0003   | 0.1364   | 0.9955   | 0        | ACT    | TCT    | TCT        | TCT        | T     | S     | S         | S         | 172                  | 155                  | 155                      | 155                      | S         | 1                 | 2                     |
+| 3                    | 7                  | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0            | 0               | 6.279  | 0.0009 | 0.0012   | 0.0003   | 0        | 0        | CTT    | CTT    | CTT        | CTT        | L     | L     | L         | L         | 201                  | 201                  | 201                      | 201                      | L         | 2                 | 3                     |
+
+You should also check `csubst_site.2X15.fa` to make sure that `2X15` is well-aligned with the input sequences.
+<img width="1314" alt="image" src="https://user-images.githubusercontent.com/19270515/159487846-bee5289f-ae0d-41f0-af7b-fbc3b75b5d20.png">
 
 ## Visualization with UCSF Chimera
 
