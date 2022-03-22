@@ -81,7 +81,8 @@ Summary statistics of **csubst_cb_K.tsv**
 - **arity**: Number of branches in a combination (**K**). K=2 means pairwise comparison, and K=3 for analysis of 3 branches.
 - **elapsed_sec**: How many seconds it took for computation.
 - **cutoff_stat**: Statistic and its value used for the cutoff to generate higher-order branch combinations. This cutoff is not be applied if `--exhaustive_until` is equal to or greater than **K**.
-- **fg_enrichment_factor**: The concentration factor of foreground branch combinations calculated by: `(num_fg_satisfy/num_satisfy) / (num_fg/num_all)`
+- **fg_enrichment_factor**: The enrichment factor of foreground branch combinations. This factor shows the over-representation of foreground lineages among all examined combinations.
+  - The factor is calculated by: `(num_fg_satisfy/num_satisfy) / (num_fg/num_all)`
   - `num_fg_satisfy`: Number of foreground branch combinations that satisfy **cutoff_stat**.
   - `num_satisfy`: Number of all branch combinations that satisfy **cutoff_stat**.
   - `num_fg`: Number of foreground branch combinations.
