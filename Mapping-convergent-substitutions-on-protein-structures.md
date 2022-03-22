@@ -1,0 +1,69 @@
+In the analysis of molecular convergence, there is a need to visualize which amino acid site the convergence is occurring at in the 3-dimensional protein structure. To do that, **csubst** can output the convergent substitution probabilities in a file format that can be read directly by [PyMOL](https://pymol.org/2/) or [UCSF Chimera](https://www.rbvi.ucsf.edu/chimera/).
+
+## Preparation
+
+First, `csubst analyze` should be run to identify convergent branch combinations.
+```
+# Obtain an example dataset
+csubst dataset --name PGK
+
+# Run csubst analyze
+csubst analyze \
+--alignment_file alignment.fa \
+--rooted_tree_file tree.nwk \
+--foreground foreground.txt
+```
+The pair of branches 23 and 51 looks interesting as its ω<sub>C</sub><sup>any→spe</sup> (omega_any2spe) is high. Let's visualize the convergent substitutions in this branch pair.
+| branch_id_1 | branch_id_2 | dist_bl | dist_node_num | branch_num_fg | branch_num_mg | is_fg | is_mf | is_mg | omega_any2any | omega_any2dif | omega_any2spe | omega_dif2any | omega_dif2dif | omega_dif2spe | omega_spe2any | omega_spe2dif | omega_spe2spe | dNany2any | dNany2dif | dNany2spe | dNdif2any | dNdif2dif | dNdif2spe | dNspe2any | dNspe2dif | dNspe2spe | dSany2any | dSany2dif | dSany2spe | dSdif2any | dSdif2dif | dSdif2spe | dSspe2any | dSspe2dif | dSspe2spe | NCoD   | SCoD   | N_linreg_residual | S_linreg_residual | N_sub_1 | N_sub_2 | S_sub_1 | S_sub_2 | Nany2any | Nany2dif | Nany2spe | Ndif2any | Ndif2dif | Ndif2spe | Nspe2any | Nspe2dif | Nspe2spe | Sany2any | Sany2dif | Sany2spe | Sdif2any | Sdif2dif | Sdif2spe | Sspe2any | Sspe2dif | Sspe2spe | ENany2any | ENany2dif | ENany2spe | ENdif2any | ENdif2dif | ENdif2spe | ENspe2any | ENspe2dif | ENspe2spe | ESany2any | ESany2dif | ESany2spe | ESdif2any | ESdif2dif | ESdif2spe | ESspe2any | ESspe2dif | ESspe2spe | omega_any2any_nocalib | omega_any2dif_nocalib | omega_any2spe_nocalib | omega_dif2any_nocalib | omega_dif2dif_nocalib | omega_dif2spe_nocalib | omega_spe2any_nocalib | omega_spe2dif_nocalib | omega_spe2spe_nocalib | dSany2any_nocalib | dSany2dif_nocalib | dSany2spe_nocalib | dSdif2any_nocalib | dSdif2dif_nocalib | dSdif2spe_nocalib | dSspe2any_nocalib | dSspe2dif_nocalib | dSspe2spe_nocalib |
+|-------------|-------------|---------|---------------|---------------|---------------|-------|-------|-------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|---------------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|--------|--------|-------------------|-------------------|---------|---------|---------|---------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-----------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|
+| 23          | 51          | 0.6835  | 3             | 2             | 0             | Y     | N     | N     | 1.1187        | 1.1599        | 1.9904        | 0.6689        | 0.655         | 1.1572        | 1.0845        | 1.3671        | 2.045         | 1.3694    | 0.9529    | 3.7597    | 0.6443    | 0.5622    | 2.2102    | 1.5255    | 1.0492    | 3.8577    | 1.224     | 0.8215    | 1.8889    | 0.9632    | 0.8583    | 1.91      | 1.4066    | 0.7674    | 1.8864    | 0.6875 | 1.3919 | 2.1258            | 5.184             | 51.4533 | 26.144  | 94.5347 | 65.7046 | 12.9421  | 7.6695   | 5.2726   | 1.0789   | 0.8945   | 0.1844   | 11.8632  | 6.775    | 5.0882   | 20.2121  | 8.4501   | 11.762   | 6.55     | 5.254    | 1.296    | 13.6621  | 3.196    | 10.4661  | 9.451     | 8.0486    | 1.4024    | 1.6745    | 1.591     | 0.0835    | 7.7766    | 6.4576    | 1.319     | 16.5127   | 10.2859   | 6.2268    | 6.7999    | 6.1214    | 0.6785    | 9.7128    | 4.1645    | 5.5483    | 1.1187                | 1.1599                | 1.9904                | 0.6689                | 0.655                 | 1.1572                | 1.0845                | 1.3671                | 2.045                 | 1.224             | 0.8215            | 1.8889            | 0.9632            | 0.8583            | 1.91              | 1.4066            | 0.7674            | 1.8864            |
+
+## Visualization with PyMOL
+
+`csubst_site.pdf` shows site-wise convergent substitution probabilities with bar charts. All substitutions across the tree are shown in the tracks labeled `in the tree`, whereas the other tracks show specific categories of combinatorial substitutions in the target branch pair (branches 23 and 51).
+![image](https://user-images.githubusercontent.com/19270515/108715133-ba4add00-751a-11eb-9581-d1c5bcd7ddbb.png)
+
+
+## Visualization with UCSF Chimera
+
+### CSUBST
+```
+# Run csubst site
+csubst site \
+--alignment_file alignment.fa \
+--rooted_tree_file tree.nwk \
+--branch_id 23,51 \
+--untrimmed_cds untrimmed_cds.fa
+```
+The above command will produce some files in the newly created subdirectory `csubst_site.branch_id23,51`. `--untrimmed_cds` is necessary to align the numbering of amino acid sites between the input alignment and a complete protein sequence without trimming (which should be identical to the sequence for homology modeling).
+
+### Homology modeling
+
+To visualize the protein structure, a `pdb` file is needed, so let's create one for this protein using [SWISS-MODEL](https://swissmodel.expasy.org/). Start a new modeling project from [here](https://swissmodel.expasy.org/interactive), copy-and-paste the content of `csubst_site_Homo_sapiens_ENSG00000170950.fasta`, and then click the `Build Model` button. It may take a couple of minutes to complete the query. When the modeling is completed, download the project by clicking the `Save Project as Archive (Zip)` button.
+![image](https://user-images.githubusercontent.com/19270515/108716874-ecf5d500-751c-11eb-9f46-9e7468bf1114.png)
+
+### UCSF Chimera
+
+After unzipping the downloaded file, you can find a `pdb` file in `Untitled_Project_YYYY-MM-DD/model/01/model.pdb`. Let's feed this file into **UCSF Chimera**.
+
+- **UCSF Chimera window:** File -> Open -> File name: `model.pdb`
+- **UCSF Chimera window:** Presets -> Interactive 3 (hydrophobicity surface)
+- **UCSF Chimera window:** Favorites -> Command Line
+- **UCSF Chimera window:** Command: `set bg_color white` (hit Enter to apply)
+- **UCSF Chimera window:** Command: `color grey` (hit Enter to apply)
+- **UCSF Chimera window:** Command: `set silhouette` (hit Enter to apply)
+- **UCSF Chimera window:** Tools -> Structure Analysis -> Define Attribute
+- **Define Attribute window:** File name: `csubst_site_Homo_sapiens_ENSG00000170950.chimera.txt` -> Open
+- (**Chimera Error window:** You can safely `Close`  the errors complaining something like `Selector (:1) on data line 1 matched nothing`.)
+- **Render/Select by Attribute window:** Attributes of: `residues`
+- **Render/Select by Attribute window:** Attribute: `condivPP`
+- **Render/Select by Attribute window:** Palette: `Cyan-Maroon`
+- **Render/Select by Attribute window:** Adjust the colors. See below.
+- **Render/Select by Attribute window:** Click `Apply` and `OK`
+
+![image](https://user-images.githubusercontent.com/19270515/108718591-e7998a00-751e-11eb-8132-7ca85db7d3f4.png)
+
+Your substitutions go structural. Enjoy!
+
+![image](https://user-images.githubusercontent.com/19270515/108719802-50cdcd00-7520-11eb-8eae-44243e4e0aa9.png)
+
