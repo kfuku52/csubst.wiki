@@ -36,7 +36,7 @@ The above command will produce some files in the newly created subdirectory `csu
 
 <img width="589" alt="image" src="https://user-images.githubusercontent.com/19270515/159485099-9c60a6d3-4346-4c1b-b8ff-73d2b9b59ac4.png">
 
-`csubst_site.2X15.pymol.pse` is a PyMOL session in which convergent/divergent amino acid substitutions are already mapped. 
+`csubst_site.2X15.pymol.pse` is a PyMOL session in which convergent/divergent amino acid substitutions are already mapped. Note that the side chains are those in the protein from databases, so amino acid substitutions in the convergent lineages may result in distinct structures and arrangements.
 - red: Convergent site with the joint substitution probability greater than `--pymol_min_combinat_prob`.
 - blue: Divergent site with the joint substitution probability greater than `--pymol_min_combinat_prob`.
 - dark gray: Site with substitutions in not all foreground branches (with probability greater than `--pymol_min_single_prob`).
