@@ -2,7 +2,7 @@ Analyzing higher-order convergence (i.e., convergence on more than two branches)
 <img width="669" alt="image" src="https://user-images.githubusercontent.com/19270515/159524983-1f8937fc-3b6a-49bb-ae7b-894167485f91.png">
 
 ## Exhaustive pairwise analysis followed by higher-order branch-and-bound search
-By `--max_arity 10`, CSUBST will search combinations of up to 10 branches if there are any combinations that satisfy the threshold of ω<sub>C</sub><sup>any→spe</sup> and other statistics specified by `--cutoff_stat`. With 1 CPU, this analysis took ca. 1,000 sec on my laptop. In this setting, the analysis is not limited to the foreground lineages specified by `--foreground`, but the identified combinations are highly enriched with the C4 lineages. Combinations of up to 6 branches are detected, and all detected combinations at K=5 and K=6 are foreground. 
+By `--max_arity 10`, CSUBST will search combinations of up to 10 branches if there are any combinations that satisfy the threshold of ω<sub>C</sub><sup>any→spe</sup> and other statistics specified by `--cutoff_stat`. With 1 CPU, this analysis took ca. 800 sec on my laptop. In this setting, the analysis is not limited to the foreground lineages specified by `--foreground`, but the identified combinations are highly enriched with the C4 lineages. Combinations of up to 6 branches are detected, and all detected combinations at K=5 and K=6 are foreground. 
 
 ```
 # Obtain an example dataset
