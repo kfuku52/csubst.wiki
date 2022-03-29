@@ -2,11 +2,11 @@
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
 
+[Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
+
 [Interpreting CSUBST outputs](https://github.com/kfuku52/csubst/wiki/Interpreting-csubst-outputs)
 
 ## Advanced analysis
-
-[Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
