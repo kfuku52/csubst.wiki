@@ -12,12 +12,70 @@ Unrooted trees can be rooted by several methods including midpoint rooting (e.g.
 
 ### Padding truncated sequences with Ns
 
-### Generating protein alignments
-
+```
+cdskit pad --codontable ${genetic_code} --seqfile ${file_og_cds_fasta} \
+| cdskit mask --codontable ${genetic_code} --outfile tmp.cds.fasta
+```
 ### Generating codon alignments
 With unaligned codon sequences and aligned protein sequences as input, this operation can be performed with [PAL2NAL](http://www.bork.embl.de/pal2nal/) or [`tranalign`](http://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html) in the EMBOSS tools.
+
+```
+transeq \
+-sequence tmp.cds.fasta \
+-outseq tmp.pep.fasta \
+-frame 1 \
+-table ${emboss_table}
+
+mafft \
+--auto \
+--amino \
+--thread ${NSLOTS} \
+--quiet \
+tmp.pep.fasta \
+> tmp.pep.aln.fasta
+
+tranalign \
+-table ${emboss_table} \
+-asequence tmp.cds.fasta \
+-bsequence tmp.pep.aln.fasta \
+-outseq ${og_id}.cds.aln.fasta
+```
 
 ### Trimming poorly aligned codon sites
 CSUBST can save required RAM by excluding codons that do not align well.
 
+```
+trimal \
+-in untrimmed.pep.fasta \
+-backtrans untrimmed.cds.degap.fasta \
+-out ${og_id}.cds.trimal.tmp1.fasta \
+-ignorestopcodon \
+-automated1
+```
+
+```
+clipkit \
+untrimmed.pep.fasta \
+--input_file_format 'fasta' \
+--output_file_format 'fasta' \
+--output ${og_id}.pep.clipkit.fasta \
+--log
+
+cdskit backtrim \
+--codontable ${genetic_code} \
+--seqfile ${file_og_untrimmed_aln_analysis} \
+--trimmed_aa_aln ${og_id}.pep.clipkit.fasta \
+| cdskit rmseq \
+--problematic_percent 100 \
+--outfile ${og_id}.cds.clipkit.fasta
+```
+
 ### Further trimming non-analyzable sites
+
+```
+cdskit hammer \
+--seqfile ${file_og_trimmed_aln_analysis} \
+--outfile 'mapdnds_input.fasta' \
+--codontable ${genetic_code} \
+--nail 4
+```
