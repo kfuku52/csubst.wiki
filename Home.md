@@ -8,6 +8,8 @@
 
 ## Advanced analysis
 
+[Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
+
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
 [Analysis of higher order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
