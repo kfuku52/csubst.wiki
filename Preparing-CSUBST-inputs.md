@@ -9,7 +9,7 @@ Unrooted trees can be rooted by several methods including midpoint rooting (e.g.
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
-
+Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [Transdecoder](https://github.com/TransDecoder/TransDecoder/wiki), [SeqKit](https://bioinf.shenwei.me/seqkit/), and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest CDSs from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
 ```
 TransDecoder.LongOrfs -G universal -m 50 -t "Trinity.fasta"
 
@@ -20,7 +20,7 @@ seqkit rmdup --by-seq "Trinity.fasta.transdecoder_dir/longest_orfs.cds" \
 > "longest_cds.fa"
 ```
 ### Padding truncated sequences with Ns
-
+The complete CDSs, which start with a start codon and end with a stop codon, are ideal, but truncated CDSs are still analyzable. 
 ```
 cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
