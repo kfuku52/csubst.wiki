@@ -4,11 +4,11 @@
 
 [Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
 
+[Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
+
 [Interpreting CSUBST outputs](https://github.com/kfuku52/csubst/wiki/Interpreting-csubst-outputs)
 
 ## Advanced analysis
-
-[Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
