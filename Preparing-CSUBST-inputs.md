@@ -10,11 +10,20 @@ Unrooted trees can be rooted by several methods including midpoint rooting (e.g.
 
 ### Extracting coding sequences from transcripts
 
+```
+TransDecoder.LongOrfs -G universal -m 50 -t "Trinity.fasta"
+
+seqkit rmdup --by-seq "Trinity.fasta.transdecoder_dir/longest_orfs.cds" \
+| cdskit pad \
+| seqkit sort --by-name \
+| cdskit aggregate -x "-i" \
+> "longest_cds.fa"
+```
 ### Padding truncated sequences with Ns
 
 ```
-cdskit pad --codontable ${genetic_code} --seqfile ${file_og_cds_fasta} \
-| cdskit mask --codontable ${genetic_code} --outfile tmp.cds.fasta
+cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
+| cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
 ```
 ### Generating codon alignments
 With unaligned codon sequences and aligned protein sequences as input, this operation can be performed with [PAL2NAL](http://www.bork.embl.de/pal2nal/) or [`tranalign`](http://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html) in the EMBOSS tools.
@@ -24,7 +33,7 @@ transeq \
 -sequence tmp.cds.fasta \
 -outseq tmp.pep.fasta \
 -frame 1 \
--table ${emboss_table}
+-table 0
 
 mafft \
 --auto \
