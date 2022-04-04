@@ -9,7 +9,7 @@ Unrooted trees can be rooted by several methods including midpoint rooting (e.g.
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
-Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [Transdecoder](https://github.com/TransDecoder/TransDecoder/wiki), [SeqKit](https://bioinf.shenwei.me/seqkit/), and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest CDSs from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
+
 ```
 TransDecoder.LongOrfs -G universal -m 50 -t "Trinity.fasta"
 
@@ -20,7 +20,7 @@ seqkit rmdup --by-seq "Trinity.fasta.transdecoder_dir/longest_orfs.cds" \
 > "longest_cds.fa"
 ```
 ### Padding truncated sequences with Ns
-The complete CDSs, which start with a start codon and end with a stop codon, are ideal, but truncated CDSs are still analyzable. The code below shows how [`cdskit pad`](https://github.com/kfuku52/cdskit) can make truncated sequences in-frame and how `cdskit mask` can replace ambiguous/stop codons with `NNN`.
+
 ```
 cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
@@ -30,43 +30,61 @@ With unaligned codon sequences and aligned protein sequences as input, this oper
 
 ```
 transeq \
--sequence cds.unaligned.fasta \
--outseq pep.unaligned.fasta \
+-sequence tmp.cds.fasta \
+-outseq tmp.pep.fasta \
 -frame 1 \
 -table 0
 
 mafft \
 --auto \
 --amino \
-pep.unaligned.fasta \
-> pep.aligned.fasta
+--thread ${NSLOTS} \
+--quiet \
+tmp.pep.fasta \
+> tmp.pep.aln.fasta
 
 tranalign \
--table 0 \
--asequence cds.unaligned.fasta \
--bsequence pep.aligned.fasta \
--outseq cds.aligned.fasta
+-table ${emboss_table} \
+-asequence tmp.cds.fasta \
+-bsequence tmp.pep.aln.fasta \
+-outseq ${og_id}.cds.aln.fasta
 ```
 
 ### Trimming poorly aligned codon sites
-CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](http://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl.
+CSUBST can save required RAM by excluding codons that do not align well.
 
 ```
 trimal \
--in pep.aligned.untrimmed.fasta \
--backtrans cds.unaligned.untrimmed.fasta \
--out pep.aligned.trimmed.fasta \
+-in untrimmed.pep.fasta \
+-backtrans untrimmed.cds.degap.fasta \
+-out ${og_id}.cds.trimal.tmp1.fasta \
 -ignorestopcodon \
 -automated1
 ```
 
+```
+clipkit \
+untrimmed.pep.fasta \
+--input_file_format 'fasta' \
+--output_file_format 'fasta' \
+--output ${og_id}.pep.clipkit.fasta \
+--log
+
+cdskit backtrim \
+--codontable ${genetic_code} \
+--seqfile ${file_og_untrimmed_aln_analysis} \
+--trimmed_aa_aln ${og_id}.pep.clipkit.fasta \
+| cdskit rmseq \
+--problematic_percent 100 \
+--outfile ${og_id}.cds.clipkit.fasta
+```
 
 ### Further trimming non-analyzable sites
-Sites that are only unambiguous for less than 4 OTUs cannot be analyzed for convergence. Such sites can be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit).
+
 ```
 cdskit hammer \
---seqfile cds.aligned.trimmed.fasta \
---outfile cds.aligned.further_trimmed.fasta \
---codontable 1 \
+--seqfile ${file_og_trimmed_aln_analysis} \
+--outfile 'mapdnds_input.fasta' \
+--codontable ${genetic_code} \
 --nail 4
 ```
