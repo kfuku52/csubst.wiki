@@ -48,25 +48,25 @@
 - **is_fg**: "Y" = All branches are foreground, "N" = Not all branches are foreground.
 - **is_mf**: "Y" = All branches are foreground or marginal, "N" = Not all branches are foreground or marginal.
 - **is_mg**: "Y" = All branches are marginal, "N" = Not all branches are marginal.
-- **omega_any2any** to **omega_spe2spe**: ω<sub>C</sub> statistic for 9 types of combinatorial substitutions. Rescaled dS<sub>C</sub> is used if the columns named `*_nocalib` is generated.
+- **omegaCany2any** to **omegaCspe2spe**: ω<sub>C</sub> statistic for 9 types of combinatorial substitutions. Rescaled dS<sub>C</sub> is used if the columns named `*_nocalib` is generated.
   - **any/spe/dif**: Substitutions from/to **any** codons, **spe**cific codons, or **dif**ferent codons among **branch_id_k**.
-  - e.g., omega_any2spe means the rate of combinatorial substitutions from any **anc**estral codons to(**2**) the **spe**cific codons, namely, convergence.
+  - e.g., omegaCany2spe means the rate of combinatorial substitutions from any **anc**estral codons to(**2**) the **spe**cific codons, namely, convergence.
   - *any2any is so-called "paired substitutions", which can be further categorized into "convergent substitutions" (*any2spe) and "divergent substitutions" (*any2dif).
-- **dNany2any** to **dSspe2spe**: Nonsynonymous and synonymous rates of 9 types of combinatorial substitutions (dN and dS, respectively).
-- **NCoD**: So-called Convergence/Divergence (or C/D) values. See [this paper](https://academic.oup.com/mbe/article/32/6/1373/1072360) for example.
-- **SCoD**: C/D for synonymous substitutions
-- **N_linreg_residual**: Residuals of a linear regression (Nany2spe ~ Nany2any) with no intersect (b=0). Similar linear regressions can be seen in some papers [1](https://www.pnas.org/content/106/22/8986),[2](https://www.nature.com/articles/s41559-016-0059). [This paper](https://www.nature.com/articles/s41559-020-1209-3) uses the residuals to detect excess convergence.
-- **fg_branch_num**: Number of foreground branches in branch combinations. If --foreground is not set, all branches are treated as foreground.
-- **is_fg**: Whether branch combinations are foreground or not. Please note that some branch combinations are not foreground even if all branches are foreground members. This is due to some parameters, such as --fg_exclude_wg.
-- **S_linreg_residual**: Residuals of a linear regression (Sany2spe ~ Sany2any) with no intersect (b=0).
+- **dNCany2any** to **dSCspe2spe**: Nonsynonymous and synonymous rates of 9 types of combinatorial substitutions (dN<sub>C</sub> and dS<sub>C</sub>, respectively).
+- **OCNCoD**: So-called Convergence/Divergence (or C/D) values. See [this paper](https://academic.oup.com/mbe/article/32/6/1373/1072360) for example.
+- **OCSCoD**: C/D for synonymous substitutions
+- **OCN_linreg_residual**: Residuals of a linear regression (`OCNany2spe ~ OCNany2any`) with no intersect (b=0). Similar linear regressions can be seen in some papers [1](https://www.pnas.org/content/106/22/8986),[2](https://www.nature.com/articles/s41559-016-0059). [This paper](https://www.nature.com/articles/s41559-020-1209-3) uses the residuals to detect excess convergence.
+- **OCS_linreg_residual**: Residuals of a linear regression (`Sany2spe ~ Sany2any`) with no intersect (b=0).
+- **fg_branch_num**: Number of foreground branches in branch combinations. If `--foreground` is not set, all branches are treated as foreground.
+- **is_fg**: Whether branch combinations are foreground or not. Please note that some branch combinations are not considered foreground even if all branches are foreground members. This is due to some parameters, such as `--fg_exclude_wg`.
 - **N_sub_k**: Number of nonsynonymous substitutions in individual branches (not combinatorial substitutions).
 - **S_sub_k**: Number of synonymous substitutions in individual branches (not combinatorial substitutions).
-- **Nany2any** to **Sspe2spe**: Number of combinatorial substitutions.
+- **OCNany2any** to **OCSspe2spe**: Number of combinatorial substitutions.
   - **S/N**: **S** for synonymous substitutions and **N** for nonsynonymous substitutions.
   - e.g., Number of divergent nonsynonymous substitutions (Nany2dif) can be calculated by Nany2any - Nany2spe.
-- **ENany2any** to **ESspe2spe**: Expected numbers of combinatorial substitutions. These values vary depending on `--omega_method` and `--asrv`.
-- **omega_any2any_nocalib** to **omega_spe2spe_nocalib**: ω<sub>C</sub> statistic for 9 types of combinatorial substitutions. Non-rescaled dS<sub>C</sub> is used.
-- **dSany2any_nocalib** to **dSspe2spe_nocalib**: Non-rescaled dS<sub>C</sub> statistic for 9 types of combinatorial substitutions.
+- **ECNany2any** to **ECSspe2spe**: Expected numbers of combinatorial substitutions. These values vary depending on `--omegaC_method` and `--asrv`.
+- **omegaCany2any_nocalib** to **omegaCspe2spe_nocalib**: ω<sub>C</sub> statistic for 9 types of combinatorial substitutions. Non-rescaled dS<sub>C</sub> is used.
+- **dSCany2any_nocalib** to **dSCspe2spe_nocalib**: Non-rescaled dS<sub>C</sub> statistic for 9 types of combinatorial substitutions.
 
 
 ## csubst_cb_stats.tsv
@@ -93,7 +93,7 @@ Summary statistics of **csubst_cb_K.tsv**
   - "foreground": Only foreground branch combinations (+ marginal combinations if specified) are examined. 
   - "exhaustive": All possible independent branch combinations are examined.
   - "branch_and_bound": Only K-1 branch combinations that satisfy **cutoff_stat** are used to generate combinations at K.
-- **dSc_calibration**: Y/N. Whether the dS<sub>C</sub> calibration is applied.
+- **dSC_calibration**: Y/N. Whether the dS<sub>C</sub> calibration is applied.
 - **num_[all|fg|mf|mg]**: Number of branch combinations in groups of branches.
 - **num_qualified_[all|fg|mf|mg]**: Number of branch combinations that satisfy **cutoff_stat**.
 - **[median|total]_STAT_[all|fg|mf|mg]**: Median/total of statistics in groups of branches. 
@@ -110,7 +110,7 @@ Summary statistics of **csubst_cb_K.tsv**
 
 - **branch_id_***: Unique branch ID
 - **site**: Unique site ID
-- **[S/N][any/spe/dif]2[any/spe/dif]**: See `csubst_cb_N.tsv`.
+- **OC[S/N][any/spe/dif]2[any/spe/dif]**: See `csubst_cb_N.tsv`.
 
 ## csubst_s.tsv
 **s** stands for **s**ites. This output is generated by the --s option.
