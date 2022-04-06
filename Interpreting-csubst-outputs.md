@@ -63,7 +63,7 @@
 - **S_sub_k**: Number of synonymous substitutions in individual branches (not combinatorial substitutions).
 - **OCNany2any** to **OCSspe2spe**: Number of combinatorial substitutions.
   - **S/N**: **S** for synonymous substitutions and **N** for nonsynonymous substitutions.
-  - e.g., Number of divergent nonsynonymous substitutions (Nany2dif) can be calculated by Nany2any - Nany2spe.
+  - e.g., Number of divergent nonsynonymous substitutions (OCNany2dif) can be calculated by `OCNany2any - OCNany2spe`.
 - **ECNany2any** to **ECSspe2spe**: Expected numbers of combinatorial substitutions. These values vary depending on `--omegaC_method` and `--asrv`.
 - **omegaCany2any_nocalib** to **omegaCspe2spe_nocalib**: ω<sub>C</sub> statistic for 9 types of combinatorial substitutions. Non-rescaled dS<sub>C</sub> is used.
 - **dSCany2any_nocalib** to **dSCspe2spe_nocalib**: Non-rescaled dS<sub>C</sub> statistic for 9 types of combinatorial substitutions.
