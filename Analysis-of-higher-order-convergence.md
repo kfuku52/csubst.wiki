@@ -14,7 +14,7 @@ csubst analyze \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \
---cutoff_stat 'Nany2spe,2.0|omega_any2spe,5.0' \
+--cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
 --max_arity 10
 ```
 ### csubst_cb_5.tsv
@@ -56,7 +56,7 @@ csubst analyze \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \
---cutoff_stat 'Nany2spe,2.0|omega_any2spe,5.0' \
+--cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
 --max_arity 10 \
 --exhaustive_until 1
 ```
@@ -72,7 +72,7 @@ csubst analyze \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \
---cutoff_stat 'Nany2spe,2.0|omega_any2spe,5.0' \
+--cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
 --max_arity 10 \
 --exhaustive_until 3
 ```
