@@ -1,4 +1,4 @@
-Using the `--foreground` option, you can run a focused analysis for branches of interest. The input file should be a tsv containing 2 columns without a header, and looks like this:
+Using the `--foreground` option, you can specify focal lineages. The input file should be a tsv containing 2 columns without a header:
 ```
 1	Homo_sapiens_.*
 2	Mus_musculus_.*
