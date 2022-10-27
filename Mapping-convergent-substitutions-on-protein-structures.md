@@ -53,7 +53,7 @@ Site-wise substitution probabilities and other statistics are available in `csub
 | 4                    | 10                 | 0.0008     | 0          | 0          | 0          | 0.0008     | 0          | 0          | 0          | 0          | 0          | 0            | 0               | 4.6049 | 0.0001 | 0.0135   | 0.0596   | 0        | 0        | TCC    | TCT    | TCC        | TCT        | S     | S     | S         | S         | 155                  | 155                  | 155                      | 155                      | S         | 3                 | 4                     |
 | 5                    | 13                 | 0          | 0          | 0          | 0          | 0          | 0.9978     | 0.9972     | 0.0001     | 0.0001     | 0.9977     | 0            | 0               | 5.1581 | 5.0176 | 0.0001   | 0.0001   | 0.9997   | 0.9981   | AGA    | AAG    | AAC        | AAC        | R     | K     | N         | N         | 274                  | 236                  | 195                      | 195                      | N         | 4                 | 5                     |
 
-You should also check `csubst_site.2X15.fa` to make sure that `2X15` is well-aligned with the input sequences.
+You should also check `csubst_site.2X15.fa` to make sure that `2X15` is well-aligned with the input sequences. The alignment looks like no problem in this particular case, but manual inspection is essential because sometimes a protein that bears little similarity to the query is used as a template.
 <img width="1314" alt="image" src="https://user-images.githubusercontent.com/19270515/159487846-bee5289f-ae0d-41f0-af7b-fbc3b75b5d20.png">
 
 ## Visualization with UCSF Chimera
