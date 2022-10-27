@@ -1,4 +1,4 @@
-Using the `--foreground` option, you can specify focal lineages. The input file should be a tsv containing 2 columns without a header:
+Using the `--foreground` option, you can specify focal lineages, whose branch combinations are identified in the CSUBST output files. The input file should be a tsv containing 2 columns without a header:
 ```
 1	Homo_sapiens_.*
 2	Mus_musculus_.*
