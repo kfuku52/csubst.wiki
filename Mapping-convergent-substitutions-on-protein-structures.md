@@ -1,4 +1,4 @@
-In the analysis of molecular convergence, there is a need to visualize which amino acid site the convergence is occurring at in the 3-dimensional protein structure. To do that, **csubst** can output the convergent substitution probabilities in a file format that can be read directly by [PyMOL](https://pymol.org/2/) or [UCSF Chimera](https://www.rbvi.ucsf.edu/chimera/).
+There may be a need to visualize which amino acid site the convergence is occurring at in the 3-dimensional protein structure. For such an analysis, CSUBST can generate the convergent substitution probabilities in a file format that can be read directly by [PyMOL](https://pymol.org/2/) or [UCSF Chimera](https://www.rbvi.ucsf.edu/chimera/).
 
 ## Preparation
 
