@@ -79,3 +79,13 @@ csubst analyze \
 --max_arity 10 \
 --exhaustive_until 3
 ```
+
+This table shows the results of higher-order PEPC tree analysis with `--cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0'`.
+
+| K (arity) | Number of all branch combinations | Convergent branch combinations discovered by the exhaustive search | Number of branch combinations analyzed by the heuristic search | Convergent branch combinations discovered by the heuristic search |
+| --------- | --------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 2         | 8,308                             | 88                                                                 | \-                                                             | \-                                                                |
+| 3         | 307,432                           | 66                                                                 | 347                                                            | 29                                                                |
+| 4         | 7,920,936                         | 21                                                                 | 34                                                             | 14                                                                |
+| 5         | 152,431,180                       | ? (too many to analyze)                                            | 8                                                              | 5                                                                 |
+| 6         | ? (too many to analyze)           | ? (too many to analyze)                                            | 1                                                              | 1                                                                 |
