@@ -26,7 +26,7 @@ cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
 ```
 ### Generating codon alignments
-With unaligned codon sequences and aligned protein sequences as input, this operation can be performed with [PAL2NAL](http://www.bork.embl.de/pal2nal/) or [`tranalign`](http://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html) in the EMBOSS tools.
+With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](http://www.bork.embl.de/pal2nal/) or [`tranalign`](http://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html).
 
 ```
 transeq \
@@ -49,7 +49,7 @@ tranalign \
 ```
 
 ### Trimming poorly aligned codon sites
-CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](http://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl.
+CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](http://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl, but ClipKIT can also do the equivalent task in combination with [`cdskit backtrim`](https://github.com/kfuku52/cdskit/wiki).
 
 ```
 trimal \
@@ -62,7 +62,7 @@ trimal \
 
 
 ### Further trimming non-analyzable sites
-Sites that are only unambiguous for less than 4 OTUs cannot be analyzed for convergence. Such sites can be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit).
+Sites that are unambiguous (i.e., not gaps/ambiguous states) only for less than 4 OTUs cannot be analyzed for convergence. Such sites can be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit).
 ```
 cdskit hammer \
 --seqfile cds.aligned.trimmed.fasta \
