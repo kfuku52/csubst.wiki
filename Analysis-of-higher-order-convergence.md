@@ -1,4 +1,5 @@
 Analyzing higher-order convergence (i.e., convergence on more than two branches) is difficult, largely because of the exponential increase of branch combinations. To overcome this problem, CSUBST efficiently limits the higher-order search space by a branch-and-bound algorithm following the lower-order exhaustive search of branch pairs. In this example, we will analyze convergently evolved PEPC genes that are important for C4 photosynthesis (C4-type PEPC in red, listed in `foreground.txt`).
+
 <img width="669" alt="image" src="https://user-images.githubusercontent.com/19270515/159524983-1f8937fc-3b6a-49bb-ae7b-894167485f91.png">
 
 ## Exhaustive pairwise analysis followed by higher-order branch-and-bound search
