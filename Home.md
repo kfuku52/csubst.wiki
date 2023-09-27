@@ -21,3 +21,5 @@
 ## Misc
 
 [How *ω* and *ω<sub>C</sub>* are different](https://github.com/kfuku52/csubst/wiki/How-%CF%89-and-%CF%89_C-are-different)
+
+[FAQ](https://github.com/kfuku52/csubst/wiki/FAQ)
