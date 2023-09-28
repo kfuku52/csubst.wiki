@@ -4,7 +4,7 @@ Indeed, utilizing a species tree is permissible, provided that the analysis is c
 
 ### Is the branch length significant in an input tree?
 
-In CSUBST, branch lengths undergo recalculation, allowing for the use of any trees as long as their topology is accurate.
+In CSUBST, branch lengths undergo recalculation, allowing for the use of any trees as long as their topology is accurate and tip labels match sequence names in the input codon alignment.
 
 ### I am encountering "ω<sub>C</sub> = Inf" in many branch pairs. Are these actual results?
 
