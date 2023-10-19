@@ -16,7 +16,7 @@ TransDecoder.LongOrfs -G universal -m 50 -t "Trinity.fasta"
 seqkit rmdup --by-seq "Trinity.fasta.transdecoder_dir/longest_orfs.cds" \
 | cdskit pad \
 | seqkit sort --by-name \
-| cdskit aggregate -x "-i" \
+| cdskit aggregate -x "\-i[0-9].*" \
 > "longest_cds.fa"
 ```
 ### Padding truncated sequences with Ns
