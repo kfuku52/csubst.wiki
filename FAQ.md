@@ -16,4 +16,4 @@ The `--s`, `--bs`, or `--cs` option may be useful. They produce site-wise total 
 
 ### The values displayed in CSUBST outputs like csubst_cb_2.tsv appear unreasonably high when viewed in Excel. What could be the issue?
 
-CSUBST utilizes a dot (".") as the decimal separator. However, if your Excel is configured for a language that uses a comma (",") as the decimal separator, the values may be displayed incorrectly on your screen.
+CSUBST utilizes a dot (`.`) as the decimal separator. However, if your Excel is configured for a language that uses a comma (`,`) as the decimal separator, the values may be displayed incorrectly on your screen.
