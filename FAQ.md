@@ -17,3 +17,19 @@ The `--s`, `--bs`, or `--cs` option may be useful. They produce site-wise total 
 ### The values displayed in CSUBST outputs like csubst_cb_2.tsv appear unreasonably high when viewed in Excel. What could be the issue?
 
 CSUBST utilizes a dot (`.`) as the decimal separator. However, if your Excel is configured for a language that uses a comma (`,`) as the decimal separator, the values may be displayed incorrectly on your screen.
+
+### Why does `foreground.txt` have the same ID for all foreground genes in the PEPC test dataset?
+
+When using the same ID in `foreground.txt` with the option `--fg_exclude_wg` set to `no`, it functions correctly. However, assigning different IDs to individual lineages is also possible, and in this case, the `--fg_exclude_wg` option is not necessary. Although both approaches yield similar analyses, there are subtle differences. For instance, in the first scenario, convergence within a lineage comprising multiple species is analyzed, which isn't the case in the second scenario.
+
+### Should I list all the sequences that I want to test for convergence in `foreground.txt`?
+
+Yes, you should list all genes of interest in `foreground.txt`. Omitting any gene can complicate the process of identifying relevant foreground branch combinations in the CSUBST output files.
+
+### If I have 10 sequences to compare and set `--max_arity` to `10`, will `csubst_cb_10.tsv` be generated if convergence occurred among all 10 species?
+
+The `csubst_cb_10.tsv` file will be generated under certain conditions. The file is generated if each of the 10 sequences is independent (i.e., there are no sister pairs among them) and if there's a 9- or 10-way convergence that meets the thresholds set by `--cutoff_stat` for higher-order convergence analysis.
+
+### Do all branch combinations in `csubst_cb_K.tsv` meet the convergence metrics specified by `--cutoff_stat`?
+
+A: Not all branch combinations listed in `csubst_cb_K.tsv` necessarily show convergence. Only a subset of these combinations may meet the thresholds set by `--cutoff_stat`, and the file might also include non-convergent combinations. The file provides all relevant convergence metrics, allowing you to assess each branch combination individually.
