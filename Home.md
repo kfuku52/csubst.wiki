@@ -6,7 +6,7 @@
 
 [Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
 
-[Interpreting CSUBST outputs](https://github.com/kfuku52/csubst/wiki/Interpreting-csubst-outputs)
+[Interpreting output files of csubst analyze](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
 ## Advanced analysis
 
