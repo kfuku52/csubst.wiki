@@ -1,0 +1,13 @@
+This page showcases typical examples of spurious convergence, identifiable even with the high accuracy of *ω<sub>C</sub>*. These instances can be examined through the substitution patterns presented in the `csubst_site.pdf`.
+
+## Reliable pattern
+
+<img width="659" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/106c8ca4-3f04-40f5-8fb8-4c6cda11fcda">
+
+## Spurious case 1: Unnaturally localized convergent/divergent substitutions
+
+This particular pattern often appears in misaligned sequences, which might include splicing variants represented inconsistently among species. For further details, refer to Supplementary Text 12 in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
+
+<img width="657" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/1e5e1e99-d04e-49af-9d10-fd001f29f671">
+
+<img width="659" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/f967ece5-2112-4436-8633-345b5682ad28">
