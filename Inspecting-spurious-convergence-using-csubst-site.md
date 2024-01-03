@@ -1,4 +1,4 @@
-This page showcases typical examples of spurious convergence, identifiable even with the high accuracy of *ω<sub>C</sub>*. These instances can be examined through the substitution patterns presented in the `csubst_site.pdf`.
+This page showcases typical examples of spurious convergence, that may be detected even with the high accuracy of *ω<sub>C</sub>*. These instances can be examined through the substitution patterns presented in the `csubst_site.pdf`.
 
 ## Reliable pattern
 
