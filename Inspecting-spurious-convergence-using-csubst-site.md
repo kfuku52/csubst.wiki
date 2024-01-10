@@ -6,7 +6,7 @@ This page showcases typical examples of spurious convergence, that may be detect
 
 ## Spurious case 1: Unnaturally localized convergent/divergent substitutions
 
-This particular pattern often appears in misaligned sequences, which might include splicing variants represented inconsistently among species. For further details, refer to Supplementary Text 12 in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
+This particular pattern often appears in misaligned sequences, which might include splicing variants represented inconsistently among species. Please note that the near-complete absence of synonymous convergence, which should be represented by grey bars in the 3rd panel, poses a challenge in effectively reducing false detections in these examples, even with the application of *ω<sub>C</sub>*. For further details, refer to Supplementary Text 12 in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
 <img width="657" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/1e5e1e99-d04e-49af-9d10-fd001f29f671">
 
