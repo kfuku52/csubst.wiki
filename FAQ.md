@@ -32,4 +32,8 @@ The `csubst_cb_10.tsv` file will be generated under certain conditions. The file
 
 ### Do all branch combinations in `csubst_cb_K.tsv` meet the convergence metrics specified by `--cutoff_stat`?
 
-A: Not all branch combinations listed in `csubst_cb_K.tsv` necessarily show convergence. Only a subset of these combinations may meet the thresholds set by `--cutoff_stat`, and the file might also include non-convergent combinations. The file provides all relevant convergence metrics, allowing you to assess each branch combination individually.
+Not all branch combinations listed in `csubst_cb_K.tsv` necessarily show convergence. Only a subset of these combinations may meet the thresholds set by `--cutoff_stat`, and the file might also include non-convergent combinations. The file provides all relevant convergence metrics, allowing you to assess each branch combination individually.
+
+### Are branch IDs consistent among trees?
+
+CSUBST deterministically generates numerical branch IDs. Branch IDs should remain consistent across trees that share the same topology and identical leaf labels, but they may vary when these conditions are not met.
