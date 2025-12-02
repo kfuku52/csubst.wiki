@@ -37,3 +37,7 @@ Not all branch combinations listed in `csubst_cb_K.tsv` necessarily show converg
 ### Are branch IDs consistent among trees?
 
 CSUBST deterministically generates numerical branch IDs. Branch IDs should remain consistent across trees that share the same topology and identical leaf labels, but they may vary when these conditions are not met.
+
+### How to find v0.20.17 used in Fukushima & Pollock (2023)?
+The latest release is recommended for general use. If you need the legacy version v0.20.17 referenced in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7), it is available at the link below.
+https://github.com/kfuku52/csubst/tree/bbe7ef7ae3c7054d462c432877ec484f3efe3351
