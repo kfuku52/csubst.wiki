@@ -8,6 +8,8 @@
 
 [Interpreting output files of `csubst analyze`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
+[Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
+
 ## Advanced analysis
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
