@@ -51,6 +51,14 @@ The file `csubst_site.2X15.pymol.pse` is a PyMOL session where convergent and di
 
 Site-wise substitution probabilities and other statistics can be found in the csubst_site.2X15.tsv file. Although this table provides site-wise values of O<sub>C</sub><sup>N</sup> and O<sub>C</sub><sup>S</sup>, these values correspond to, and are more accurately referred to as, P<sub>l</sub>(S<sub>C</sub>|D,θ) in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
+### UniProt feature annotations (csubst site)
+When `--pdb` is used, csubst can append UniProt feature annotations to the `csubst_site.*.tsv` table. By default, all feature types are considered, but site-invariant/redundant annotations (e.g., full-length "Chain" features and constant columns such as `uniprot_acc_*`) are excluded. The default columns are:
+
+- `uniprot_feature_count_<seq>`
+- `uniprot_feature_descriptions_<seq>`
+
+The description string starts with the feature type (e.g., `Topological domain: ...`), so `uniprot_feature_types_*` is omitted by default. To filter feature types, use `--uniprot_feature_types "Active site,Binding site"`. To keep all redundant columns, set `--uniprot_include_redundant yes` (this restores `uniprot_acc_*` and `uniprot_feature_types_*`).
+
 | codon_site_alignment | nuc_site_alignment | OCSany2any | OCSspe2any | OCSany2spe | OCSspe2spe | OCSany2dif | OCNany2any | OCNspe2any | OCNany2spe | OCNspe2spe | OCNany2dif | gap_rate_all | gap_rate_target | S_sub  | N_sub  | S_sub_23 | S_sub_51 | N_sub_23 | N_sub_51 | cdn_23 | cdn_51 | cdn_23_anc | cdn_51_anc | aa_23 | aa_51 | aa_23_anc | aa_51_anc | aa_23_hydrophobicity | aa_51_hydrophobicity | aa_23_anc_hydrophobicity | aa_51_anc_hydrophobicity | aa_2X15_A | codon_site_2X15_A | codon_site_pdb_2X15_A |
 |----------------------|--------------------|------------|------------|------------|------------|------------|------------|------------|------------|------------|------------|--------------|-----------------|--------|--------|----------|----------|----------|----------|--------|--------|------------|------------|-------|-------|-----------|-----------|----------------------|----------------------|--------------------------|--------------------------|-----------|-------------------|-----------------------|
 | 1                    | 1                  | 0          | 0          | 0          | 0          | 0          | 0          | 0          | 0          | 0          | 0          | 0            | 0               | 0.0001 | 1.0018 | 0.0001   | 0        | 0.9984   | 0        | ATA    | ATG    | ATG        | ATG        | I     | M     | M         | M         | 197                  | 224                  | 224                      | 224                      |           | 0                 | 0                     |
