@@ -39,7 +39,7 @@ Larger chunk factors can improve load balancing for heterogeneous workloads, but
 
 ### 3) Backend policy
 
-`--parallel_backend` controls joblib backend selection:
+`--parallel_backend` controls parallel runtime backend selection:
 
 - `auto`: `multiprocessing` (recommended default)
 - `multiprocessing`: explicit process-based parallelism
