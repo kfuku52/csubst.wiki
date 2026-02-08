@@ -139,7 +139,7 @@ Newick tree with node labels and **branch_id**.
 
 
 ## csubst_branch_category.pdf
-A tree plot with branch colors corresponding to the foreground and marginal branches. Node labels and **branch_id** are also displayed. This and other pdf files may not be produced if the host machine does not have a display environment, such as X-server and xvfb (a problem inherited from a dependency package [ETE3](https://github.com/etetoolkit/ete)).
+A tree plot with branch colors corresponding to the foreground and marginal branches. Node labels and **branch_id** are also displayed. This and other pdf files may not be produced if the host machine does not have a display environment, such as X-server and xvfb (a problem inherited from the [ETE toolkit (ete4)](https://github.com/etetoolkit/ete)).
 
 ## csubst_alignment_*.fa
 **csubst** produces aligned fasta files including both input sequences and inferred ancestral sequences (ancestral states with the highest posterior probabilities).
