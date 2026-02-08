@@ -1,5 +1,15 @@
 This page showcases typical examples of spurious convergence, that may be detected even with the high accuracy of *ω<sub>C</sub>*. These instances can be examined through the substitution patterns presented in the `csubst_site.pdf`.
 
+## Tree + site summary plot
+
+`csubst site --tree_site_plot yes --tree_site_plot_format png` generates a tree + site summary image (`csubst_site.tree_site.png`) together with `csubst_site.tree_site.tsv`.
+
+- The left panel shows the phylogeny, focal clades (firebrick), internal branch IDs, and a branch-length scale bar.
+- The right panel shows amino-acid states at top-ranked convergent and divergent sites.
+- The labels (`Convergent sites`, `Divergent sites`) report plotted site counts and the effective threshold (`PP ≥ ...`) from `--tree_site_plot_min_prob`.
+
+![Tree + site summary (PGK example)](tree-site-summary-pgk.png)
+
 ## Reliable pattern
 
 <img width="659" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/106c8ca4-3f04-40f5-8fb8-4c6cda11fcda">
