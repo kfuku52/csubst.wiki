@@ -13,6 +13,7 @@ The options below mainly affect `csubst analyze`, especially combinatorial reduc
 - `--parallel_chunk_factor INT`
 - `--parallel_chunk_factor_reducer INT`
 - `--sub_tensor_backend auto|dense|sparse`
+- `--output_stat STAT1,STAT2,...`
 
 Current defaults:
 
@@ -20,6 +21,9 @@ Current defaults:
 - `--parallel_chunk_factor 1`
 - `--parallel_chunk_factor_reducer 4`
 - effective worker count is capped by workload size (CSUBST does not spawn more workers than useful tasks).
+- `--output_stat any2any,any2dif,any2spe`
+
+`--output_stat` directly changes workload size. Requesting fewer combinatorial statistics can reduce runtime and memory use.
 
 ## How scheduling works
 
@@ -60,6 +64,7 @@ csubst analyze \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --threads 1 \
+  --output_stat any2any,any2dif,any2spe \
   --branch_dist no \
   --calibrate_longtail no
 ```

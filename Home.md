@@ -1,5 +1,9 @@
 ## Getting started
 
+### What's new
+
+- v1.8.0: `csubst analyze --output_stat` can now limit reported/computed combinatorial statistics (default: `any2any,any2dif,any2spe`).
+
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
 
 [Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
