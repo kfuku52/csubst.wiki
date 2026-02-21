@@ -1,7 +1,3 @@
-# csubst site modes
-
-This page summarizes `csubst site --mode` and shows representative output files from real runs.
-
 ## Supported modes
 
 - `intersection` (default)
