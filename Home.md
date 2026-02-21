@@ -12,6 +12,8 @@
 
 [Interpreting output files of `csubst site`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
 
+[csubst site modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
+
 [Ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
 
 [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
