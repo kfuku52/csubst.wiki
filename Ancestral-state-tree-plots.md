@@ -8,6 +8,7 @@ branches.
 
 - `--plot_state_aa yes|no` (default: `no`)
 - `--plot_state_codon yes|no` (default: `no`)
+- `--plot_state_cdn yes|no` (alias of `--plot_state_codon`)
 
 Both options can generate many files (roughly one PDF per codon site per
 trait), so they are usually enabled only for focused inspection runs.
