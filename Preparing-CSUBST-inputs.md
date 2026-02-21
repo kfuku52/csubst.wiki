@@ -9,11 +9,10 @@ Unrooted trees can be rooted by several methods including midpoint rooting (e.g.
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
-Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [TransDecoder](https://github.com/TransDecoder/TransDecoder/wiki), [SeqKit](https://bioinf.shenwei.me/seqkit/), and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest CDSs from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
+Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest CDSs from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestcds` performs six-frame scanning and returns one longest CDS candidate per transcript. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
 ```
-TransDecoder.LongOrfs -G universal -m 50 -t "Trinity.fasta"
-
-seqkit rmdup --by-seq "Trinity.fasta.transdecoder_dir/longest_orfs.cds" \
+seqkit rmdup --by-seq "Trinity.fasta" \
+| cdskit longestcds --codontable 1 \
 | cdskit pad \
 | seqkit sort --by-name \
 | cdskit aggregate -x "\-i[0-9].*" \
