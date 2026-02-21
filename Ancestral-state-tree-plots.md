@@ -8,7 +8,6 @@ branches.
 
 - `--plot_state_aa yes|no` (default: `no`)
 - `--plot_state_codon yes|no` (default: `no`)
-- `--plot_state_cdn yes|no` (alias of `--plot_state_codon`)
 
 Both options can generate many files (roughly one PDF per codon site per
 trait), so they are usually enabled only for focused inspection runs.
@@ -37,9 +36,13 @@ Each PDF is named as:
 
 ## Example figure
 
-PGK example (alignment site 323; rendered from `--plot_state_aa` style output):
+PGK amino-acid example (alignment site 323; rendered from `--plot_state_aa` output):
 
 ![Ancestral state plot example (PGK site 323)](ancestral-state-plot-example-pgk-site323.png)
+
+PGK codon example (alignment site 417; rendered from `--plot_state_codon` output):
+
+![Ancestral codon state plot example (PGK site 417)](ancestral-state-plot-example-pgk-codon-site417.png)
 
 ## Performance notes
 
