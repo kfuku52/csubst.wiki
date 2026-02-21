@@ -34,6 +34,12 @@ Each PDF is named as:
 - `--plot_state_codon yes`:
   codon-state trees are written in the same per-site format.
 
+## Example figure
+
+PGK example (alignment site 323; rendered from `--plot_state_aa` style output):
+
+![Ancestral state plot example (PGK site 323)](ancestral-state-plot-example-pgk-site323.png)
+
 ## Performance notes
 
 State-tree plotting uses the standard parallel controls:
