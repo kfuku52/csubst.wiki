@@ -1,5 +1,3 @@
-# Codon frequency estimation
-
 ## Overview
 
 CSUBST requires codon equilibrium frequencies for codon-model analyses.
