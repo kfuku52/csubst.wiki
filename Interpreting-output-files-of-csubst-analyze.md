@@ -53,7 +53,7 @@ If you request a subset that excludes `any2spe`, the default `--cutoff_stat` is 
 - **branch_id_***: Unique branch IDs. The numbering is consistent for trees with the same topology and leaf labels and is shared among csubst output files.
 - **dist_bl**: Total branch length between branches. When combinations of 3+ branches are analyzed, the maximum of pairwise distances is reported.
 - **dist_node_num**: Number of nodes between branches. When combinations of 3+ branches are analyzed, the maximum of pairwise distances is reported.
-- **branch_num_fg**: Number of foreground branches in the branch combinations.
+- **branch_num_fg**: Number of foreground branches in the branch combinations. If `--foreground` is not set, all branches are treated as foreground.
 - **branch_num_mg**: Number of marginal branches in the branch combinations.
 - **is_fg**: "Y" = All branches are foreground, "N" = Not all branches are foreground.
 - **is_mf**: "Y" = All branches are foreground or marginal, "N" = Not all branches are foreground or marginal.
@@ -67,7 +67,6 @@ If you request a subset that excludes `any2spe`, the default `--cutoff_stat` is 
 - **OCSCoD**: C/D for synonymous substitutions
 - **OCN_linreg_residual**: Residuals of a linear regression (`OCNany2spe ~ OCNany2any`) with no intersect (b=0). Similar linear regressions can be seen in some papers [1](https://www.pnas.org/content/106/22/8986),[2](https://www.nature.com/articles/s41559-016-0059). [This paper](https://www.nature.com/articles/s41559-020-1209-3) uses the residuals to detect excess convergence.
 - **OCS_linreg_residual**: Residuals of a linear regression (`Sany2spe ~ Sany2any`) with no intersect (b=0).
-- **fg_branch_num**: Number of foreground branches in branch combinations. If `--foreground` is not set, all branches are treated as foreground.
 - **is_fg**: Whether branch combinations are foreground or not. Please note that some branch combinations are not considered foreground even if all branches are foreground members. This is due to some parameters, such as `--fg_exclude_wg`.
 - **N_sub_k**: Number of nonsynonymous substitutions in individual branches (not combinatorial substitutions).
 - **S_sub_k**: Number of synonymous substitutions in individual branches (not combinatorial substitutions).

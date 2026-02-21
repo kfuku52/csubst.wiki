@@ -1,10 +1,10 @@
 ## Rooted tree
 
 ### Phylogenetic analysis
-Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](http://www.iqtree.org/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](http://www.atgc-montpellier.fr/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
+Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](https://iqtree.github.io/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](https://www.atgc-montpellier.fr/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
 
 ### Tree rooting
-Unrooted trees can be rooted by several methods including midpoint rooting (e.g., [FigTree](https://github.com/rambaut/figtree) and [phytools](https://www.phytools.org/)), the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstapping with non-reversible models (e.g., [IQ-TREE](http://www.iqtree.org/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) provides some of these options.
+Unrooted trees can be rooted by several methods including midpoint rooting (e.g., [FigTree](https://github.com/rambaut/figtree) and [phytools](https://www.phytools.org/)), the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstrapping with non-reversible models (e.g., [IQ-TREE](https://iqtree.github.io/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) provides some of these options.
 
 ## In-frame codon alignment
 
@@ -26,7 +26,7 @@ cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
 ```
 ### Generating codon alignments
-With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](http://www.bork.embl.de/pal2nal/) or [`tranalign`](http://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html).
+With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](https://www.bork.embl.de/pal2nal/) or [`tranalign`](https://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html).
 
 ```
 transeq \
@@ -49,7 +49,7 @@ tranalign \
 ```
 
 ### Trimming poorly aligned codon sites
-CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](http://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl, but ClipKIT can also do the equivalent task in combination with [`cdskit backtrim`](https://github.com/kfuku52/cdskit/wiki).
+CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](https://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl, but ClipKIT can also do the equivalent task in combination with [`cdskit backtrim`](https://github.com/kfuku52/cdskit/wiki).
 
 ```
 trimal \

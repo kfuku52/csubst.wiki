@@ -1,8 +1,16 @@
 ## CSUBST dependency
-**CSUBST** runs on python 3 (tested with >=3.6.0). **CSUBST** installation with `pip install` will automatically install required packages except for the followings.
-* [IQ-TREE](http://www.iqtree.org/) (**Required:** version 2.0.0 or later)
-* [pyvolve](https://github.com/sjspielman/pyvolve) (Optional: required for `csubst simulate`)
-* [matplotlib](https://matplotlib.org/3.1.1/index.html) (Optional: required for `csubst site`)
-* [PyMOL](https://pymol.org/2/) (Optional: required for `csubst site --pdb`; Open-source version can be installed by [conda](https://anaconda.org/conda-forge/pymol-open-source) or [brew](https://github.com/brewsci/homebrew-bio))
-* [mafft](https://mafft.cbrc.jp/alignment/software/)  (Optional: required for `csubst site --pdb`)
-* [biopython](https://biopython.org/) (Optional: required for `csubst site --pdb besthit`)
+
+CSUBST runs on Python 3. The current CI test matrix covers Python 3.10, 3.11,
+and 3.12.
+
+When installed via `conda`/`pip`, core Python dependencies (including
+`matplotlib`) are installed automatically.
+
+External and optional tools:
+
+- [IQ-TREE](https://iqtree.github.io/) (**Required:** version 2.0.0 or later)
+- [pyvolve](https://github.com/sjspielman/pyvolve) (Optional: required for `csubst simulate`)
+- [PyMOL](https://pymol.org/2/) (Optional: required for `csubst site --pdb`; open-source builds are available via [conda](https://anaconda.org/conda-forge/pymol-open-source) or [brew](https://github.com/brewsci/homebrew-bio))
+- [MAFFT](https://mafft.cbrc.jp/alignment/software/) (Optional: required for `csubst site --pdb`)
+- [biopython](https://biopython.org/) (Optional: required for `csubst site --pdb besthit`)
+- [requests](https://pypi.org/project/requests/) (Optional: used by structure-database queries such as `--pdb besthit`)
