@@ -1,3 +1,9 @@
+## Input preparation workflow
+
+![Preparing CSUBST inputs](preparing-inputs-workflow.svg)
+
+The diagram shows the minimal path from raw CDS/transcripts to the three required inputs: `alignment.fa`, rooted `tree.nwk`, and `foreground.txt`.
+
 ## Rooted tree
 
 ### Phylogenetic analysis

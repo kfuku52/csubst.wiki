@@ -2,6 +2,12 @@
 
 This page explains how parallel processing works in CSUBST, how to tune it, and how to validate runtime and memory behavior.
 
+## Visual tuning workflow
+
+![Parallel tuning workflow](parallel-tuning-workflow.svg)
+
+This flow summarizes the recommended benchmark order: baseline, thread sweep, runtime/RAM collection, tuning, and parity checks.
+
 ## Scope
 
 The options below mainly affect `csubst analyze`, especially combinatorial reducer workloads (`cb`, `cbs`) and expected-stat table generation.

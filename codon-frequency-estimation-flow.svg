@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Codon frequency estimation flow</title>
+  <desc id="desc">Decision flow showing how CSUBST chooses codon frequencies from IQ-TREE output or alignment fallback.</desc>
+  <defs>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #334155; }
+      .h { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 14px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 500 12px Arial, sans-serif; fill: #334155; }
+      .code { font: 700 12px 'Courier New', monospace; fill: #0f172a; }
+      .boxA { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2.3; rx: 14; }
+      .boxB { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.3; rx: 14; }
+      .boxC { fill: #fff7ed; stroke: #f97316; stroke-width: 2.3; rx: 14; }
+      .decision { fill: #fef9c3; stroke: #eab308; stroke-width: 2.5; }
+      .line { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .line2 { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .yesno { font: 700 13px Arial, sans-serif; fill: #92400e; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#f8fafc"/>
+  <text x="40" y="56" class="title">Codon frequency source selection in CSUBST</text>
+  <text x="40" y="86" class="subtitle">Priority: IQ-TREE `pi(...)` values first, then alignment-based empirical estimation if needed.</text>
+
+  <rect x="420" y="130" width="360" height="90" class="boxA"/>
+  <text x="455" y="167" class="h">Input files</text>
+  <text x="455" y="193" class="txt">`.iqtree` report + codon alignment</text>
+
+  <polygon points="600,260 780,340 600,420 420,340" class="decision"/>
+  <text x="525" y="334" class="h">`pi(...)` found</text>
+  <text x="547" y="357" class="small">in `.iqtree`?</text>
+
+  <rect x="120" y="500" width="410" height="170" class="boxB"/>
+  <text x="145" y="536" class="h">YES: use IQ-TREE frequencies</text>
+  <text x="145" y="564" class="txt">Parse codon `pi(...)` entries directly.</text>
+  <text x="145" y="588" class="small">No fallback estimation needed.</text>
+
+  <rect x="670" y="460" width="430" height="250" class="boxC"/>
+  <text x="695" y="496" class="h">NO: empirical fallback from alignment</text>
+  <text x="695" y="524" class="txt">1) Read all codons from in-frame alignment</text>
+  <text x="695" y="547" class="txt">2) Convert U to T, skip missing/undefined codons</text>
+  <text x="695" y="570" class="txt">3) Expand IUPAC ambiguous symbols</text>
+  <text x="695" y="593" class="txt">4) Split ambiguous counts across compatible codons</text>
+  <text x="695" y="616" class="txt">5) Normalize so sum of frequencies = 1</text>
+  <text x="695" y="645" class="small">Applied for IQ-TREE 3 codon outputs missing `pi(...)` lines.</text>
+
+  <rect x="330" y="700" width="540" height="45" class="boxA"/>
+  <text x="350" y="729" class="code">Result: codon equilibrium frequencies passed to downstream codon-model calculations</text>
+
+  <path d="M600 220 L600 260" class="line"/>
+  <path d="M485 390 L325 500" class="line2"/>
+  <text x="430" y="456" class="yesno">YES</text>
+
+  <path d="M715 390 L815 460" class="line2"/>
+  <text x="758" y="436" class="yesno">NO</text>
+
+  <path d="M325 670 L330 700" class="line"/>
+  <path d="M885 710 L870 710" class="line"/>
+</svg>

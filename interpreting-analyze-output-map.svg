@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">csubst analyze output map</title>
+  <desc id="desc">A schematic map from csubst analyze command to major output files and how they are used.</desc>
+  <defs>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #374151; }
+      .h1 { font: 700 20px Arial, sans-serif; fill: #111827; }
+      .txt { font: 500 14px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 500 12px Arial, sans-serif; fill: #374151; }
+      .cmd { font: 700 18px 'Courier New', monospace; fill: #0f172a; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 12; }
+      .group1 { fill: #eff6ff; }
+      .group2 { fill: #ecfeff; }
+      .group3 { fill: #f0fdf4; }
+      .group4 { fill: #fff7ed; }
+      .line { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .line2 { stroke: #94a3b8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#f8fafc"/>
+
+  <text x="40" y="55" class="title">How to read major outputs of `csubst analyze`</text>
+  <text x="40" y="84" class="subtitle">Start from branch-level and combination-level tables, then drill down to site-level evidence.</text>
+
+  <rect x="420" y="120" width="360" height="80" class="card"/>
+  <text x="460" y="168" class="cmd">csubst analyze ...</text>
+
+  <path d="M600 200 L600 250" class="line"/>
+
+  <rect x="40" y="250" width="250" height="180" class="card group1"/>
+  <text x="60" y="280" class="h1">Branch summaries</text>
+  <text x="60" y="310" class="txt">`csubst_b.tsv`</text>
+  <text x="60" y="332" class="small">S/N substitutions per branch</text>
+  <text x="60" y="357" class="txt">`csubst_bs.tsv`</text>
+  <text x="60" y="379" class="small">branch x site substitutions</text>
+  <text x="60" y="404" class="txt">`csubst_s.tsv`</text>
+  <text x="60" y="426" class="small">total substitutions per site</text>
+
+  <rect x="330" y="250" width="540" height="220" class="card group2"/>
+  <text x="350" y="280" class="h1">Combination summaries (main results)</text>
+  <text x="350" y="310" class="txt">`csubst_cb_K.tsv`</text>
+  <text x="350" y="332" class="small">omegaC, OC/EC, dNC/dSC for K-branch combinations</text>
+  <text x="350" y="357" class="txt">`csubst_cb_stats.tsv`</text>
+  <text x="350" y="379" class="small">per-arity totals, medians, elapsed_sec, qualified counts</text>
+  <text x="350" y="404" class="txt">`csubst_cbs.tsv` (optional)</text>
+  <text x="350" y="426" class="small">combination x site details for follow-up inspection</text>
+  <text x="350" y="455" class="small">Tip: begin with `omegaCany2spe`, then inspect matching OC/EC columns.</text>
+
+  <rect x="910" y="250" width="250" height="180" class="card group3"/>
+  <text x="930" y="280" class="h1">Tree/context files</text>
+  <text x="930" y="310" class="txt">`csubst_tree.nwk`</text>
+  <text x="930" y="332" class="small">node labels + branch_id</text>
+  <text x="930" y="357" class="txt">`csubst_target_branch.txt`</text>
+  <text x="930" y="379" class="small">foreground branches</text>
+  <text x="930" y="404" class="txt">`csubst_marginal_branch.txt`</text>
+  <text x="930" y="426" class="small">marginal branches</text>
+
+  <rect x="260" y="530" width="680" height="170" class="card group4"/>
+  <text x="285" y="565" class="h1">Suggested reading order</text>
+  <text x="285" y="595" class="txt">1) `csubst_cb_2.tsv` for candidate convergent branch pairs (high `omegaCany2spe`)</text>
+  <text x="285" y="622" class="txt">2) `csubst_cb_stats.tsv` for global context and filtering impact</text>
+  <text x="285" y="649" class="txt">3) `csubst_cbs.tsv` / `csubst_bs.tsv` to localize supporting codon sites</text>
+  <text x="285" y="676" class="txt">4) `csubst_tree.nwk` and branch lists to map IDs back to lineages</text>
+
+  <path d="M600 250 L165 250" class="line2"/>
+  <path d="M600 250 L600 250" class="line2"/>
+  <path d="M600 250 L1035 250" class="line2"/>
+  <path d="M600 470 L600 530" class="line2"/>
+</svg>

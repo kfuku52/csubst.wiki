@@ -1,5 +1,11 @@
 # Installation and test run
 
+## Quick flow
+
+![Installation and test run flow](installation-test-run-flow.svg)
+
+Use this as a checklist from installation to a successful PGK example run.
+
 ## Recommended installation (conda)
 
 CSUBST runs on Python 3. Installation via Bioconda is recommended because

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+  <title id="title">Installation and test run flow</title>
+  <desc id="desc">Flowchart for installing CSUBST and validating with the PGK bundled dataset.</desc>
+  <defs>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 500 18px Arial, sans-serif; fill: #374151; }
+      .h { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 14px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 500 12px Arial, sans-serif; fill: #334155; }
+      .code { font: 700 12px 'Courier New', monospace; fill: #0f172a; }
+      .boxA { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2.2; rx: 14; }
+      .boxB { fill: #f0fdf4; stroke: #22c55e; stroke-width: 2.2; rx: 14; }
+      .boxC { fill: #fff7ed; stroke: #f97316; stroke-width: 2.2; rx: 14; }
+      .line { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .line2 { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="760" fill="#f8fafc"/>
+  <text x="40" y="56" class="title">Installation and first validation run</text>
+  <text x="40" y="86" class="subtitle">Use the conda path when possible, then verify with the bundled PGK dataset.</text>
+
+  <rect x="60" y="140" width="500" height="150" class="boxA"/>
+  <text x="85" y="176" class="h">Recommended install (conda)</text>
+  <text x="85" y="204" class="code">conda install bioconda::csubst</text>
+  <text x="85" y="230" class="small">Dependencies are resolved automatically.</text>
+
+  <rect x="620" y="140" width="500" height="150" class="boxA"/>
+  <text x="645" y="176" class="h">Alternative install (pip)</text>
+  <text x="645" y="204" class="code">pip install numpy cython</text>
+  <text x="645" y="228" class="code">pip install git+https://github.com/kfuku52/csubst</text>
+  <text x="645" y="254" class="small">Install IQ-TREE separately in the same environment.</text>
+
+  <rect x="340" y="340" width="500" height="120" class="boxB"/>
+  <text x="365" y="376" class="h">Check commands</text>
+  <text x="365" y="404" class="code">csubst -h</text>
+  <text x="365" y="426" class="code">csubst analyze -h</text>
+
+  <rect x="60" y="510" width="500" height="170" class="boxC"/>
+  <text x="85" y="546" class="h">Generate test data</text>
+  <text x="85" y="574" class="code">csubst dataset --name PGK</text>
+  <text x="85" y="600" class="small">Creates `alignment.fa`, `tree.nwk`, `foreground.txt`.</text>
+
+  <rect x="620" y="510" width="500" height="170" class="boxC"/>
+  <text x="645" y="546" class="h">Run analysis</text>
+  <text x="645" y="574" class="code">csubst analyze --alignment_file alignment.fa</text>
+  <text x="645" y="596" class="code">--rooted_tree_file tree.nwk --foreground foreground.txt</text>
+  <text x="645" y="622" class="small">Confirm outputs like `csubst_cb_*.tsv` are produced.</text>
+
+  <path d="M560 215 L620 215" class="line2"/>
+  <path d="M310 290 L470 340" class="line"/>
+  <path d="M870 290 L710 340" class="line"/>
+  <path d="M590 460 L310 510" class="line"/>
+  <path d="M590 460 L870 510" class="line"/>
+</svg>
