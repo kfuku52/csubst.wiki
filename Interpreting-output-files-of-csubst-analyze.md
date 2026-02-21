@@ -1,11 +1,5 @@
 **csubst analyze** produces various output files. The most important output file for many users would be `csubst_cb_K.tsv`, in which `omegaCany2spe` and `OCNany2spe` respectively correspond to *ω<sub>C</sub>* and *O<sub>C</sub><sup>N</sup>* discussed in [Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
-## Quick map of major outputs
-
-![Map of major `csubst analyze` outputs](interpreting-analyze-output-map.svg)
-
-Use this map to pick a starting file: `csubst_cb_K.tsv` for candidate convergence, then `csubst_cb_stats.tsv` and `csubst_cbs.tsv`/`csubst_bs.tsv` for context and site-level support.
-
 ## Output subset control (`--output_stat`)
 
 From v1.8.0, `csubst analyze` can limit which combinatorial statistics are computed and written:

@@ -5,12 +5,6 @@ It uses codon frequencies reported by IQ-TREE when available, and falls back
 to alignment-based empirical estimation when they are missing in some
 IQ-TREE 3 codon outputs.
 
-## Decision flow
-
-![Codon frequency source decision flow](codon-frequency-estimation-flow.svg)
-
-The flow reflects the implemented priority: parse `pi(...)` from `.iqtree` first, then use alignment-based empirical estimation only when needed.
-
 ## Frequency source priority
 
 1. Parse codon `pi(...)` values from the IQ-TREE `.iqtree` report.
