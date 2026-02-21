@@ -20,7 +20,7 @@ csubst analyze \
 | Mode | Example output directory |
 |---|---|
 | `intersection` | `csubst_site.branch_id23,51` |
-| `lineage` | `csubst_site.lineage.branch_id64,12` |
+| `lineage` | `csubst_site.lineage.branch_id63,2` |
 | `set,EXPR` | `csubst_site.set.expr12_or_14` |
 
 ## Output file matrix (default settings)
@@ -65,7 +65,7 @@ csubst site \
   --alignment_file alignment.fa \
   --rooted_tree_file tree.nwk \
   --mode lineage \
-  --branch_id 64,12
+  --branch_id 63,2
 ```
 
 Tree figure (`csubst_site.tree_site.pdf`):
