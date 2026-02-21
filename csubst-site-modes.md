@@ -4,7 +4,7 @@
 - `lineage`
 - `set,EXPR`
 
-## Quick start commands (PGK example)
+## Preparation (PGK example)
 
 ```bash
 # Prepare bundled test data and run analyze once
@@ -13,25 +13,6 @@ csubst analyze \
   --alignment_file alignment.fa \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
-
-# intersection (default)
-csubst site \
-  --alignment_file alignment.fa \
-  --rooted_tree_file tree.nwk \
-  --branch_id 23,51
-
-# lineage
-csubst site \
-  --alignment_file alignment.fa \
-  --rooted_tree_file tree.nwk \
-  --mode lineage \
-  --branch_id 64,12
-
-# set
-csubst site \
-  --alignment_file alignment.fa \
-  --rooted_tree_file tree.nwk \
-  --mode 'set,12|14'
 ```
 
 ## Output directory names (examples)
@@ -56,21 +37,61 @@ csubst site \
 | `csubst_site.state_S.tsv` | yes | no | no |
 | `csubst_site.tree.pdf` | no | yes | no |
 
-The matrix above reflects real outputs generated with the commands shown on this page.
+The matrix above reflects real outputs generated with the commands shown below.
 
-## Representative figures
+## Mode examples (command + tree/site figure pair)
 
-### intersection (default): `csubst_site.tree_site.pdf`
+### intersection (default)
+
+```bash
+csubst site \
+  --alignment_file alignment.fa \
+  --rooted_tree_file tree.nwk \
+  --branch_id 23,51
+```
+
+Tree figure (`csubst_site.tree_site.pdf`):
 
 ![Intersection mode tree+site plot (PGK)](csubst-site-mode-intersection-tree-site-pgk.png)
 
-### lineage: `csubst_site.pdf`
+Site figure (`csubst_site.pdf`):
 
-![Lineage mode site summary PDF (PGK)](csubst-site-mode-lineage-pgk.png)
+![Intersection mode site summary PDF (PGK)](csubst-site-mode-intersection-site-summary-pgk.png)
 
-### set: `csubst_site.pdf`
+### lineage
 
-![Set mode site summary PDF (PGK)](csubst-site-mode-set-pgk.png)
+```bash
+csubst site \
+  --alignment_file alignment.fa \
+  --rooted_tree_file tree.nwk \
+  --mode lineage \
+  --branch_id 64,12
+```
+
+Tree figure (`csubst_site.tree_site.pdf`):
+
+![Lineage mode tree+site plot (PGK)](csubst-site-mode-lineage-tree-site-pgk.png)
+
+Site figure (`csubst_site.pdf`):
+
+![Lineage mode site summary PDF (PGK)](csubst-site-mode-lineage-site-summary-pgk.png)
+
+### set
+
+```bash
+csubst site \
+  --alignment_file alignment.fa \
+  --rooted_tree_file tree.nwk \
+  --mode 'set,12|14'
+```
+
+Tree figure (`csubst_site.tree_site.pdf`):
+
+![Set mode tree+site plot (PGK)](csubst-site-mode-set-tree-site-pgk.png)
+
+Site figure (`csubst_site.pdf`):
+
+![Set mode site summary PDF (PGK)](csubst-site-mode-set-site-summary-pgk.png)
 
 ## Representative table columns in `csubst_site.tsv`
 
