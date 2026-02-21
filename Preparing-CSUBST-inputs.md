@@ -28,11 +28,10 @@ cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](https://www.bork.embl.de/pal2nal/) or [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
 
 ```
-transeq \
--sequence cds.unaligned.fasta \
--outseq pep.unaligned.fasta \
--frame 1 \
--table 0
+cdskit translate \
+--seqfile cds.unaligned.fasta \
+--outfile pep.unaligned.fasta \
+--codontable 1
 
 mafft \
 --auto \
