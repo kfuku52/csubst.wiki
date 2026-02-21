@@ -4,7 +4,7 @@
 Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](https://iqtree.github.io/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](https://www.atgc-montpellier.fr/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
 
 ### Tree rooting
-Unrooted trees can be rooted by several methods including midpoint rooting (e.g., [FigTree](https://github.com/rambaut/figtree) and [phytools](https://www.phytools.org/)), the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstrapping with non-reversible models (e.g., [IQ-TREE](https://iqtree.github.io/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) provides some of these options.
+Unrooted trees can be rooted by several methods including midpoint rooting (e.g., [FigTree](https://github.com/rambaut/figtree) and [phytools](https://www.phytools.org/)), the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstrapping with non-reversible models (e.g., [IQ-TREE](https://iqtree.github.io/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) supports MAD, ND (minimum-variance), midpoint, and outgroup rooting.
 
 ## In-frame codon alignment
 
@@ -25,7 +25,7 @@ cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
 ```
 ### Generating codon alignments
-With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](https://www.bork.embl.de/pal2nal/) or [`tranalign`](https://emboss.sourceforge.net/apps/cvs/emboss/apps/tranalign.html).
+With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](https://www.bork.embl.de/pal2nal/) or [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
 
 ```
 transeq \
@@ -40,11 +40,10 @@ mafft \
 pep.unaligned.fasta \
 > pep.aligned.fasta
 
-tranalign \
--table 0 \
--asequence cds.unaligned.fasta \
--bsequence pep.aligned.fasta \
--outseq cds.aligned.fasta
+cdskit backalign \
+--seqfile cds.unaligned.fasta \
+--aa_aln pep.aligned.fasta \
+--outfile cds.aligned.fasta
 ```
 
 ### Trimming poorly aligned codon sites
