@@ -21,7 +21,7 @@ csubst analyze \
 |---|---|
 | `intersection` | `csubst_site.branch_id23,51` |
 | `lineage` | `csubst_site.lineage.branch_id63,2` |
-| `set,EXPR` | `csubst_site.set.expr12_or_14` |
+| `set,EXPR` | `csubst_site.set.expr44_or_9_or_61` |
 
 ## Output file matrix (default settings)
 
@@ -82,7 +82,7 @@ Site figure (`csubst_site.pdf`):
 csubst site \
   --alignment_file alignment.fa \
   --rooted_tree_file tree.nwk \
-  --mode 'set,12|14'
+  --mode 'set,44|9|61'
 ```
 
 Tree figure (`csubst_site.tree_site.pdf`):
