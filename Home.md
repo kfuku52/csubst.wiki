@@ -6,6 +6,8 @@
 
 [Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
 
+[Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
+
 [Interpreting output files of `csubst analyze`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
 [Interpreting output files of `csubst site`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
