@@ -25,7 +25,7 @@ cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
 | cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
 ```
 ### Generating codon alignments
-With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [PAL2NAL](https://www.bork.embl.de/pal2nal/) or [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
+With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
 
 ```
 cdskit translate \
