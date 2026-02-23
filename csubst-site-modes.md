@@ -52,11 +52,7 @@ csubst site \
 
 Tree figure (`csubst_site.tree_site.pdf`):
 
-![Intersection mode tree+site plot (PGK)](csubst-site-mode-intersection-tree-site-pgk.png)
-
-Site figure (`csubst_site.pdf`):
-
-![Intersection mode site summary PDF (PGK)](csubst-site-mode-intersection-site-summary-pgk.png)
+![](https://github.com/user-attachments/assets/ba2deae9-c3b8-4e5b-b223-1674430bb21c)
 
 ### lineage
 
@@ -68,7 +64,7 @@ csubst site \
   --branch_id 63,2
 ```
 
-![Lineage mode tree+site plot (PGK)](csubst-site-mode-lineage-tree-site-pgk.png)
+![](https://github.com/user-attachments/assets/b49a433e-901e-4db0-804d-b2c00bd08f5c)
 
 ### set
 
@@ -77,9 +73,11 @@ csubst site \
   --alignment_file alignment.fa \
   --rooted_tree_file tree.nwk \
   --mode 'set,any,23-51'
+
 ```
 
-<img width="2286" height="1352" alt="image" src="https://github.com/user-attachments/assets/18c36b6b-552d-4692-9996-6cf858496420" />
+![image](https://github.com/user-attachments/assets/4a5fa828-6575-4b6c-ba84-678a112dfec9)
+
 
 ## Representative table columns in `csubst_site.tsv`
 
