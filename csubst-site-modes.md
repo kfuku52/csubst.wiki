@@ -79,37 +79,7 @@ csubst site \
   --mode 'set,any,23-51'
 ```
 
-Tree figure (`csubst_site.tree_site.pdf`):
-
-![Set mode tree+site plot (PGK)](csubst-site-mode-set-tree-site-pgk.png)
-
-For `--mode set`, the tree title now includes both the expression and substitution type:
-`Focal branch IDs: ...; Operation: 23-51 (any2any)`
-
-Site figure (`csubst_site.pdf`):
-
-![Set mode site summary PDF (PGK)](csubst-site-mode-set-site-summary-pgk.png)
-
-Examples of the three non-OR operators in `any2any`:
-
-```bash
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,any2any,23&51'
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,any2any,23-51'
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,any2any,23^51'
-```
-
-![Set mode operators in any2any (PGK)](csubst-site-mode-set-operators-any2any-pgk.png)
-
-Examples with other substitution types (`any2spe`, `spe2any`, `spe2spe`) using the same expression:
-
-```bash
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,any2any,23-51'
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,any2spe,23-51'
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,spe2any,23-51'
-csubst site --alignment_file alignment.fa --rooted_tree_file tree.nwk --mode 'set,spe2spe,23-51'
-```
-
-![Set mode substitution-type comparison (PGK)](csubst-site-mode-set-stat-types-pgk.png)
+<img width="2286" height="1352" alt="image" src="https://github.com/user-attachments/assets/18c36b6b-552d-4692-9996-6cf858496420" />
 
 ## Representative table columns in `csubst_site.tsv`
 
