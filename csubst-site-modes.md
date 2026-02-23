@@ -70,10 +70,6 @@ csubst site \
 
 ![Lineage mode tree+site plot (PGK)](csubst-site-mode-lineage-tree-site-pgk.png)
 
-Site figure (`csubst_site.pdf`):
-
-<img width="1932" height="1571" alt="image" src="https://github.com/user-attachments/assets/f40e5b29-377f-4270-8f7a-fa67b316ea34" />
-
 ### set
 
 ```bash
