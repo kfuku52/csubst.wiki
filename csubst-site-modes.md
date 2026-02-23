@@ -21,7 +21,7 @@ csubst analyze \
 |---|---|
 | `intersection` | `csubst_site.branch_id23,51` |
 | `lineage` | `csubst_site.lineage.branch_id63,2` |
-| `set,SUBTYPE,EXPR` | `csubst_site.set.any2spe.expr44_or_9_or_61` |
+| `set,SUBTYPE,EXPR` | `csubst_site.set.any.expr44_or_9_or_61` |
 
 ## Output file matrix (default settings)
 
@@ -77,6 +77,34 @@ csubst site \
 ```
 
 ![image](https://github.com/user-attachments/assets/4a5fa828-6575-4b6c-ba84-678a112dfec9)
+
+### Set-mode posterior probability (PP)
+
+In `csubst site --mode "set,<type>,<expr>"`, site probabilities are computed from **branch-wise nonsynonymous substitution PP** and then combined by the set expression.
+
+- `<type>=any`: one PP value per site per branch (`sum` over all amino-acid transitions)
+- `<type>=spe`: one PP value per site per descendant amino acid (`sum` over source states)
+
+For each branch/channel, a boolean mask is created by:
+
+- `PP >= --min_single_prob`
+
+The expression is then evaluated with both boolean and PP propagation:
+
+- `|` : bool OR, PP = `max`
+- `&` : bool AND, PP = `min`
+- `-` : bool `left AND NOT right`, PP = left PP
+- `^` : bool XOR, PP = `max`
+
+`A` means “all other non-root branches”; its PP is the per-site/channel maximum across those branches.
+
+Final site-level outputs:
+
+- `N_set_expr` (selected or not)
+- `N_set_expr_prob` (site PP; max across channels)
+- for `spe`, channel info (`N_set_expr_channel_index/label`) is also stored.
+
+Displayed sites in `csubst_site.tree_site.*` are selected from `N_set_expr` and ranked by `N_set_expr_prob` when too many sites are available.
 
 
 ## Representative table columns in `csubst_site.tsv`
