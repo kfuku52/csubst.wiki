@@ -68,8 +68,6 @@ csubst site \
   --branch_id 63,2
 ```
 
-Tree figure (`csubst_site.tree_site.pdf`):
-
 ![Lineage mode tree+site plot (PGK)](csubst-site-mode-lineage-tree-site-pgk.png)
 
 Site figure (`csubst_site.pdf`):
