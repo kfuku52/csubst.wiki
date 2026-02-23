@@ -74,7 +74,7 @@ Tree figure (`csubst_site.tree_site.pdf`):
 
 Site figure (`csubst_site.pdf`):
 
-![Lineage mode site summary PDF (PGK)](csubst-site-mode-lineage-site-summary-pgk.png)
+<img width="1932" height="1571" alt="image" src="https://github.com/user-attachments/assets/f40e5b29-377f-4270-8f7a-fa67b316ea34" />
 
 ### set
 
@@ -82,7 +82,7 @@ Site figure (`csubst_site.pdf`):
 csubst site \
   --alignment_file alignment.fa \
   --rooted_tree_file tree.nwk \
-  --mode 'set,any2any,23-51'
+  --mode 'set,any,23-51'
 ```
 
 Tree figure (`csubst_site.tree_site.pdf`):
