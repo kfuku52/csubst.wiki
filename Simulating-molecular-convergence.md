@@ -62,6 +62,35 @@ When `--export_true_asr yes` (default), `csubst simulate` also writes:
 
 These files are IQ-TREE-compatible and can be passed to `csubst analyze` via `--iqtree_*`.
 
+## How to compare estimated ASR vs truth ASR
+
+1. Run `csubst simulate` (default `--export_true_asr yes`) to produce `simulate.fa` and `simulate_true_asr.*`.
+2. Run standard `csubst analyze` on `simulate.fa` (estimated ASR path).
+3. Run `csubst analyze` again on `simulate.fa` but pass `simulate_true_asr.*` via `--iqtree_state/--iqtree_treefile/--iqtree_rate/--iqtree_iqtree/--iqtree_log` (truth ASR path).
+4. Compare `csubst_cb_2.tsv` outputs (e.g., `omegaCany2any`, `omegaCany2dif`, `omegaCany2spe`, and `_nocalib` columns).
+
+## PEPC truth-vs-estimated ASR scatterplots (log10)
+
+The figure below is a PEPC simulation benchmark (3x2 panels):
+
+- top row: calibrated `omegaCany2any`, `omegaCany2dif`, `omegaCany2spe`
+- bottom row: corresponding `_nocalib` metrics
+- red points: `OCN >= 1.0`, blue points: `OCN < 1.0`
+
+![PEPC omegaC truth-vs-estimated scatterplots (log10)](https://raw.githubusercontent.com/kfuku52/csubst/master/reports/issue93_truth_asr_vs_estimated_asr/pepc/omegaC_truth_vs_estimated_scatter_log10_panel_3x2_ocn_ge1_color.png)
+
+Interpretation:
+
+- Calibrated metrics show moderate truth-vs-estimated agreement in log space.
+- `_nocalib` metrics show weaker agreement than calibrated metrics.
+- `OCN >= 1.0` combinations are sparse, so most points are low-OCN comparisons.
+
+Related artifacts:
+
+- Summary TSV: [`omegaC_truth_vs_estimated_log10_panel_3x2_ocn_ge1_color_summary.tsv`](https://raw.githubusercontent.com/kfuku52/csubst/master/reports/issue93_truth_asr_vs_estimated_asr/pepc/omegaC_truth_vs_estimated_log10_panel_3x2_ocn_ge1_color_summary.tsv)
+- Runtime / RAM TSV: [`runtime_peak_ram.tsv`](https://raw.githubusercontent.com/kfuku52/csubst/master/reports/issue93_truth_asr_vs_estimated_asr/pepc/runtime_peak_ram.tsv)
+- Validation issue: [Issue #94](https://github.com/kfuku52/csubst/issues/94)
+
 ## Convergence metrics in the foreground branches (`csubst_cb_2.tsv`, `is_fg=="Y"`)
 
 | branch_id_1 | branch_id_2 | dist_bl | dist_node_num | branch_num_fg | branch_num_mg | is_fg | is_mf | is_mg | omegaCany2any | omegaCany2dif | omegaCany2spe | omegaCdif2any | omegaCdif2dif | omegaCdif2spe | omegaCspe2any | omegaCspe2dif | omegaCspe2spe | dNCany2any | dNCany2dif | dNCany2spe | dNCdif2any | dNCdif2dif | dNCdif2spe | dNCspe2any | dNCspe2dif | dNCspe2spe | dSCany2any | dSCany2dif | dSCany2spe | dSCdif2any | dSCdif2dif | dSCdif2spe | dSCspe2any | dSCspe2dif | dSCspe2spe | OCNCoD | OCSCoD | OCN_linreg_residual | OCS_linreg_residual | N_sub_1 | N_sub_2 | S_sub_1 | S_sub_2 | OCNany2any | OCNany2dif | OCNany2spe | OCNdif2any | OCNdif2dif | OCNdif2spe | OCNspe2any | OCNspe2dif | OCNspe2spe | OCSany2any | OCSany2dif | OCSany2spe | OCSdif2any | OCSdif2dif | OCSdif2spe | OCSspe2any | OCSspe2dif | OCSspe2spe | ECNany2any | ECNany2dif | ECNany2spe | ECNdif2any | ECNdif2dif | ECNdif2spe | ECNspe2any | ECNspe2dif | ECNspe2spe | ECSany2any | ECSany2dif | ECSany2spe | ECSdif2any | ECSdif2dif | ECSdif2spe | ECSspe2any | ECSspe2dif | ECSspe2spe | omegaCany2any_nocalib | omegaCany2dif_nocalib | omegaCany2spe_nocalib | omegaCdif2any_nocalib | omegaCdif2dif_nocalib | omegaCdif2spe_nocalib | omegaCspe2any_nocalib | omegaCspe2dif_nocalib | omegaCspe2spe_nocalib | dSCany2any_nocalib | dSCany2dif_nocalib | dSCany2spe_nocalib | dSCdif2any_nocalib | dSCdif2dif_nocalib | dSCdif2spe_nocalib | dSCspe2any_nocalib | dSCspe2dif_nocalib | dSCspe2spe_nocalib |
