@@ -9,7 +9,7 @@ When installed via `conda`/`pip`, core Python dependencies (including
 External and optional tools:
 
 - [IQ-TREE](https://iqtree.github.io/) (**Required:** version 2.0.0 or later)
-- [pyvolve](https://github.com/sjspielman/pyvolve) (Optional: required for `csubst simulate`)
+- `csubst simulate` backend is bundled in CSUBST (vendored pyvolve code), so no separate pyvolve installation is required.
 - [PyMOL](https://pymol.org/2/) (Optional: required for `csubst site --pdb`; open-source builds are available via [conda](https://anaconda.org/conda-forge/pymol-open-source) or [brew](https://github.com/brewsci/homebrew-bio))
 - [MAFFT](https://mafft.cbrc.jp/alignment/software/) (Optional: required for `csubst site --pdb`)
 - [biopython](https://biopython.org/) (Optional: required for `csubst site --pdb besthit`)

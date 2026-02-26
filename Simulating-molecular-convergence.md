@@ -1,4 +1,6 @@
-**CSUBST** can simulate codon evolution along the rooted tree in `--rooted_tree_file` with convergence in the taxa specified by `--foreground`. Parameters such as codon frequencies are estimated from `--alignment_file`. Before using `csubst simulate`, please make sure to install [**pyvolve**](https://github.com/sjspielman/pyvolve), which is not automatically installed with CSUBST.
+**CSUBST** can simulate codon evolution along the rooted tree in `--rooted_tree_file` with convergence in the taxa specified by `--foreground`. Parameters such as codon frequencies are estimated from `--alignment_file`.
+
+`csubst simulate` now works out-of-the-box (no separate pyvolve installation is required).
 
 ## Usage
 ```
@@ -16,13 +18,26 @@ csubst simulate \
 --background_omega 0.2 \
 --foreground_omega 5 \
 --foreground_scaling_factor 2 \
---convergent_amino_acids random1
+--convergent_amino_acids random1 \
+--export_true_asr yes \
+--true_asr_prefix simulate_true_asr
 
 # Run csubst analyze
 csubst analyze \
 --alignment_file simulate.fa \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt
+
+# Analyze with simulation truth-ASR files (optional)
+csubst analyze \
+--alignment_file simulate.fa \
+--rooted_tree_file tree.nwk \
+--foreground foreground.txt \
+--iqtree_state simulate_true_asr.state \
+--iqtree_treefile simulate_true_asr.treefile \
+--iqtree_rate simulate_true_asr.rate \
+--iqtree_iqtree simulate_true_asr.iqtree \
+--iqtree_log simulate_true_asr.log
 ```
 
 ## Input tree (`tree.nwk`, foreground lineages in color)
@@ -33,6 +48,19 @@ csubst analyze \
 
 ## Simulated alignment (`simulate.fa`)
 <img width="1310" alt="image" src="https://user-images.githubusercontent.com/19270515/159281860-f6b7e8ba-2860-4e9f-8d7b-305a5378b6ac.png">
+
+## True-ASR export files (default: enabled)
+
+When `--export_true_asr yes` (default), `csubst simulate` also writes:
+
+- `simulate_true_asr.state`
+- `simulate_true_asr.treefile`
+- `simulate_true_asr.rate`
+- `simulate_true_asr.iqtree`
+- `simulate_true_asr.log`
+- `simulate_true_asr.anc.fa`
+
+These files are IQ-TREE-compatible and can be passed to `csubst analyze` via `--iqtree_*`.
 
 ## Convergence metrics in the foreground branches (`csubst_cb_2.tsv`, `is_fg=="Y"`)
 

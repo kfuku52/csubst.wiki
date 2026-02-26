@@ -18,6 +18,8 @@ See the [IQ-TREE site](https://iqtree.github.io/) for installation details.
 # NumPy and Cython should be available before csubst installation
 pip install numpy cython
 pip install git+https://github.com/kfuku52/csubst
+
+# No separate pyvolve install is required for `csubst simulate`.
 ```
 
 ## Check installation
@@ -25,6 +27,7 @@ pip install git+https://github.com/kfuku52/csubst
 ```bash
 csubst -h
 csubst analyze -h
+csubst simulate -h
 ```
 
 If help text is printed, installation is working.
