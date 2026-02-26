@@ -9,7 +9,7 @@ csubst dataset --name PGK
 
 # Run csubst analyze
 csubst analyze \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt
 ```
@@ -25,7 +25,7 @@ Before executing this command, please ensure that all necessary packages for csu
 ```
 # Run csubst site
 csubst site \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51 \
 --pdb besthit
@@ -87,16 +87,16 @@ It's also important to check the csubst_site.2X15.fa file to ensure that the pro
 ```
 # Run csubst site
 csubst site \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51 \
---untrimmed_cds untrimmed_cds.fa
+--untrimmed_cds untrimmed_cds.fa.gz
 ```
 The above command will produce some files in the newly created subdirectory `csubst_site.branch_id23,51`. `--untrimmed_cds` is necessary to align the numbering of amino acid sites between the input alignment and a complete protein sequence without trimming (which should be identical to the sequence for homology modeling).
 
 ### Homology modeling
 
-To visualize the protein structure, a `pdb` file is needed, so let's create one for this protein using [SWISS-MODEL](https://swissmodel.expasy.org/). Start a new modeling project from [here](https://swissmodel.expasy.org/interactive), copy-and-paste the content of `csubst_site_Homo_sapiens_ENSG00000170950.fasta`, and then click the `Build Model` button. It may take a couple of minutes to complete the query. When the modeling is completed, download the project by clicking the `Save Project as Archive (Zip)` button.
+To visualize the protein structure, a `PDB` file is needed, so let's create one for this protein using [SWISS-MODEL](https://swissmodel.expasy.org/). Start a new modeling project from [here](https://swissmodel.expasy.org/interactive), copy-and-paste the content of `csubst_site_Homo_sapiens_ENSG00000170950.fasta`, and then click the `Build Model` button. It may take a couple of minutes to complete the query. When the modeling is completed, download the project by clicking the `Save Project as Archive (Zip)` button.
 ![image](https://user-images.githubusercontent.com/19270515/108716874-ecf5d500-751c-11eb-9f46-9e7468bf1114.png)
 
 ### UCSF Chimera

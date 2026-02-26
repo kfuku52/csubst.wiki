@@ -60,7 +60,7 @@ Run with one thread and fixed analysis flags:
 
 ```bash
 csubst analyze \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --threads 1 \
@@ -79,7 +79,7 @@ Use `/usr/bin/time -l -p` on macOS:
 
 ```bash
 /usr/bin/time -l -p csubst analyze \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --threads 4 \

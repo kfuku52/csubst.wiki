@@ -10,7 +10,7 @@
 # Prepare bundled test data and run analyze once
 csubst dataset --name PGK
 csubst analyze \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
@@ -45,7 +45,7 @@ The matrix above reflects real outputs generated with the commands shown below.
 
 ```bash
 csubst site \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --branch_id 23,51
 ```
@@ -58,7 +58,7 @@ Tree figure (`csubst_site.tree_site.pdf`):
 
 ```bash
 csubst site \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --mode lineage \
   --branch_id 63,2
@@ -70,10 +70,9 @@ csubst site \
 
 ```bash
 csubst site \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --mode 'set,any,23-51'
-
 ```
 
 ![image](https://github.com/user-attachments/assets/4a5fa828-6575-4b6c-ba84-678a112dfec9)

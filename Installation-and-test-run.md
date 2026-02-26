@@ -40,10 +40,14 @@ csubst dataset --name PGK
 
 # Run csubst analyze
 csubst analyze \
-  --alignment_file alignment.fa \
+  --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
+
+`csubst dataset` now writes bundled FASTA files as gzip-compressed files
+(`alignment.fa.gz`, `untrimmed_cds.fa.gz`). CSUBST accepts both plain
+`.fa/.fasta` and compressed `.fa.gz/.fasta.gz` inputs.
 
 For usage details and output interpretation, see the
 [CSUBST Wiki](https://github.com/kfuku52/csubst/wiki).

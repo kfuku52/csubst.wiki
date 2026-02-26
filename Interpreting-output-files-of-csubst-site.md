@@ -6,7 +6,7 @@ This page explains the main output files and how to interpret them.
 ```bash
 # Example (after csubst analyze)
 csubst site \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51
 ```
@@ -49,7 +49,7 @@ Enable with:
 
 ```bash
 csubst site \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --branch_id 23,51 \
 --tree_site_plot yes \

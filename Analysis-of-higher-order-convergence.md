@@ -11,7 +11,7 @@ csubst dataset --name PEPC
 
 # Run csubst analyze
 csubst analyze \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \
@@ -57,7 +57,7 @@ csubst dataset --name PEPC
 
 # Run csubst analyze
 csubst analyze \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \
@@ -73,7 +73,7 @@ csubst dataset --name PEPC
 
 # Run csubst analyze
 csubst analyze \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --fg_exclude_wg no \

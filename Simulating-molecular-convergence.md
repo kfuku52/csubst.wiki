@@ -7,7 +7,7 @@ csubst dataset --name PGK
 
 # Run csubst simulate
 csubst simulate \
---alignment_file alignment.fa \
+--alignment_file alignment.fa.gz \
 --rooted_tree_file tree.nwk \
 --foreground foreground.txt \
 --num_simulated_site 500 \
@@ -28,7 +28,7 @@ csubst analyze \
 ## Input tree (`tree.nwk`, foreground lineages in color)
 <img width="446" alt="image" src="https://user-images.githubusercontent.com/19270515/159277502-88d6a439-37b2-438a-801e-b3ee55a54555.png">
 
-## Input alignment (`alignment.fa`)
+## Input alignment (`alignment.fa.gz`)
 <img width="1310" alt="image" src="https://user-images.githubusercontent.com/19270515/159277860-1c1688b7-b5aa-4b9e-9dbc-059d438ea3e6.png">
 
 ## Simulated alignment (`simulate.fa`)
