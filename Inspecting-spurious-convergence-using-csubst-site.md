@@ -1,7 +1,16 @@
-This page showcases typical examples of spurious convergence, that may be detected even with the high accuracy of *ω<sub>C</sub>*. These instances can be examined through the substitution patterns presented in the `csubst_site.pdf`.
+# Inspecting spurious convergence using `csubst sites`
 
-For a general guide to `csubst site` outputs (including the tree+site plot), see:
-[Interpreting output files of `csubst site`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site).
+This page keeps the historical URL, but the current command is `csubst sites`
+(`csubst site` remains a legacy alias).
+
+Typical spurious-convergence cases can be examined through the summary PDF
+written by `csubst sites`:
+
+- `csubst_site.pdf`
+- `csubst_site.<PDB_ID>.pdf` when `--pdb` is used
+
+For a general guide to current `csubst sites` outputs, see:
+[Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
 
 ## Reliable pattern
 
@@ -9,7 +18,14 @@ For a general guide to `csubst site` outputs (including the tree+site plot), see
 
 ## Spurious case 1: Unnaturally localized convergent/divergent substitutions
 
-This particular pattern often appears in misaligned sequences, which might include splicing variants represented inconsistently among species. Please note that the near-complete absence of synonymous convergence, which should be represented by grey bars in the 3rd panel, poses a challenge in effectively reducing false detections in these examples, even with the application of *ω<sub>C</sub>*. For further details, refer to Supplementary Text 12 in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
+This pattern often appears in misaligned sequences, including cases where
+splicing variants are represented inconsistently among species. In these
+examples, the near-complete absence of synonymous convergence (the gray bars in
+the summary PDF) makes it difficult for even *ω<sub>C</sub>* to suppress the
+false signal completely.
+
+For background, see Supplementary Text 12 in
+[Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
 <img width="657" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/1e5e1e99-d04e-49af-9d10-fd001f29f671">
 

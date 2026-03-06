@@ -1,56 +1,99 @@
-# Ancestral state tree plots
+# Inspect outputs and ancestral state tree plots
 
-`csubst analyze` can optionally generate per-site ancestral-state tree PDFs.
-This is useful for quickly inspecting site-wise state uncertainty on internal
-branches.
+This page keeps the historical URL, but the current workflow is based on
+`csubst inspect`, not `csubst search`.
 
-## Related options
+## What `csubst inspect` writes
 
-- `--plot_state_aa yes|no` (default: `no`)
-- `--plot_state_codon yes|no` (default: `no`)
+By default, `csubst inspect` writes into `csubst_inspect/` with file names that
+start with `csubst_`. Common outputs include:
 
-Both options can generate many files (roughly one PDF per codon site per
-trait), so they are usually enabled only for focused inspection runs.
+- `csubst_alignment_codon.fa`
+- `csubst_alignment_aa.fa`
+- `csubst_alignment_3di.fa` when `--nonsyn_recode 3di20`
+- `csubst_tree.nwk`
+- `csubst_branch_id.pdf` and related tree-label variants
+- `csubst_branch_map.tsv` plus trait-specific branch maps
+- `csubst_site_index_map.tsv` when site filtering changes the internal site axis
 
-## Output directories and file names
+Use `inspect` when you want branch maps, alignment exports, ancestral-state tree
+plots, or 3Di smoke-mode diagnostics without running convergence statistics.
 
-When enabled, `csubst analyze` writes:
+## State-plot options
 
-- `csubst_plot_state_aa/`
-- `csubst_plot_state_codon/`
+`csubst inspect` accepts:
 
-Each PDF is named as:
+- `--plot_state_aa no|all|SITE_SPEC`
+- `--plot_state_codon no|all|SITE_SPEC`
 
-- `csubst_state_<trait>_aa_<site>.pdf`
-- `csubst_state_<trait>_codon_<site>.pdf`
+`SITE_SPEC` supports two forms:
 
-`<site>` is 1-based and zero-padded.
+- `2,5,10`: one multi-page PDF with one selected site per page
+- `2-5-10`: one single-page PDF with concatenated site labels
 
-## What is shown
+Notes:
 
-- `--plot_state_aa yes`:
-  ancestral amino-acid states are shown with posterior-aware logos on internal
-  nodes (frequency information retained), while leaves reflect observed states.
-- `--plot_state_codon yes`:
-  codon-state trees are written in the same per-site format.
+- `all` writes one multi-page PDF covering all retained sites.
+- `yes`/`no` style toggles are no longer accepted for these options.
+- Site numbers are 1-based alignment codon positions after input loading.
 
-## Example figure
+## Output file names
 
-PGK amino-acid example (alignment site 323; rendered from `--plot_state_aa` output):
+State-tree PDFs are written directly into `csubst_inspect/`; there are no longer
+separate `csubst_plot_state_*` directories.
+
+Examples:
+
+- `csubst_state_TRAIT_aa_all.pdf`
+- `csubst_state_TRAIT_aa_2,5,10.pdf`
+- `csubst_state_TRAIT_codon_417.pdf`
+- `csubst_state_TRAIT_codon_2-5-10.pdf`
+
+The exact trait token depends on the foreground table columns. When no explicit
+trait names are supplied, placeholder trait names may be omitted from the final
+file name.
+
+## Example run
+
+```bash
+# Prepare bundled test data
+csubst dataset --name PGK
+
+# Inspect alignments, branch maps, and ancestral-state trees
+csubst inspect \
+  --alignment_file alignment.fa.gz \
+  --rooted_tree_file tree.nwk \
+  --foreground foreground.txt \
+  --plot_state_aa all \
+  --plot_state_codon 417
+```
+
+This writes the standard inspect outputs plus selected state-tree PDFs into
+`csubst_inspect/`.
+
+## What the plots show
+
+- `--plot_state_aa`:
+  ancestral amino-acid states are shown on internal nodes with posterior-aware
+  logos; leaves show observed states.
+- `--plot_state_codon`:
+  codon-state trees are rendered in the same layout using codon labels.
+
+PGK amino-acid example (alignment site 323):
 
 ![Ancestral state plot example (PGK site 323)](ancestral-state-plot-example-pgk-site323.png)
 
-PGK codon example (alignment site 417; rendered from `--plot_state_codon` output):
+PGK codon example (alignment site 417):
 
 ![Ancestral codon state plot example (PGK site 417)](ancestral-state-plot-example-pgk-codon-site417.png)
 
 ## Performance notes
 
-State-tree plotting uses the standard parallel controls:
+State-tree plotting uses the standard runtime controls:
 
 - `--threads`
 - `--parallel_backend`
 - `--parallel_chunk_factor`
 
-For large alignments, using multiple threads can reduce wall time, but output
-volume can still be substantial.
+Large alignments can still generate large PDFs, so it is often better to start
+with a focused site list before using `all`.

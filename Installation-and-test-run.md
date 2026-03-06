@@ -26,29 +26,38 @@ pip install git+https://github.com/kfuku52/csubst
 
 ```bash
 csubst -h
-csubst analyze -h
+csubst search -h
+csubst inspect -h
+csubst sites -h
 csubst simulate -h
 ```
 
-If help text is printed, installation is working.
+Legacy aliases `csubst analyze -h` and `csubst site -h` are still accepted, but
+the wiki uses the current command names `search` and `sites`.
 
 ## Test run (bundled PGK dataset)
 
 CSUBST ships with example datasets. The following commands should finish in a
-few minutes and produce analysis output files (for example `csubst_cb_*.tsv`).
+few minutes and write the main search outputs into `csubst_search/`.
 
 ```bash
 # Generate a test dataset
 csubst dataset --name PGK
 
-# Run csubst analyze
-csubst analyze \
+# Run csubst search
+csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
 
-`csubst dataset` now writes bundled FASTA files as gzip-compressed files
+Main search outputs are written with the default prefix `csubst_`, for example:
+
+- `csubst_search/csubst_cb_2.tsv`
+- `csubst_search/csubst_cb_stats.tsv`
+- `csubst_search/csubst_b.tsv`
+
+`csubst dataset` writes bundled FASTA files as gzip-compressed files
 (`alignment.fa.gz`, `untrimmed_cds.fa.gz`). CSUBST accepts both plain
 `.fa/.fasta` and compressed `.fa.gz/.fasta.gz` inputs.
 

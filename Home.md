@@ -1,3 +1,12 @@
+# CSUBST Wiki
+
+Current primary commands:
+
+- `csubst search` (legacy alias: `csubst analyze`)
+- `csubst inspect`
+- `csubst sites` (legacy alias: `csubst site`)
+- `csubst simulate`
+
 ## Getting started
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
@@ -8,13 +17,13 @@
 
 [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
 
-[Interpreting output files of `csubst analyze`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
+[Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
-[Interpreting output files of `csubst site`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
+[Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
 
-[csubst site modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
+[`csubst sites` modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
 
-[Ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
+[Inspect outputs and ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
 
 [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
 
@@ -22,11 +31,11 @@
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
-[Analysis of higher order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
+[Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 
 [Mapping convergent substitutions on protein structures](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures)
 
-[Inspecting spurious convergence using `csubst site`](https://github.com/kfuku52/csubst/wiki/Inspecting-spurious-convergence-using-csubst-site)
+[Inspecting spurious convergence using `csubst sites`](https://github.com/kfuku52/csubst/wiki/Inspecting-spurious-convergence-using-csubst-site)
 
 [Simulating molecular convergence](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence)
 
