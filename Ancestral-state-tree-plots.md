@@ -14,7 +14,7 @@ start with `csubst_`. Common outputs include:
 - `csubst_tree.nwk`
 - `csubst_branch_id.pdf` and related tree-label variants
 - `csubst_branch_map.tsv` plus trait-specific branch maps
-- `csubst_site_index_map.tsv` when site filtering changes the internal site axis
+- `csubst_sites_index_map.tsv` when site filtering changes the internal site axis
 
 Use `inspect` when you want branch maps, alignment exports, ancestral-state tree
 plots, or 3Di smoke-mode diagnostics without running convergence statistics.

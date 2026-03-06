@@ -24,9 +24,9 @@ csubst search \
 
 | Mode | Example output directory |
 |---|---|
-| `intersection` | `csubst_site.branch_id23,51` |
-| `lineage` | `csubst_site.lineage.branch_id63,2` |
-| `set,SUBTYPE,EXPR` | `csubst_site.set.any.expr44_or_9_or_61` |
+| `intersection` | `csubst_sites.branch_id23,51` |
+| `lineage` | `csubst_sites.lineage.branch_id63,2` |
+| `set,SUBTYPE,EXPR` | `csubst_sites.set.any.expr44_or_9_or_61` |
 
 If you pass a single branch ID to `intersection` mode, CSUBST still uses an
 `intersection`-style output directory, but the run switches to single-branch
@@ -36,15 +36,15 @@ substitution mapping.
 
 | Output file | intersection | lineage | set |
 |---|---|---|---|
-| `csubst_site.outputs.tsv` | yes | yes | yes |
-| `csubst_site.pdf` | yes | yes | yes |
-| `csubst_site.tsv` | yes | yes | yes |
-| `csubst_site.tree_site.pdf` | yes | yes | yes |
-| `csubst_site.tree_site.tsv` | yes | yes | yes |
-| `csubst_site.state.pdf` | yes | no | no |
-| `csubst_site.state_N.tsv` | yes | no | no |
-| `csubst_site.state_S.tsv` | yes | no | no |
-| `csubst_site.tree.pdf` | no | yes | no |
+| `csubst_sites.outputs.tsv` | yes | yes | yes |
+| `csubst_sites.pdf` | yes | yes | yes |
+| `csubst_sites.tsv` | yes | yes | yes |
+| `csubst_sites.tree_site.pdf` | yes | yes | yes |
+| `csubst_sites.tree_site.tsv` | yes | yes | yes |
+| `csubst_sites.state.pdf` | yes | no | no |
+| `csubst_sites.state_N.tsv` | yes | no | no |
+| `csubst_sites.state_S.tsv` | yes | no | no |
+| `csubst_sites.tree.pdf` | no | yes | no |
 
 The matrix above assumes:
 
@@ -63,7 +63,7 @@ csubst sites \
   --branch_id 23,51
 ```
 
-Tree figure (`csubst_site.tree_site.pdf`):
+Tree figure (`csubst_sites.tree_site.pdf`):
 
 ![](https://github.com/user-attachments/assets/ba2deae9-c3b8-4e5b-b223-1674430bb21c)
 
@@ -119,11 +119,11 @@ Final site-level outputs:
 - `N_set_expr_prob`
 - for `spe`, also `N_set_expr_channel_index` and `N_set_expr_channel_label`
 
-Displayed sites in `csubst_site.tree_site.*` are selected from `N_set_expr` and
+Displayed sites in `csubst_sites.tree_site.*` are selected from `N_set_expr` and
 ranked by `N_set_expr_prob` when more candidate sites are available than
 `--tree_site_plot_max_sites`.
 
-## Representative columns in `csubst_site.tsv`
+## Representative columns in `csubst_sites.tsv`
 
 | Mode | Example mode-specific columns |
 |---|---|

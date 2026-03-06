@@ -41,18 +41,18 @@ csubst sites \
   --pdb besthit
 ```
 
-This creates a directory such as `csubst_site.branch_id23,51/`.
+This creates a directory such as `csubst_sites.branch_id23,51/`.
 
 Key outputs include:
 
-- `csubst_site.<STRUCTURE_ID>.pdf`
-- `csubst_site.<STRUCTURE_ID>.tsv`
-- `csubst_site.<STRUCTURE_ID>.pymol.pse`
-- `csubst_site.<STRUCTURE_ID>.pymol.pdf` when six-view rendering is enabled
-- `csubst_site.<STRUCTURE_ID>.fa`
-- `csubst_site.outputs.tsv`
-- `csubst_site.tree_site.pdf/png/svg`
-- `csubst_site.state.pdf` and related TSVs in intersection mode
+- `csubst_sites.<STRUCTURE_ID>.pdf`
+- `csubst_sites.<STRUCTURE_ID>.tsv`
+- `csubst_sites.<STRUCTURE_ID>.pymol.pse`
+- `csubst_sites.<STRUCTURE_ID>.pymol.pdf` when six-view rendering is enabled
+- `csubst_sites.<STRUCTURE_ID>.fa`
+- `csubst_sites.outputs.tsv`
+- `csubst_sites.tree_site.pdf/png/svg`
+- `csubst_sites.state.pdf` and related TSVs in intersection mode
 
 By default, `--pdb besthit` searches the configured structure databases in the
 priority order given by `--database` (default:
@@ -78,7 +78,7 @@ The PyMOL session colors sites using the current probability thresholds:
 
 ## What to inspect in the TSV
 
-`csubst_site.<STRUCTURE_ID>.tsv` contains:
+`csubst_sites.<STRUCTURE_ID>.tsv` contains:
 
 - alignment coordinates (`codon_site_alignment`, `nuc_site_alignment`)
 - site-wise `OCN*` / `OCS*` statistics
@@ -87,7 +87,7 @@ The PyMOL session colors sites using the current probability thresholds:
 - structure coordinates when `--pdb` mapping succeeds
 - optional UniProt annotations when enabled
 
-Manual inspection of `csubst_site.<STRUCTURE_ID>.fa` is recommended to confirm
+Manual inspection of `csubst_sites.<STRUCTURE_ID>.fa` is recommended to confirm
 that the structure sequence aligns sensibly to the input alignment.
 
 ## UCSF Chimera export
@@ -106,8 +106,8 @@ csubst sites \
 
 This adds files such as:
 
-- `csubst_site_<query>.chimera.txt`
-- `csubst_site_<query>.fasta`
+- `csubst_sites_<query>.chimera.txt`
+- `csubst_sites_<query>.fasta`
 
 These are intended for manual structure workflows such as homology modeling plus
 attribute coloring in UCSF Chimera.

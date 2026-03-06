@@ -7,9 +7,9 @@ alias).
 `csubst sites` writes branch-set-specific results into per-job directories such
 as:
 
-- `csubst_site.branch_id23,51`
-- `csubst_site.lineage.branch_id63,2`
-- `csubst_site.set.any.expr23_minus_51`
+- `csubst_sites.branch_id23,51`
+- `csubst_sites.lineage.branch_id63,2`
+- `csubst_sites.set.any.expr23_minus_51`
 
 ## Basic run
 
@@ -28,7 +28,7 @@ site-job directory.
 
 ### 1) Output manifest
 
-- `csubst_site.outputs.tsv`
+- `csubst_sites.outputs.tsv`
 
 Written by default (`--site_output_manifest yes`). This manifest lists generated
 files, output kinds, branch IDs, file sizes, plotting settings, and skip notes.
@@ -37,16 +37,16 @@ site job.
 
 ### 2) Site-level summary PDF
 
-- `csubst_site.pdf`
-- `csubst_site.<PDB_ID>.pdf` when `--pdb` is used
+- `csubst_sites.pdf`
+- `csubst_sites.<PDB_ID>.pdf` when `--pdb` is used
 
 This is the main bar-chart style summary of convergence/divergence and
 branch-wise substitution probabilities along the alignment.
 
 ### 3) Site-level summary table
 
-- `csubst_site.tsv`
-- `csubst_site.<PDB_ID>.tsv` when `--pdb` is used
+- `csubst_sites.tsv`
+- `csubst_sites.<PDB_ID>.tsv` when `--pdb` is used
 
 This table contains per-codon-site probabilities/statistics such as `OCN*`,
 `OCS*`, branch-wise substitution probabilities, inferred branch states, gap
@@ -54,14 +54,14 @@ rates, and optional structure annotations.
 
 ### 4) Substitution-pattern summary
 
-- `csubst_site.state.pdf`
-- `csubst_site.state_N.tsv`
-- `csubst_site.state_S.tsv`
+- `csubst_sites.state.pdf`
+- `csubst_sites.state_N.tsv`
+- `csubst_sites.state_S.tsv`
 
 These files are produced only in `intersection` mode, and only when
 `--site_state_plot yes` (default).
 
-`csubst_site.state.pdf` compares substitution-pattern usage in all branches vs
+`csubst_sites.state.pdf` compares substitution-pattern usage in all branches vs
 the target branches:
 
 - upper panels: total probabilities/counts by ancestral/derived state pairs
@@ -72,8 +72,8 @@ The TSV files are the raw data for this plot.
 
 ### 5) Tree + site summary outputs
 
-- `csubst_site.tree_site.pdf/png/svg`
-- `csubst_site.tree_site.tsv`
+- `csubst_sites.tree_site.pdf/png/svg`
+- `csubst_sites.tree_site.tsv`
 
 These are produced when `--tree_site_plot yes` (default). The figure format is
 controlled by `--tree_site_plot_format`.
@@ -99,7 +99,7 @@ Relevant controls:
 
 ### 6) Lineage-mode tree
 
-- `csubst_site.tree.pdf`
+- `csubst_sites.tree.pdf`
 
 This extra tree output is generated only in `lineage` mode.
 
@@ -107,14 +107,14 @@ This extra tree output is generated only in `lineage` mode.
 
 Additional files can include:
 
-- `csubst_site.<PDB_ID>.pymol.pse`
-- `csubst_site.<PDB_ID>.pymol.pdf` when six-view rendering is enabled
-- `csubst_site.<PDB_ID>.fa`
-- `csubst_site_<query>.chimera.txt` when `--export2chimera yes`
-- `csubst_site_<query>.fasta` when Chimera export files are written
+- `csubst_sites.<PDB_ID>.pymol.pse`
+- `csubst_sites.<PDB_ID>.pymol.pdf` when six-view rendering is enabled
+- `csubst_sites.<PDB_ID>.fa`
+- `csubst_sites_<query>.chimera.txt` when `--export2chimera yes`
+- `csubst_sites_<query>.fasta` when Chimera export files are written
 
 When `--pdb` is active, UniProt feature annotations can also be appended to
-`csubst_site.<PDB_ID>.tsv`. See:
+`csubst_sites.<PDB_ID>.tsv`. See:
 
 - `--uniprot_feature_types`
 - `--uniprot_include_redundant`
