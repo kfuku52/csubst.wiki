@@ -9,20 +9,20 @@ Unrooted trees can be rooted by several methods including midpoint rooting, the 
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
-Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest CDSs from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestcds` performs six-frame scanning and returns one longest CDS candidate per transcript. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
+Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest ORF candidates from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestorf` performs six-frame scanning and returns one longest ORF candidate per transcript. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
 ```
 seqkit rmdup --by-seq "Trinity.fasta" \
-| cdskit longestcds --codontable 1 \
+| cdskit longestorf --codontable 1 \
 | cdskit pad \
 | seqkit sort --by-name \
 | cdskit aggregate -x "\-i[0-9].*" \
-> "longest_cds.fa"
+> "longest_orf.fa"
 ```
 ### Padding truncated sequences with Ns
 The complete CDSs, which start with a start codon and end with a stop codon, are ideal, but truncated CDSs are still analyzable. The code below shows how [`cdskit pad`](https://github.com/kfuku52/cdskit) can make truncated sequences in-frame and how `cdskit mask` can replace ambiguous/stop codons with `NNN`.
 ```
-cdskit pad --codontable 1 --seqfile "longest_cds.fa" \
-| cdskit mask --codontable 1 --outfile "longest_cds.inframe.fa"
+cdskit pad --codontable 1 --seqfile "longest_orf.fa" \
+| cdskit mask --codontable 1 --outfile "longest_orf.inframe.fa"
 ```
 ### Generating codon alignments
 With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
