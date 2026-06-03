@@ -6,6 +6,8 @@
 - `csubst inspect`
 - `csubst sites` (legacy alias: `csubst site`)
 - `csubst simulate`
+- `csubst benchmark`
+- `csubst benchmark-plot`
 
 ## Getting started
 
@@ -26,6 +28,8 @@
 [Inspect outputs and ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
 
 [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
+
+[Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings)
 
 ## Advanced analysis
 
