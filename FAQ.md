@@ -6,6 +6,10 @@ The use of gene trees is recommended; however, utilizing a species tree is also 
 
 In CSUBST, branch lengths undergo recalculation, allowing for the use of any trees as long as their topology is accurate and tip labels match sequence names in the input codon alignment.
 
+### Is CSUBST compatible with IQ-TREE 3 outputs?
+
+CSUBST supports IQ-TREE 2.x and 3.x outputs. For some IQ-TREE 3 codon runs where `.iqtree` does not print codon `pi(...)` entries, CSUBST estimates empirical codon frequencies from the input alignment by normalized codon counts (matching IQ-TREE's `State frequencies: (empirical counts from alignment)` convention) [[Minh et al., 2020](https://doi.org/10.1093/molbev/msaa015)]. Ambiguous IUPAC nucleotide symbols are expanded over compatible codons with equal weights [[Cornish-Bowden, 1985](https://doi.org/10.1093/nar/13.9.3021)].
+
 ### I am encountering "*ω<sub>C</sub>* = Inf" in many branch pairs. Are these actual results?
 
 Yes, these are indeed actual estimates and not a result of any bug. The occurrence of very large *ω<sub>C</sub>* values is common in branch combinations where one or more branches have undergone only a small number of substitutions, resulting in no or a very small number of observed synonymous and nonsynonymous convergence (*O<sub>C</sub><sup>S</sup>* and *O<sub>C</sub><sup>N</sup>*): e.g., 0.001 in posterior probability. Even if *ω<sub>C</sub>* is very large, such convergence, like those with only 0.001 nonsynonymous convergence over the entire protein (*O<sub>C</sub><sup>N</sup>*), should not be considered biologically significant. This is because, in all likelihood, there is a 99.9% chance that there are no actual convergent substitutions. Typically, branch combinations of this nature are excluded by applying an *O<sub>C</sub><sup>N</sup>* cutoff. We recommend using this cutoff in conjunction with an *ω<sub>C</sub>* cutoff, as suggested in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
