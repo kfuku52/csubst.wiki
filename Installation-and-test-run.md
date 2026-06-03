@@ -26,10 +26,14 @@ pip install git+https://github.com/kfuku52/csubst
 
 ```bash
 csubst -h
+csubst dataset -h
+csubst doctor -h
 csubst search -h
 csubst inspect -h
 csubst sites -h
 csubst simulate -h
+csubst benchmark -h
+csubst benchmark-plot -h
 ```
 
 Legacy aliases `csubst analyze -h` and `csubst site -h` are still accepted, but
@@ -62,4 +66,5 @@ Main search outputs are written with the default prefix `csubst_`, for example:
 `.fa/.fasta` and compressed `.fa.gz/.fasta.gz` inputs.
 
 For usage details and output interpretation, see the
-[CSUBST Wiki](https://github.com/kfuku52/csubst/wiki).
+[CSUBST Wiki](https://github.com/kfuku52/csubst/wiki), especially the
+[command-specific pages](https://github.com/kfuku52/csubst/wiki#csubst-commands).

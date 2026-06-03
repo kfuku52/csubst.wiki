@@ -3,6 +3,9 @@
 This page keeps the historical file name, but the current command is
 `csubst sites` (`csubst site` remains a legacy alias).
 
+For a command overview, see:
+[csubst sites](https://github.com/kfuku52/csubst/wiki/csubst-sites)
+
 ## Supported modes
 
 - `intersection` (default)

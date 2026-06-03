@@ -1,15 +1,6 @@
 # CSUBST Wiki
 
-## CSUBST commands
-
-- `csubst search` (legacy alias: `csubst analyze`)
-- `csubst inspect`
-- `csubst sites` (legacy alias: `csubst site`)
-- `csubst simulate`
-- `csubst benchmark`
-- `csubst benchmark-plot`
-
-## Getting started
+## Setting up
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
 
@@ -17,31 +8,46 @@
 
 [Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
 
+## CSUBST commands
+
+- [csubst dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset): generate bundled example datasets
+- [csubst doctor](https://github.com/kfuku52/csubst/wiki/csubst-doctor): validate inputs and inferred IQ-TREE paths
+- [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search): calculate convergence statistics (`csubst analyze` is a legacy alias)
+- [csubst inspect](https://github.com/kfuku52/csubst/wiki/csubst-inspect): write branch maps, tree plots, alignments, and ancestral-state plots
+- [csubst sites](https://github.com/kfuku52/csubst/wiki/csubst-sites): inspect site-wise substitution patterns (`csubst site` is a legacy alias)
+- [csubst simulate](https://github.com/kfuku52/csubst/wiki/csubst-simulate): simulate codon alignments under convergent scenarios
+- [csubst benchmark](https://github.com/kfuku52/csubst/wiki/csubst-benchmark): compare `csubst search` settings on the same input
+- [csubst benchmark-plot](https://github.com/kfuku52/csubst/wiki/csubst-benchmark-plot): plot and summarize benchmark outputs
+
+## Search guides
+
+[Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
+
 [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
 
 [Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
-[Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
-
-[`csubst sites` modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
-
-[Inspect outputs and ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
+[Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 
 [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
 
 [Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings)
 
-## Advanced analysis
+## Site inspection and structures
 
-[Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
+[Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
 
-[Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
+[`csubst sites` modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
 
 [Mapping convergent substitutions on protein structures](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures)
 
 [Inspecting spurious convergence using `csubst sites`](https://github.com/kfuku52/csubst/wiki/Inspecting-spurious-convergence-using-csubst-site)
 
+## Simulation and inspection
+
 [Simulating molecular convergence](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence)
+
+[Inspect outputs and ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
 
 ## Misc
 

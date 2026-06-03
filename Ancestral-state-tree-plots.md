@@ -3,6 +3,9 @@
 This page keeps the historical URL, but the current workflow is based on
 `csubst inspect`, not `csubst search`.
 
+For a command overview, see:
+[csubst inspect](https://github.com/kfuku52/csubst/wiki/csubst-inspect)
+
 ## What `csubst inspect` writes
 
 By default, `csubst inspect` writes into `csubst_inspect/` with file names that

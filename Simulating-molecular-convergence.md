@@ -7,6 +7,9 @@
 The simulation backend is bundled with CSUBST; no separate pyvolve installation
 is required.
 
+For a command overview, see:
+[csubst simulate](https://github.com/kfuku52/csubst/wiki/csubst-simulate)
+
 ## Current defaults
 
 If you do not override output settings, `csubst simulate` writes into

@@ -9,6 +9,9 @@ The most important file for many users is `csubst_cb_K.tsv`, where
 `omegaCany2spe` and `OCNany2spe` correspond to the main convergence statistics
 discussed in [Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
+For a command overview, see:
+[csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search)
+
 ## Current output layout
 
 Common search outputs:
