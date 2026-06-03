@@ -1,6 +1,6 @@
 # CSUBST Wiki
 
-Current primary commands:
+## CSUBST commands
 
 - `csubst search` (legacy alias: `csubst analyze`)
 - `csubst inspect`
