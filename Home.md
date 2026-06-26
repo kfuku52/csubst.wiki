@@ -13,6 +13,7 @@
 - [csubst dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset): generate bundled example datasets
 - [csubst doctor](https://github.com/kfuku52/csubst/wiki/csubst-doctor): validate inputs and inferred IQ-TREE paths
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search): calculate convergence statistics (`csubst analyze` is a legacy alias)
+- [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan): list foreground recurrent amino-acid/state substitutions with rate-enrichment tests
 - [csubst inspect](https://github.com/kfuku52/csubst/wiki/csubst-inspect): write branch maps, tree plots, alignments, and ancestral-state plots
 - [csubst sites](https://github.com/kfuku52/csubst/wiki/csubst-sites): inspect site-wise substitution patterns (`csubst site` is a legacy alias)
 - [csubst simulate](https://github.com/kfuku52/csubst/wiki/csubst-simulate): simulate codon alignments under convergent scenarios
