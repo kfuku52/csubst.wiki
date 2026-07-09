@@ -132,7 +132,7 @@ rate-enrichment values, not permutation-calibrated values.
 
 Top foreground candidates:
 
-| Change | Alignment site | FG units | FG fraction | FG events | Other events | P | q | Site-rate quantile | BG AA conservation |
+| state_change | codon_site_alignment | support_unit_count | support_fraction | target_event_count | other_event_count | p_rate_enrichment | q_rate_enrichment | site_rate_quantile | aa_bg_conservation |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 778S | 778 | 8 | 0.80 | 7.2397 | 1.7506 | 2e-06 | 0.000156 | 0.808 | 1.000 |
 | 759A | 759 | 6 | 0.60 | 5.7717 | 1.4503 | 3.98e-05 | 0.000999 | 0.789 | 0.983 |
