@@ -119,6 +119,30 @@ Common files include:
 `csubst scan` does not write `csubst_scan.tree_site.tsv`; the scan result table
 itself is `csubst_scan.tsv`.
 
+## PEPC sample output
+
+The example below was generated from the bundled PEPC sample data with an
+independent foreground file, `--scan_match any2spe`, `--scan_min_event_pp 0.5`,
+`--scan_min_support 2`, `--scan_pvalue_calibration none`, and
+`--tree_site_plot_format png`. The run reported 78 candidate substitutions from
+10 foreground units. The P and q values in the table are analytical
+rate-enrichment values, not permutation-calibrated values.
+
+![PEPC csubst scan tree + detected-site summary](csubst-scan-example-pepc-tree-site.png)
+
+Top foreground candidates:
+
+| Change | Alignment site | FG units | FG fraction | FG events | Other events | P | q | Site-rate quantile | BG AA conservation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 778S | 778 | 8 | 0.80 | 7.2397 | 1.7506 | 2e-06 | 0.000156 | 0.808 | 1.000 |
+| 759A | 759 | 6 | 0.60 | 5.7717 | 1.4503 | 3.98e-05 | 0.000999 | 0.789 | 0.983 |
+| 538T | 538 | 4 | 0.40 | 3.9687 | 0.0311 | 4.62e-05 | 0.000999 | 0.565 | 0.981 |
+| 625I | 625 | 5 | 0.50 | 4.9857 | 1.0228 | 5.12e-05 | 0.000999 | 0.654 | 1.000 |
+| 571N | 571 | 4 | 0.40 | 3.9619 | 0.0383 | 0.000192 | 0.00299 | 0.599 | 0.679 |
+| 749F | 749 | 3 | 0.30 | 2.9769 | 0.0232 | 0.000332 | 0.00372 | 0.778 | 0.983 |
+| 837K | 837 | 3 | 0.30 | 2.9762 | 0.0237 | 0.000333 | 0.00372 | 0.864 | 0.982 |
+| 577T | 577 | 4 | 0.40 | 3.9798 | 2.3767 | 0.000727 | 0.00709 | 0.606 | 0.660 |
+
 ## Key output columns
 
 - `state_change`: compact candidate label, such as `778S` or `A123T`
