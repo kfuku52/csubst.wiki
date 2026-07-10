@@ -46,6 +46,11 @@ tips with the same lineage ID are analyzed as one clade-level unit. The lineage
 IDs do not have to be consecutive, but consecutive IDs are easier to inspect in
 `csubst_scan_units.tsv`.
 
+With the default stem-only discovery, candidate support is called on each
+foreground stem. Rate event/exposure accounting uses the whole descendant
+foreground clade, so post-hit branches are reduced by state-aware opportunity
+instead of being placed in the non-foreground control.
+
 For foreground file details, see:
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
@@ -73,8 +78,8 @@ usually the most direct representation of convergent amino-acid substitutions.
   posterior_sum`, this threshold does not filter event mass used for rate
   P values.
 - `--scan_min_support`: minimum number or fraction of foreground units that must
-  support a candidate. Values `<=1` are treated as fractions; larger values are
-  counts.
+  support a candidate. Integer tokens, including `1`, are counts. Decimal or
+  scientific-notation values `<=1` are fractions.
 - `--scan_rate_event_mode posterior_sum|called`: event mass used for
   rate-enrichment tests. `posterior_sum` sums matching posterior event mass;
   `called` uses only events passing `--scan_min_event_pp`.
@@ -82,21 +87,24 @@ usually the most direct representation of convergent amino-acid substitutions.
   rate-enrichment tests. The default, `n_rescaled`, uses CSUBST
   nonsynonymous-substitution branch lengths.
 - `--scan_rate_exposure q_weighted|state_aware|raw_branch_length`: exposure model
-  for rate-enrichment tests. `q_weighted` is the default and weights opportunity
-  by the candidate transition rate or conditional nonsynonymous transition
-  probability.
+  for rate-enrichment tests. `q_weighted` is the default and integrates the
+  candidate transition weight over the parent codon posterior using the codon Q
+  matrix. With `3di20`, it resolves to `state_aware` because the fitted codon Q
+  does not define 3Di-state transition rates.
 - `--scan_other_scope all|sister`: control branch set for rate-enrichment tests.
   `all` uses all non-foreground branches; `sister` uses sister branches of the
   foreground units.
 - `--scan_pvalue_calibration none|candidate_fixed|full_scan`: empirical
   calibration for rate-enrichment P values. `full_scan` reruns candidate
-  discovery for each foreground-clade permutation.
+  discovery for each size-binned, non-overlapping foreground-clade permutation.
 - `--scan_n_permutations`: number of foreground-clade permutations. Permutations
-  are parallelized over `--threads`.
+  are parallelized over `--threads`; multiprocessing workers reopen large
+  substitution and posterior-state arrays from shared read-only memmaps.
 - `--nonsyn_recode`: scan standard amino-acid states or recoded nonsynonymous
   states, including 3Di structural-alphabet recoding.
 - `--scan_site_plot`: write a tree + detected-site summary plot using the
-  `csubst sites` plotter. The default format is PDF.
+  `csubst sites` plotter. The default format is PDF. If multiple candidate
+  patterns share one site, the best-supported candidate represents that site.
 
 For the full option list, run:
 
@@ -111,7 +119,7 @@ Common files include:
 
 - `csubst_scan.tsv`: one row per detected candidate substitution and target class
 - `csubst_scan_units.tsv`: foreground units, matched leaves, foreground branch
-  IDs, and sister branch IDs
+  IDs, whole-clade rate branch IDs, and sister branch IDs
 - `csubst_foreground_branch.txt`: branch IDs assigned to the foreground
 - `csubst_scan.tree_site.pdf`: tree + detected-site summary plot, when
   `--scan_site_plot yes`
@@ -134,14 +142,14 @@ Top foreground candidates:
 
 | state_change | codon_site_alignment | support_unit_count | support_fraction | target_event_count | other_event_count | p_rate_enrichment | q_rate_enrichment | site_rate_quantile | aa_bg_conservation |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 778S | 778 | 8 | 0.80 | 7.2397 | 1.7506 | 2e-06 | 0.000156 | 0.808 | 1.000 |
-| 759A | 759 | 6 | 0.60 | 5.7717 | 1.4503 | 3.98e-05 | 0.000999 | 0.789 | 0.983 |
-| 538T | 538 | 4 | 0.40 | 3.9687 | 0.0311 | 4.62e-05 | 0.000999 | 0.565 | 0.981 |
-| 625I | 625 | 5 | 0.50 | 4.9857 | 1.0228 | 5.12e-05 | 0.000999 | 0.654 | 1.000 |
-| 571N | 571 | 4 | 0.40 | 3.9619 | 0.0383 | 0.000192 | 0.00299 | 0.599 | 0.679 |
-| 749F | 749 | 3 | 0.30 | 2.9769 | 0.0232 | 0.000332 | 0.00372 | 0.778 | 0.983 |
-| 837K | 837 | 3 | 0.30 | 2.9762 | 0.0237 | 0.000333 | 0.00372 | 0.864 | 0.982 |
-| 577T | 577 | 4 | 0.40 | 3.9798 | 2.3767 | 0.000727 | 0.00709 | 0.606 | 0.660 |
+| 778S | 778 | 8 | 0.80 | 7.2607 | 1.7296 | 2.18e-06 | 0.000170 | 0.935 | 1.000 |
+| 759A | 759 | 6 | 0.60 | 6.2127 | 1.0093 | 1.51e-05 | 0.000588 | 0.820 | 0.983 |
+| 538T | 538 | 4 | 0.40 | 3.9687 | 0.0311 | 0.000193 | 0.00502 | 0.752 | 0.981 |
+| 625I | 625 | 5 | 0.50 | 4.9857 | 1.0228 | 0.000312 | 0.00528 | 0.590 | 1.000 |
+| 571N | 571 | 4 | 0.40 | 3.9619 | 0.0383 | 0.000339 | 0.00528 | 0.935 | 0.679 |
+| 749F | 749 | 3 | 0.30 | 2.9769 | 0.0232 | 0.00119 | 0.0103 | 0.451 | 0.983 |
+| 837K | 837 | 3 | 0.30 | 2.9762 | 0.0237 | 0.000697 | 0.00777 | 0.820 | 0.982 |
+| 577T | 577 | 4 | 0.40 | 3.9798 | 2.3767 | 0.00178 | 0.0139 | 0.935 | 0.660 |
 
 ## Key output columns
 
@@ -163,8 +171,12 @@ Top foreground candidates:
 - `p_rate_enrichment_empirical`, `p_rate_enrichment_empirical_maxT`: empirical
   permutation-calibrated P values, when enabled
 - `q_rate_enrichment`, `q_rate_enrichment_by_trait`,
-  `q_rate_enrichment_by_trait_match`: Benjamini-Hochberg corrected Q values
-- `site_rate`, `site_rate_quantile`: IQ-TREE site rate and its quantile
+  `q_rate_enrichment_by_trait_match`: Benjamini-Hochberg corrected analytic Q values
+- `q_rate_enrichment_empirical`, `q_rate_enrichment_empirical_by_trait`,
+  `q_rate_enrichment_empirical_by_trait_match`: BH correction of candidate-wise
+  empirical P values. The maxT P value is already scan-wide family-wise calibrated.
+- `site_rate`, `site_rate_categorized`, `site_rate_quantile`: IQ-TREE posterior-mean
+  site rate, category representative, and tie-aware mean-rate quantile
 - `aa_all_conservation`, `aa_bg_conservation`, `state_all_conservation`,
   `state_bg_conservation`: amino-acid or recoded-state conservation summaries
 
@@ -189,6 +201,10 @@ csubst scan \
 This command reports substitutions shared by at least 80% of foreground units,
 uses posterior expected counts for rate tests, and calibrates scan-wide
 significance with parallel foreground-clade permutations.
+
+P and Q columns are written in scientific notation independently of
+`--float_digit`; posterior counts and other continuous measurements continue to
+use the requested fixed precision.
 
 ## Related pages
 
