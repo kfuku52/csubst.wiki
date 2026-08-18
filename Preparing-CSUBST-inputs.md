@@ -46,20 +46,26 @@ cdskit backalign \
 ```
 
 ### Trimming poorly aligned codon sites
-CSUBST can save required RAM by excluding codons that do not align well. This processing can be done with [TrimAl](https://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl, but ClipKIT can also do the equivalent task in combination with [`cdskit backtrim`](https://github.com/kfuku52/cdskit/wiki).
+CSUBST treats codon gaps (`---`) and fully ambiguous codons (`NNN`) as missing data and masks unsupported ancestral branch-site states internally. Therefore, alignment columns do not need to be removed merely because they contain gaps.
+
+Genuinely unreliable or poorly aligned codon sites can optionally be removed to reduce the runtime and memory usage of IQ-TREE and CSUBST. This processing can be done with [TrimAl](https://trimal.cgenomics.org/) or [ClipKIT](https://github.com/JLSteenwyk/ClipKIT). Here is an example with TrimAl, but ClipKIT can also do the equivalent task in combination with [`cdskit backtrim`](https://github.com/kfuku52/cdskit/wiki).
 
 ```
 trimal \
 -in pep.aligned.untrimmed.fasta \
 -backtrans cds.unaligned.untrimmed.fasta \
--out pep.aligned.trimmed.fasta \
+-out cds.aligned.trimmed.fasta \
 -ignorestopcodon \
 -automated1
 ```
 
+Use a full-length codon alignment when the complete protein context or original residue coordinates are needed. In particular, do not remove alignment columns when using VESM-35M with `csubst sites`. A full-length CDS alignment is also required for 3Di analysis via `--full_cds_alignment_file`. For protein-structure search or mapping, using a full-length alignment preserves the complete search query and residue-coordinate context.
 
-### Further trimming non-analyzable sites
-Sites that are unambiguous (i.e., not gaps/ambiguous states) only for less than 4 OTUs cannot be analyzed for convergence. Such sites can be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit).
+### Further optional trimming of sparsely observed sites
+CSUBST handles gaps and ambiguous codons as missing data, and by default it internally drops codon sites that are invariant across non-missing tips (`--drop_invariant_tip_sites tip_invariant`). Whether a sparsely observed site is informative for convergence depends on where the observed sequences occur in the tree and which branches are analyzed, rather than on a fixed minimum number of OTUs.
+
+As an optional conservative preprocessing step, sites observed unambiguously in fewer than four OTUs can still be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit) to reduce runtime and memory usage:
+
 ```
 cdskit hammer \
 --seqfile cds.aligned.trimmed.fasta \
