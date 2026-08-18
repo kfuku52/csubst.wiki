@@ -44,10 +44,10 @@ Run `csubst doctor` first when working with a new dataset.
 - `--output_stat`: which convergence/divergence statistic groups to keep
 - `--b`, `--s`, `--bs`, `--cs`, `--cbs`: optional output table controls
 
-For the full option list, run:
+For common options, run `csubst search -h`. To include advanced options, run:
 
 ```bash
-csubst search -h
+csubst search --help-advanced
 ```
 
 ## Output files

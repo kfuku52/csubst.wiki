@@ -50,9 +50,8 @@ Only requested statistics are retained in `csubst_cb_K.tsv` and
 restricted `--output_stat`, CSUBST automatically adjusts the default cutoff to a
 compatible statistic.
 
-The current primary selector for the expectation model is `--expectation_method`
-(`codon_model` or `urn`). `--omegaC_method` is retained only as a deprecated
-alias.
+The expectation model is selected with `--expectation_method` (`codon_model` or
+`urn`). The former `--omegaC_method` option has been removed.
 
 ## `csubst_b.tsv`
 

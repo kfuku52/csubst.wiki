@@ -54,6 +54,20 @@ The matrix above assumes:
 - `--tree_site_plot yes`
 - `--site_state_plot yes`
 - no extra `--pdb` outputs
+- `--vep_model none` (the default)
+
+## VESM-35M mode compatibility
+
+`--vep_model vesm-35m` is supported in `intersection` and `lineage` modes. It is
+not supported in `set` mode or together with nonsynonymous-state recoding; use
+`--nonsyn_recode no` and a full-length codon alignment.
+
+VESM adds the following outputs, with a structure ID inserted in the name when
+`--pdb` is also used:
+
+- `csubst_sites.vesm.tsv`
+- `csubst_sites.vesm_tree_site.tsv`
+- `csubst_sites.vesm_tree_site.pdf/png/svg`
 
 ## Mode examples
 

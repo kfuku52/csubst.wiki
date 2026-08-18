@@ -1,60 +1,32 @@
 # Parallel processing and performance tuning
 
-This page explains how parallel processing works in current CSUBST releases and
-how to benchmark `csubst search` reproducibly.
+This page explains the user-facing performance controls in current CSUBST
+releases and how to benchmark `csubst search` reproducibly.
 
-## Scope
+## Current performance controls
 
-The options below mainly affect `csubst search`, especially:
+The main controls are:
 
-- substitution-tensor generation
-- expected-state projection
-- branch-combination generation
-- `cb` / `cbs` reducer workloads
-- branch-distance calculations
+- `--threads`: number of CSUBST worker processes (default: `1`)
+- `--blas_threads`: native BLAS/OpenMP threads per process (default: `1`)
+- `--output_stat`: convergence/divergence statistic groups to calculate and keep
+- `--max_arity` and `--max_combination`: higher-order search-space limits
+- `--branch_dist`: whether to calculate inter-branch distances
+- `--b`, `--s`, `--bs`, `--cs`, and `--cbs`: optional output tables
 
-## Relevant CLI options
+CSUBST now chooses process partitioning and dense/sparse internal representations
+automatically. Older options such as `--parallel_backend`,
+`--parallel_chunk_factor`, `--sub_tensor_backend`, and
+`--parallel_min_items_*` have been removed and should not be used in new
+commands.
 
-Core controls:
+Keep `--blas_threads 1` when using multiple `--threads`. Increasing both can
+oversubscribe the CPUs and make a run slower or more memory intensive.
 
-- `--threads`
-- `--parallel_backend auto|multiprocessing|threading`
-- `--parallel_chunk_factor`
-- `--parallel_chunk_factor_reducer`
-- `--sub_tensor_backend auto|dense|sparse`
-- `--sub_tensor_sparse_density_cutoff`
-- `--sub_tensor_auto_sparse_min_elements`
-- `--output_stat`
+`--output_stat` materially changes workload size. The default is
+`any2any,any2dif,any2spe`; keep it fixed when comparing performance.
 
-Threshold-style controls:
-
-- `--parallel_min_items_sub_tensor`
-- `--parallel_min_items_per_job_sub_tensor`
-- `--parallel_min_items_node_union`
-- `--parallel_min_items_per_job_node_union`
-- `--parallel_min_items_nc_matrix`
-- `--parallel_min_items_per_job_nc_matrix`
-- `--parallel_min_items_cb`
-- `--parallel_min_items_per_job_cb`
-- `--parallel_min_rows_cbs`
-- `--parallel_min_rows_per_job_cbs`
-- `--parallel_min_items_branch_dist`
-- `--parallel_min_items_per_job_branch_dist`
-- `--parallel_min_items_expected_state`
-- `--parallel_min_items_per_job_expected_state`
-
-Current defaults worth remembering:
-
-- `--parallel_backend auto` resolves to `multiprocessing`
-- `--parallel_chunk_factor 1`
-- `--parallel_chunk_factor_reducer 4`
-- `--sub_tensor_backend auto`
-- `--output_stat any2any,any2dif,any2spe`
-
-`--output_stat` materially changes workload size, so always keep it fixed while
-benchmarking.
-
-## Practical tuning workflow
+## Practical benchmarking workflow
 
 ### 1. Establish a single-thread baseline
 
@@ -64,14 +36,18 @@ csubst search \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --threads 1 \
+  --blas_threads 1 \
   --output_stat any2any,any2dif,any2spe \
   --branch_dist no \
   --calibrate_longtail no
 ```
 
-### 2. Sweep thread counts
+### 2. Sweep worker counts
 
-Compare `--threads 1,2,4,8` with all other flags fixed.
+Compare `--threads 1,2,4,8` with all other options fixed. More workers are not
+always faster: small datasets can be dominated by process-startup and data
+transfer overhead, while large jobs can become limited by memory bandwidth or
+RAM.
 
 ### 3. Measure runtime and peak RAM together
 
@@ -83,10 +59,10 @@ On macOS:
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --threads 4 \
+  --blas_threads 1 \
+  --output_stat any2any,any2dif,any2spe \
   --branch_dist no \
-  --calibrate_longtail no \
-  --sub_tensor_backend sparse \
-  --parallel_backend auto
+  --calibrate_longtail no
 ```
 
 Track:
@@ -94,62 +70,42 @@ Track:
 - `real` for wall-clock runtime
 - `maximum resident set size` for peak RAM
 
-### 4. If scaling is poor
+On Linux, `/usr/bin/time -v` reports the same kinds of measurements.
 
-Try the following in order:
+### 4. If runtime or memory use is too high
 
-1. keep `--parallel_backend multiprocessing` (or `auto`)
-2. compare `--sub_tensor_backend dense`, `sparse`, and `auto`
-3. tune `--parallel_chunk_factor` and `--parallel_chunk_factor_reducer`
-4. raise or lower the `--parallel_min_items_*` thresholds so small workloads do
-   not pay process-startup overhead
+Try the following, while keeping biologically relevant settings unchanged:
 
-## What the thresholds do
+1. benchmark fewer `--threads`; each worker has overhead
+2. request only the statistic groups needed with `--output_stat`
+3. disable `--branch_dist` if inter-branch distances are not required
+4. avoid large optional site-axis tables unless needed
+5. constrain higher-order searches with `--max_arity`, `--max_combination`, and
+   an appropriate `--cutoff_stat`
 
-Each `--parallel_min_items_*` or `--parallel_min_rows_*` option defines when a
-given workload is large enough to parallelize. The matching
-`--parallel_min_items_per_job_*` option defines the minimum work that should be
-assigned to each worker.
+Use `csubst benchmark` when you want repeatable comparisons over a parameter
+grid. See [Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings).
 
-That means you can tune two things independently:
+## Accuracy checks after changing performance settings
 
-- when parallelism turns on
-- how coarsely the workload is split once parallelism is enabled
-
-## Accuracy guardrails after tuning
-
-After changing backend or chunking settings, compare outputs from:
-
-- dense vs sparse reducers
-- one thread vs many threads
-
-Recommended comparisons on `csubst_cb_2.tsv`:
+Compare outputs from one thread and multiple threads, especially:
 
 - `omegaC*`
-- core `OC*`, `EC*`, `dNC*`, `dSC*` columns
+- core `OC*`, `EC*`, `dNC*`, and `dSC*` columns
 - branch-level substitution counters (`S_sub_*`, `N_sub_*`)
 
-Expected behavior:
+Results should match exactly or differ only by tiny floating-point noise from a
+different reduction order. Performance settings should not materially change
+the biological result.
 
-- `omegaC*` and the core OC/EC/dN/dS statistics should match exactly or differ
-  only by tiny floating-point noise
-- branch-level accumulations may show extremely small differences due to
-  reduction order
+## Minimal benchmark table
 
-## Environment notes
+| threads | blas_threads | output_stat | real sec | peak RAM bytes |
+|---:|---:|---|---:|---:|
+| 1 | 1 | `any2any,any2dif,any2spe` | ... | ... |
+| 2 | 1 | `any2any,any2dif,any2spe` | ... | ... |
+| 4 | 1 | `any2any,any2dif,any2spe` | ... | ... |
+| 8 | 1 | `any2any,any2dif,any2spe` | ... | ... |
 
-- Benchmark the CLI directly rather than through inline `python - <<'PY'`
-  snippets when using multiprocessing.
-- On macOS, `/usr/bin/time -l` is the easiest way to collect peak-RAM numbers.
-
-## Minimal benchmark matrix template
-
-| sub_tensor_backend | threads | parallel_backend | real sec | peak RAM bytes |
-|---|---:|---|---:|---:|
-| dense | 1 | auto | ... | ... |
-| dense | 2 | auto | ... | ... |
-| sparse | 1 | auto | ... | ... |
-| sparse | 2 | auto | ... | ... |
-
-Keeping this table in issue comments or release notes makes regressions much
-easier to spot.
+Record the CSUBST version, operating system, CPU, and input dataset with the
+table so later comparisons remain interpretable.

@@ -25,6 +25,7 @@ Use `csubst sites` when you want to:
 - visualize branch IDs and high-scoring sites on a tree
 - run lineage-mode or set-mode site summaries
 - map convergent substitutions onto protein structures with `--pdb`
+- score selected amino-acid substitutions with VESM-35M
 
 ## Main modes
 
@@ -33,6 +34,33 @@ Use `csubst sites` when you want to:
 - `set,SUBTYPE,EXPR`: use set algebra over branch-wise substitution support
 
 The default mode is `intersection`.
+
+## Optional VESM-35M scoring
+
+VESM-35M scores atomic amino-acid substitutions in selected branches:
+
+```bash
+pip install 'csubst[vep]'
+csubst download --resource vesm-35m
+
+csubst sites \
+  --alignment_file untrimmed_cds.fa.gz \
+  --rooted_tree_file tree.nwk \
+  --branch_id 23,51 \
+  --vep_model vesm-35m
+```
+
+Use an aligned full-length CDS FASTA; removing columns removes the sequence
+context required by VESM. VESM currently supports `intersection` and `lineage`
+modes with `--nonsyn_recode no`. `--vep_min_event_pp` controls which atomic
+events are scored, and `--vep_plot yes` writes the VESM tree + branch-by-site
+plot.
+
+For common options, run `csubst sites -h`. To include advanced options, run:
+
+```bash
+csubst sites --help-advanced
+```
 
 ## Output files
 
@@ -49,6 +77,7 @@ Common files inside a site-job directory include:
 - `csubst_sites.tree_site.pdf`
 - `csubst_sites.tree_site.tsv`
 - `csubst_sites.outputs.tsv`
+- optional `csubst_sites.vesm.tsv` and `csubst_sites.vesm_tree_site.*`
 
 For output interpretation, see:
 [Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
@@ -56,6 +85,7 @@ For output interpretation, see:
 ## Related pages
 
 - [`csubst sites` modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes)
+- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download)
 - [Mapping convergent substitutions on protein structures](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures)
 - [Inspecting spurious convergence using `csubst sites`](https://github.com/kfuku52/csubst/wiki/Inspecting-spurious-convergence-using-csubst-site)
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search)

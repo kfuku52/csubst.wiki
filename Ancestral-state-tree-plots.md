@@ -17,7 +17,7 @@ start with `csubst_`. Common outputs include:
 - `csubst_tree.nwk`
 - `csubst_branch_id.pdf` and related tree-label variants
 - `csubst_branch_map.tsv` plus trait-specific branch maps
-- `csubst_sites_index_map.tsv` when site filtering changes the internal site axis
+- `csubst_site_index_map.tsv` when site filtering changes the internal site axis
 
 Use `inspect` when you want branch maps, alignment exports, ancestral-state tree
 plots, or 3Di smoke-mode diagnostics without running convergence statistics.
@@ -36,9 +36,11 @@ plots, or 3Di smoke-mode diagnostics without running convergence statistics.
 
 Notes:
 
-- `all` writes one multi-page PDF covering all retained sites.
+- `all` writes one multi-page PDF covering all sites in the input alignment.
 - `yes`/`no` style toggles are no longer accepted for these options.
-- Site numbers are 1-based alignment codon positions after input loading.
+- Site numbers are the original 1-based codon positions in the input alignment.
+  Alignment exports and state-tree plots are generated before CSUBST applies
+  internal invariant-tip site filtering.
 
 ## Output file names
 
@@ -95,8 +97,10 @@ PGK codon example (alignment site 417):
 State-tree plotting uses the standard runtime controls:
 
 - `--threads`
-- `--parallel_backend`
-- `--parallel_chunk_factor`
+- `--blas_threads`
+
+Work partitioning is selected automatically; the old `--parallel_backend` and
+`--parallel_chunk_factor` options have been removed.
 
 Large alignments can still generate large PDFs, so it is often better to start
 with a focused site list before using `all`.

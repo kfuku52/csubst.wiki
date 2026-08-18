@@ -39,10 +39,11 @@ Inspect these files in `csubst_search/`:
 - how many combinations were examined
 - how strongly foreground combinations were enriched
 
-## Foreground-only higher-order search
+## Foreground-targeted higher-order search
 
-If you want to restrict the higher-order expansion to foreground combinations,
-use `--exhaustive_until 1`.
+If you want to start the higher-order search from foreground-targeted branch
+combinations instead of an exhaustive pairwise search, use
+`--exhaustive_until 1` together with `--foreground`.
 
 ```bash
 csubst search \
@@ -55,8 +56,10 @@ csubst search \
   --exhaustive_until 1
 ```
 
-This performs exhaustive search only at the pairwise level and switches to
-foreground-focused expansion afterwards.
+This performs a foreground-targeted search already at the pairwise level
+(`K=2`) and uses those results for branch-and-bound expansion at higher arities.
+It does not perform an exhaustive pairwise search. Confirm the mode for each
+arity in `csubst_cb_stats.tsv`.
 
 ## Higher-order exhaustive search
 

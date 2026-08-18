@@ -1,6 +1,6 @@
 ## Specifying foreground lineages
 
-Using the `--foreground` option with `--fg_format 1` (default setting), you can specify focal lineages, whose branch combinations are identified in the CSUBST output files. You can also limit the analysis to foreground branches only (with `--exhaustive_until 1`, see [here](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)). The input file of `--foreground` should be a tsv containing 2 columns without a header:
+Using the `--foreground` option with `--fg_format 1` (default setting), you can specify focal lineages, whose branch combinations are identified in the CSUBST output files. You can also start the pairwise and higher-order search from foreground-targeted branch combinations with `--exhaustive_until 1` (see [here](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)). The input file of `--foreground` should be a tsv containing 2 columns without a header:
 ```
 1	Homo_sapiens_.*
 2	Mus_musculus_.*

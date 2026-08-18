@@ -45,7 +45,7 @@ csubst simulate \
   --export_true_asr yes \
   --outdir sim_run \
   --output_prefix simulate \
-  --true_asr_prefix sim_run/simulate_true_asr
+  --true_asr_prefix simulate_true_asr
 
 # Run csubst search on the simulated alignment
 csubst search \
@@ -78,8 +78,9 @@ Behavior notes:
 - `--simulate_asrv file` reuses site rates parsed from the IQ-TREE `.rate` file
 - `--simulate_eq_freq auto` prefers parsed IQ-TREE equilibrium frequencies and
   falls back to alignment-derived frequencies
-- `--true_asr_prefix` is resolved under `--outdir` unless you pass an absolute
-  or explicit relative path
+- a relative `--true_asr_prefix` is always resolved under `--outdir`; use only
+  `simulate_true_asr`, not `sim_run/simulate_true_asr`, with `--outdir sim_run`
+- an absolute `--true_asr_prefix` is used as written
 
 ## Simulated outputs
 

@@ -2,8 +2,8 @@
 
 ## Recommended installation (conda)
 
-CSUBST runs on Python 3. Installation via Bioconda is recommended because
-dependencies are resolved automatically.
+CSUBST requires Python 3.10 or later. Installation via Bioconda is recommended
+because dependencies are resolved automatically.
 
 ```bash
 conda install bioconda::csubst
@@ -14,12 +14,33 @@ conda install bioconda::csubst
 If you install with `pip`, install IQ-TREE separately in the same environment.
 See the [IQ-TREE site](https://iqtree.github.io/) for installation details.
 
-```bash
-# NumPy and Cython should be available before csubst installation
-pip install numpy cython
-pip install git+https://github.com/kfuku52/csubst
+Install the current release:
 
-# No separate pyvolve install is required for `csubst simulate`.
+```bash
+pip install csubst
+```
+
+Alternatively, install the latest source from GitHub:
+
+```bash
+pip install git+https://github.com/kfuku52/csubst
+```
+
+No separate pyvolve installation is required for `csubst simulate`.
+
+The build metadata declares the required Python build dependencies, so a normal
+PEP 517-capable `pip` installation does not require manually installing NumPy or
+Cython first.
+
+Optional features can be installed with extras:
+
+```bash
+# Open-source PyMOL support; MAFFT must be installed separately
+pip install 'csubst[structure]'
+
+# VESM-35M support
+pip install 'csubst[vep]'
+csubst download --resource vesm-35m
 ```
 
 ## Check installation
@@ -27,6 +48,7 @@ pip install git+https://github.com/kfuku52/csubst
 ```bash
 csubst -h
 csubst dataset -h
+csubst download -h
 csubst doctor -h
 csubst search -h
 csubst inspect -h

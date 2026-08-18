@@ -11,6 +11,7 @@
 ## CSUBST commands
 
 - [csubst dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset): generate bundled example datasets
+- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download): download and verify shared VESM-35M and ProstT5 model resources
 - [csubst doctor](https://github.com/kfuku52/csubst/wiki/csubst-doctor): validate inputs and inferred IQ-TREE paths
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search): calculate convergence statistics (`csubst analyze` is a legacy alias)
 - [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan): list foreground recurrent amino-acid/state substitutions with rate-enrichment tests

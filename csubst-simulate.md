@@ -38,10 +38,10 @@ Use `csubst simulate` when you want to:
 - `--export_true_asr yes|no`
 - `--simulate_seed`
 
-For the full option list, run:
+For common options, run `csubst simulate -h`. To include advanced options, run:
 
 ```bash
-csubst simulate -h
+csubst simulate --help-advanced
 ```
 
 ## Output files

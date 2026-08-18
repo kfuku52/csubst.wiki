@@ -33,10 +33,10 @@ Use `csubst inspect` when you want to:
 - `--plot_nonsyn_recode_pca`
 - `--download_prostt5`
 
-For the full option list, run:
+For common options, run `csubst inspect -h`. To include advanced options, run:
 
 ```bash
-csubst inspect -h
+csubst inspect --help-advanced
 ```
 
 ## Output files

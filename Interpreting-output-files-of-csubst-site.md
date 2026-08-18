@@ -33,7 +33,7 @@ site-job directory.
 
 - `csubst_sites.outputs.tsv`
 
-Written by default (`--site_output_manifest yes`). This manifest lists generated
+Written by default (`--output_manifest yes`). This manifest lists generated
 files, output kinds, branch IDs, file sizes, plotting settings, and skip notes.
 It is the quickest way to see which optional outputs were produced for a given
 site job.
@@ -105,6 +105,24 @@ Relevant controls:
 - `csubst_sites.tree.pdf`
 
 This extra tree output is generated only in `lineage` mode.
+
+### 7) Optional VESM-35M outputs
+
+With `--vep_model vesm-35m`, outputs additionally include:
+
+- `csubst_sites.vesm.tsv`: one row per scored atomic amino-acid substitution
+- `csubst_sites.vesm_tree_site.tsv`: representatives used in the VESM plot
+- `csubst_sites.vesm_tree_site.pdf/png/svg`: tree + branch-by-site VESM plot
+
+When `--pdb` is also used, the structure ID is inserted before `.vesm`, for
+example `csubst_sites.<PDB_ID>.vesm.tsv`. Marker size in the plot represents
+substitution posterior probability and color represents VESM LLR; lower LLR
+indicates a more deleterious predicted effect.
+
+VESM also appends branch/event score columns and the aggregated
+`vesm_structure_llr` value to the main site table. It requires a full-length
+codon alignment and currently supports `intersection` and `lineage` modes with
+`--nonsyn_recode no`.
 
 ## When `--pdb` is used
 

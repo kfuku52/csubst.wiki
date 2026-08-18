@@ -19,10 +19,15 @@ csubst dataset --name PGK
 
 # Run csubst search
 csubst search \
-  --alignment_file alignment.fa.gz \
+  --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
+
+Use a full-length codon alignment when the same alignment will be used for
+structure search or residue mapping. Trimming columns shortens the protein query
+and removes residue-coordinate context. CSUBST treats gaps as missing data, so
+gapped columns do not need to be removed for this purpose.
 
 In the bundled PGK example, branch pair `23,51` is a convenient target for
 structure-aware inspection.
@@ -35,7 +40,7 @@ dependencies for `csubst sites` are installed. See:
 
 ```bash
 csubst sites \
-  --alignment_file alignment.fa.gz \
+  --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
   --branch_id 23,51 \
   --pdb besthit
@@ -56,7 +61,7 @@ Key outputs include:
 
 By default, `--pdb besthit` searches the configured structure databases in the
 priority order given by `--database` (default:
-`pdb,alphafill,alphafold`).
+`swissmodel,pdb,alphafold,alphafill`).
 
 Useful knobs:
 
@@ -90,6 +95,34 @@ The PyMOL session colors sites using the current probability thresholds:
 Manual inspection of `csubst_sites.<STRUCTURE_ID>.fa` is recommended to confirm
 that the structure sequence aligns sensibly to the input alignment.
 
+`--untrimmed_cds` does not replace `--alignment_file` for structure search. It
+is used to restore original gene coordinates and for Chimera export. To preserve
+the complete structure-search query, provide the full-length codon alignment as
+`--alignment_file`, as in the examples above.
+
+## Optional VESM-35M scoring
+
+Selected amino-acid substitutions can also be scored with VESM-35M. Install the
+optional dependencies, prepare the model resource, and use a full-length codon
+alignment:
+
+```bash
+pip install 'csubst[vep]'
+csubst download --resource vesm-35m
+
+csubst sites \
+  --alignment_file untrimmed_cds.fa.gz \
+  --rooted_tree_file tree.nwk \
+  --branch_id 23,51 \
+  --vep_model vesm-35m \
+  --pdb besthit
+```
+
+With `--pymol_color_by auto`, PyMOL residues are colored by VESM LLR when VESM
+is enabled; lower LLR indicates a more deleterious predicted effect. VESM
+currently supports `intersection` and `lineage` modes with
+`--nonsyn_recode no`.
+
 ## UCSF Chimera export
 
 If you want Chimera attribute files, run `csubst sites` with both
@@ -97,7 +130,7 @@ If you want Chimera attribute files, run `csubst sites` with both
 
 ```bash
 csubst sites \
-  --alignment_file alignment.fa.gz \
+  --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
   --branch_id 23,51 \
   --untrimmed_cds untrimmed_cds.fa.gz \

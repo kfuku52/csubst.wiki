@@ -18,10 +18,10 @@ csubst scan \
   --foreground foreground.txt
 ```
 
-The default scan writes outputs under `csubst_scan/`, uses
-`--scan_match any2spe`, tests foreground branches against all non-foreground
-branches, and calibrates rate-enrichment P values with full foreground-clade
-permutations.
+The default scan writes outputs under `csubst_scan/`, uses `--scan_unit_mode
+clade` and `--scan_match any2spe`, tests foreground branches against all
+non-foreground branches, and calibrates rate-enrichment P values with full
+foreground-clade permutations.
 
 ## When to use it
 
@@ -30,7 +30,7 @@ Use `csubst scan` when you want to:
 - find recurrent substitutions shared by foreground clades without enumerating
   foreground branch combinations
 - detect partial foreground sharing, such as a substitution present in 8 of 10
-  foreground lineages
+  foreground units
 - compare foreground event counts and branch-length exposure with non-foreground
   or sister branches
 - prioritize candidates by site rate, rate quantile, amino-acid conservation,
@@ -41,15 +41,23 @@ Run `csubst doctor` first when working with a new dataset.
 
 ## Foreground units
 
-`csubst scan` treats each foreground lineage ID as one foreground unit. Multiple
-tips with the same lineage ID are analyzed as one clade-level unit. The lineage
-IDs do not have to be consecutive, but consecutive IDs are easier to inspect in
-`csubst_scan_units.tsv`.
+`--scan_unit_mode` defines independent foreground support units:
 
-With the default stem-only discovery, candidate support is called on each
-foreground stem. Rate event/exposure accounting uses the whole descendant
-foreground clade, so post-hit branches are reduced by state-aware opportunity
-instead of being placed in the non-foreground control.
+- `clade` (default): automatically split disconnected foreground regions and
+  scan all branches within each foreground clade
+- `stem`: use the same automatic split but scan only the stem branch of each
+  foreground clade
+- `lineage`: treat each nonzero lineage ID in the foreground table as one unit;
+  `--fg_stem_only yes|no` then selects stem-only or whole-lineage branches
+
+With `stem` and `clade`, every foreground row may use the same nonzero lineage
+ID because the units are inferred from tree connectivity. The selected mode and
+the corresponding `stem_branch_ids`, `fg_branch_ids`, and
+`fg_clade_branch_ids` are recorded in `csubst_scan_units.tsv`.
+
+Rate event/exposure accounting uses the whole descendant foreground clade, so
+post-hit branches are reduced by state-aware opportunity instead of being
+placed in the non-foreground control.
 
 For foreground file details, see:
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
@@ -73,8 +81,10 @@ usually the most direct representation of convergent amino-acid substitutions.
 
 ## Important options
 
+- `--scan_unit_mode lineage|stem|clade`: definition of independent foreground
+  support units. The default is `clade`.
 - `--scan_min_event_pp`: posterior probability threshold for candidate discovery
-  and foreground-lineage support calls. With `--scan_rate_event_mode
+  and foreground-unit support calls. With `--scan_rate_event_mode
   posterior_sum`, this threshold does not filter event mass used for rate
   P values.
 - `--scan_min_support`: minimum number or fraction of foreground units that must
@@ -106,10 +116,10 @@ usually the most direct representation of convergent amino-acid substitutions.
   `csubst sites` plotter. The default format is PDF. If multiple candidate
   patterns share one site, the best-supported candidate represents that site.
 
-For the full option list, run:
+For common options, run `csubst scan -h`. To include advanced options, run:
 
 ```bash
-csubst scan -h
+csubst scan --help-advanced
 ```
 
 ## Output files
@@ -118,8 +128,8 @@ By default, outputs are written under `csubst_scan/` with prefix `csubst_`.
 Common files include:
 
 - `csubst_scan.tsv`: one row per detected candidate substitution and target class
-- `csubst_scan_units.tsv`: foreground units, matched leaves, foreground branch
-  IDs, whole-clade rate branch IDs, and sister branch IDs
+- `csubst_scan_units.tsv`: unit mode and ID, matched leaves, stem and candidate
+  branch IDs, whole-clade rate branch IDs, and sister branch IDs
 - `csubst_foreground_branch.txt`: branch IDs assigned to the foreground
 - `csubst_scan.tree_site.pdf`: tree + detected-site summary plot, when
   `--scan_site_plot yes`
@@ -129,12 +139,13 @@ itself is `csubst_scan.tsv`.
 
 ## PEPC sample output
 
-The example below was generated from the bundled PEPC sample data with an
-independent foreground file, `--scan_match any2spe`, `--scan_min_event_pp 0.5`,
+The historical example below was generated from the bundled PEPC sample data
+with an independent foreground file, `--scan_unit_mode lineage`,
+`--fg_stem_only yes`, `--scan_match any2spe`, `--scan_min_event_pp 0.5`,
 `--scan_min_support 2`, `--scan_pvalue_calibration none`, and
 `--tree_site_plot_format png`. The run reported 78 candidate substitutions from
-10 foreground units. The P and q values in the table are analytical
-rate-enrichment values, not permutation-calibrated values.
+10 lineage units. The P and q values in the table are analytical rate-enrichment
+values, not permutation-calibrated values.
 
 ![PEPC csubst scan tree + detected-site summary](csubst-scan-example-pepc-tree-site.png)
 
@@ -187,6 +198,7 @@ csubst scan \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
+  --scan_unit_mode clade \
   --scan_match any2spe \
   --scan_min_support 0.8 \
   --scan_rate_event_mode posterior_sum \
