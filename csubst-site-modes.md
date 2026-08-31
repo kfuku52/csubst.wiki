@@ -25,11 +25,15 @@ csubst search \
 
 ## Output directory names (examples)
 
+These examples use `--outdir csubst_sites --output_prefix csubst`. File names
+in the matrix below are relative to each job directory. A custom prefix also
+changes the directory stem.
+
 | Mode | Example output directory |
 |---|---|
-| `intersection` | `csubst_sites.branch_id23,51` |
-| `lineage` | `csubst_sites.lineage.branch_id63,2` |
-| `set,SUBTYPE,EXPR` | `csubst_sites.set.any.expr44_or_9_or_61` |
+| `intersection` | `csubst_sites/csubst.branch_id23,51` |
+| `lineage` | `csubst_sites/csubst.lineage.branch_id63,2` |
+| `set,SUBTYPE,EXPR` | `csubst_sites/csubst.set.any.expr44_or_9_or_61` |
 
 If you pass a single branch ID to `intersection` mode, CSUBST still uses an
 `intersection`-style output directory, but the run switches to single-branch
@@ -39,15 +43,15 @@ substitution mapping.
 
 | Output file | intersection | lineage | set |
 |---|---|---|---|
-| `csubst_sites.outputs.tsv` | yes | yes | yes |
-| `csubst_sites.pdf` | yes | yes | yes |
-| `csubst_sites.tsv` | yes | yes | yes |
-| `csubst_sites.tree_site.pdf` | yes | yes | yes |
-| `csubst_sites.tree_site.tsv` | yes | yes | yes |
-| `csubst_sites.state.pdf` | yes | no | no |
-| `csubst_sites.state_N.tsv` | yes | no | no |
-| `csubst_sites.state_S.tsv` | yes | no | no |
-| `csubst_sites.tree.pdf` | no | yes | no |
+| `csubst.outputs.tsv` | yes | yes | yes |
+| `csubst.pdf` | yes | yes | yes |
+| `csubst.tsv` | yes | yes | yes |
+| `csubst.tree_site.pdf` | yes | yes | yes |
+| `csubst.tree_site.tsv` | yes | yes | yes |
+| `csubst.state.pdf` | yes | no | no |
+| `csubst.state_N.tsv` | yes | no | no |
+| `csubst.state_S.tsv` | yes | no | no |
+| `csubst.tree.pdf` | no | yes | no |
 
 The matrix above assumes:
 
@@ -55,6 +59,9 @@ The matrix above assumes:
 - `--site_state_plot yes`
 - no extra `--pdb` outputs
 - `--vep_model none` (the default)
+
+Single-branch `intersection` runs also write the state-summary files when
+`--site_state_plot yes`.
 
 ## VESM-35M mode compatibility
 
@@ -65,9 +72,9 @@ not supported in `set` mode or together with nonsynonymous-state recoding; use
 VESM adds the following outputs, with a structure ID inserted in the name when
 `--pdb` is also used:
 
-- `csubst_sites.vesm.tsv`
-- `csubst_sites.vesm_tree_site.tsv`
-- `csubst_sites.vesm_tree_site.pdf/png/svg`
+- `csubst.vesm.tsv`
+- `csubst.vesm_tree_site.tsv`
+- `csubst.vesm_tree_site.pdf/png/svg`
 
 ## Mode examples
 
@@ -80,7 +87,7 @@ csubst sites \
   --branch_id 23,51
 ```
 
-Tree figure (`csubst_sites.tree_site.pdf`):
+Tree figure (`csubst.tree_site.pdf`):
 
 ![](https://github.com/user-attachments/assets/ba2deae9-c3b8-4e5b-b223-1674430bb21c)
 
@@ -136,11 +143,11 @@ Final site-level outputs:
 - `N_set_expr_prob`
 - for `spe`, also `N_set_expr_channel_index` and `N_set_expr_channel_label`
 
-Displayed sites in `csubst_sites.tree_site.*` are selected from `N_set_expr` and
+Displayed sites in `csubst.tree_site.*` are selected from `N_set_expr` and
 ranked by `N_set_expr_prob` when more candidate sites are available than
 `--tree_site_plot_max_sites`.
 
-## Representative columns in `csubst_sites.tsv`
+## Representative columns in `csubst.tsv`
 
 | Mode | Example mode-specific columns |
 |---|---|

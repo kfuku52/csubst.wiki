@@ -46,22 +46,27 @@ csubst sites \
   --pdb besthit
 ```
 
-This creates a directory such as `csubst_sites.branch_id23,51/`.
+This creates a directory such as `csubst_sites/csubst.branch_id23,51/`.
+This path uses the default `--outdir csubst_sites --output_prefix csubst`;
+the file names below are relative to that directory.
 
 Key outputs include:
 
-- `csubst_sites.<STRUCTURE_ID>.pdf`
-- `csubst_sites.<STRUCTURE_ID>.tsv`
-- `csubst_sites.<STRUCTURE_ID>.pymol.pse`
-- `csubst_sites.<STRUCTURE_ID>.pymol.pdf` when six-view rendering is enabled
-- `csubst_sites.<STRUCTURE_ID>.fa`
-- `csubst_sites.outputs.tsv`
-- `csubst_sites.tree_site.pdf/png/svg`
-- `csubst_sites.state.pdf` and related TSVs in intersection mode
+- `csubst.<STRUCTURE_ID>.pdf`
+- `csubst.<STRUCTURE_ID>.tsv`
+- `csubst.<STRUCTURE_ID>.pymol.pse`
+- `csubst.<STRUCTURE_ID>.pymol.pdf` when six-view rendering is enabled
+- `csubst.<STRUCTURE_ID>.fa`
+- `csubst.outputs.tsv`
+- `csubst.tree_site.pdf/png/svg`
+- `csubst.state.pdf` and related TSVs in intersection mode
 
 By default, `--pdb besthit` searches the configured structure databases in the
 priority order given by `--database` (default:
 `swissmodel,pdb,alphafold,alphafill`).
+
+Online Swiss-Prot similarity searches identify requests as CSUBST and include
+the maintainer contact required by NCBI. Set `NCBI_EMAIL` to override it.
 
 Useful knobs:
 
@@ -83,7 +88,7 @@ The PyMOL session colors sites using the current probability thresholds:
 
 ## What to inspect in the TSV
 
-`csubst_sites.<STRUCTURE_ID>.tsv` contains:
+`csubst.<STRUCTURE_ID>.tsv` contains:
 
 - alignment coordinates (`codon_site_alignment`, `nuc_site_alignment`)
 - site-wise `OCN*` / `OCS*` statistics
@@ -92,7 +97,7 @@ The PyMOL session colors sites using the current probability thresholds:
 - structure coordinates when `--pdb` mapping succeeds
 - optional UniProt annotations when enabled
 
-Manual inspection of `csubst_sites.<STRUCTURE_ID>.fa` is recommended to confirm
+Manual inspection of `csubst.<STRUCTURE_ID>.fa` is recommended to confirm
 that the structure sequence aligns sensibly to the input alignment.
 
 `--untrimmed_cds` does not replace `--alignment_file` for structure search. It
@@ -107,7 +112,7 @@ optional dependencies, prepare the model resource, and use a full-length codon
 alignment:
 
 ```bash
-pip install 'csubst[vep]'
+python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
 
 csubst sites \
@@ -139,8 +144,8 @@ csubst sites \
 
 This adds files such as:
 
-- `csubst_sites_<query>.chimera.txt`
-- `csubst_sites_<query>.fasta`
+- `csubst_<query>.chimera.txt`
+- `csubst_<query>.fasta`
 
 These are intended for manual structure workflows such as homology modeling plus
 attribute coloring in UCSF Chimera.

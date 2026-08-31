@@ -1,8 +1,9 @@
 # csubst download
 
-`csubst download` downloads and verifies shared model resources used by optional
-CSUBST workflows. Downloading once lets later jobs reuse the managed local
-cache.
+`csubst download` prepares model resources used by optional CSUBST workflows.
+Downloading once lets later jobs reuse local files. VESM files are always
+SHA-256 verified; ProstT5 availability is checked by loading the local model
+and tokenizer. These are different validation contracts.
 
 ## Available resources
 
@@ -31,15 +32,68 @@ network access:
 csubst download --resource vesm-35m --no_download yes
 ```
 
-Use `--verify yes` to recompute SHA-256 checksums for an existing managed
-resource:
-
-```bash
-csubst download --resource vesm-35m --verify yes
-```
-
 The model revisions are pinned by CSUBST. Existing valid files are reused rather
 than downloaded again.
+
+## Integrity and compatibility
+
+- VESM: every preparation checks file sizes and SHA-256 hashes, including
+  `--no_download yes`. Missing or corrupt local files fail that offline check.
+- ProstT5: the tokenizer/model must load with local-only Transformers calls
+  for an offline check to succeed. CSUBST does not provide a SHA-256 verifier
+  for this resource; successful loading is not a checksum guarantee.
+- Since 1.14.10, `--verify` is a deprecated compatibility option shown only in
+  advanced help. VESM accepts both values with a warning; `--verify no` never
+  disables its mandatory verification. `--verify yes` with `prostt5` or `all`
+  fails before preparing any resource because that checksum check is unsupported.
+  For new commands, omit `--verify` and use `--no_download yes` for local checks.
+
+## Cache locations
+
+| Resource | Model/data location |
+| --- | --- |
+| VESM checkpoint and base model | `<CSUBST cache>/models/vesm-35m/v1/` |
+| Downloaded protein structures | `<CSUBST cache>/structures/` |
+| ProstT5 weights and tokenizer | Hugging Face cache, or `--prostt5_local_dir` when specified |
+
+The CSUBST cache is selected by `--resource_cache_dir`, then `CSUBST_CACHE_DIR`,
+then `~/.cache/csubst`. This also controls CSUBST's shared resource locks, but
+does **not** relocate ProstT5 weights. Hugging Face normally uses
+`~/.cache/huggingface/hub`; its `HF_HOME` / `HF_HUB_CACHE` configuration and
+Transformers settings apply. See the
+[Hugging Face cache guide](https://huggingface.co/docs/huggingface_hub/guides/manage-cache).
+
+CSUBST publishes validated VESM downloads and downloaded structures atomically.
+Resource-specific interprocess locks coordinate downloads. The same lock
+implementation protects shared ProstT5 sequence/3Di cache writes; these derived
+caches have their own `--prostt5_cache_file` and `--sa_state_cache_file` options
+and are separate from model weights.
+
+## Offline preparation
+
+For VESM, run the download once on a connected host, then copy the complete
+managed model directory, including its manifest, under the same relative path
+in the offline host's CSUBST cache. Check it with:
+
+```bash
+csubst download --resource vesm-35m --no_download yes
+```
+
+For ProstT5, a dedicated local directory makes the files to copy explicit:
+
+```bash
+# Connected host: the directory must exist before it is selected.
+mkdir -p models/prostt5
+csubst download --resource prostt5 --prostt5_local_dir models/prostt5
+
+# After copying models/prostt5 to the offline host:
+csubst download --resource prostt5 --prostt5_local_dir models/prostt5 --no_download yes
+```
+
+Use the same `--prostt5_local_dir` in the consuming 3Di command and add
+`--prostt5_no_download yes` there. Copying only the CSUBST cache does not copy
+ProstT5 weights from Hugging Face. All offline checks still require the model's
+Python dependencies to be installed.
 
 ## Optional dependencies
 
@@ -47,7 +101,7 @@ The downloader and the consuming workflow need their corresponding optional
 Python dependencies. For VESM-35M:
 
 ```bash
-pip install 'csubst[vep]'
+python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
 ```
 

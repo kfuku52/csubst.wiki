@@ -4,7 +4,8 @@ This page keeps the historical `...csubst-analyze` URL for compatibility, but
 the current primary command is `csubst search` (`csubst analyze` remains a
 legacy alias).
 
-By default, `csubst search` writes into `csubst_search/` with prefix `csubst_`.
+By default, `csubst search` writes into `csubst_search/` with
+`--output_prefix csubst`; an underscore separates the prefix from the output kind.
 The most important file for many users is `csubst_cb_K.tsv`, where
 `omegaCany2spe` and `OCNany2spe` correspond to the main convergence statistics
 discussed in [Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
@@ -21,8 +22,8 @@ Common search outputs:
 - `csubst_b.tsv`: per-branch substitution summary (`--b yes`, default)
 - `csubst_s.tsv`: per-site substitution summary (`--s yes`)
 - `csubst_bs.tsv`: branch-site table (`--bs yes`)
-- `csubst_cs.tsv`: combinatorial branch-set by site (`--cs yes`)
-- `csubst_cbs.tsv`: combinatorial branch-set by site with full combination keys (`--cbs yes`)
+- `csubst_cs.tsv`: per-site combinatorial counts summed over the examined branch combinations (`--cs yes`)
+- `csubst_cbs.tsv`: one row per branch combination and site, with the combination's branch IDs (`--cbs yes`)
 
 Optional auxiliary outputs:
 
@@ -71,8 +72,8 @@ The figure below is generated from the bundled PGK dataset:
 
 ## `csubst_cb_K.tsv`
 
-This is the main convergence table. `K` is the branch-combination arity
-specified by `--max_arity`.
+This is the main convergence table. `K` is the branch-combination arity of that
+file; `--max_arity` is the search's upper limit.
 
 Important column groups:
 
@@ -125,9 +126,26 @@ foreground enrichment changed with arity.
 `csubst_s.tsv`, `csubst_bs.tsv`, `csubst_cs.tsv`, and `csubst_cbs.tsv` are
 optional because they can be large.
 
-Current behavior:
+The row keys are:
 
-- site indices are written on the alignment axis
+| Table | Row keys | Meaning |
+| --- | --- | --- |
+| `s` | `site` | Single-substitution totals at each site |
+| `bs` | `branch_id`, `site` | Single-substitution totals for one branch and site |
+| `cs` | `site` | Combinatorial counts summed over the combinations examined at that arity |
+| `cbs` | `branch_id_1`, ..., `branch_id_K`, `site` | Combinatorial counts for one branch combination and site |
+
+`cs` does not retain branch IDs. Use `cbs` when you need to compare individual
+branch combinations. With the default four output decimal places, aggregating
+saved `cbs` rows can differ slightly from saved `cs` values because each row is
+rounded separately. Use a larger `--float_digit` if that precision matters.
+
+Coordinates and filtering:
+
+- `site` is **0-based** on the original codon alignment, not the internal
+  filtered site axis
+- sites/scan use the **1-based** column `codon_site_alignment`; for the same
+  input alignment, convert `site + 1` before joining against that column
 - when invariant-tip site filtering is active, these tables may include
   `is_site_retained` so you can distinguish filtered vs retained positions
 

@@ -1,6 +1,9 @@
 # CSUBST dependencies
 
-CSUBST requires Python 3.10 or later. When installed via `conda` or `pip`, core
+CSUBST requires Python 3.10 or later; the current source is tested on 3.10–3.14.
+Bioconda's published Python builds may cover a smaller range; see the
+[installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run).
+When installed via `conda` or a GitHub source URL with `pip`, core
 Python dependencies such as NumPy, SciPy, pandas, matplotlib, ETE, requests, and
 defusedxml are installed automatically. Bioconda also installs external tools
 such as IQ-TREE in the same environment.
@@ -16,15 +19,19 @@ Biopython is not required by the current structure-search implementation.
 
 ### Optional Python extras
 
-- Structure mapping: `pip install 'csubst[structure]'` installs the supported
+- Structure mapping: `python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"` installs the supported
   open-source PyMOL package. MAFFT must still be installed separately.
-- VESM-35M scoring: `pip install 'csubst[vep]'` installs
+- VESM-35M scoring: `python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"` installs
   `huggingface-hub`, `sentencepiece`, PyTorch, and Transformers. Then run
   `csubst download --resource vesm-35m` to prepare the pinned model files.
 
 ### Notes
 
 - `csubst simulate` is bundled with vendored [pyvolve](https://github.com/sjspielman/pyvolve) code, so no separate pyvolve installation is required.
+- CSUBST exposes FASTA sequence input/output for that backend, not the other
+  Pyvolve formats such as PHYLIP or NEXUS.
 - `csubst download --resource prostt5` prepares the optional ProstT5 resource
   used by 3Di workflows; `--resource all` prepares ProstT5 and VESM-35M.
+- Model cache locations and resource-specific validation are explained in
+  [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download).
 - The wiki uses the current command names `search` and `sites`; `analyze` and `site` remain legacy aliases.

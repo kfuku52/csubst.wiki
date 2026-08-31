@@ -57,6 +57,10 @@ The JSON summary keeps the same run-level information in a structured format.
   runtime comparisons matter.
 - The benchmark command continues remaining configurations after a failed run
   by default. Use `--benchmark_keep_going no` to stop at the first failure.
+- With either setting, a failed configuration makes the final exit status 2
+  after the summary, per-run results, and failure logs have been written.
+  All-success runs exit 0. Automation should check this exit status and retain
+  the summary for diagnosis; continuing does not turn failures into success.
 
 ## Related pages
 

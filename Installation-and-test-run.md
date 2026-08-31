@@ -2,28 +2,33 @@
 
 ## Recommended installation (conda)
 
-CSUBST requires Python 3.10 or later. Installation via Bioconda is recommended
-because dependencies are resolved automatically.
+The current CSUBST source supports Python 3.10–3.14. Bioconda is convenient
+because it also installs IQ-TREE, but its published builds can lag behind
+source support.
 
 ```bash
 conda install bioconda::csubst
 ```
 
+As checked on 2026-08-31, Bioconda provides CSUBST 1.14.4 for Python 3.10–3.13;
+its recipe excludes Python 3.14 and later. For Python 3.14, use the GitHub
+source installation below until a compatible Bioconda build is published.
+Check the [package metadata](https://api.anaconda.org/package/bioconda/csubst)
+and [recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/csubst/meta.yaml)
+for subsequent changes. The version on `master` and a packaged release are not
+necessarily the same; see the [release policy](https://github.com/kfuku52/csubst/blob/master/RELEASING.md).
+
 ## Alternative installation (pip)
 
-If you install with `pip`, install IQ-TREE separately in the same environment.
+If you install with `pip`, install IQ-TREE separately in the same environment
+and make a C compiler available for the native extensions.
 See the [IQ-TREE site](https://iqtree.github.io/) for installation details.
 
-Install the current release:
+Install the current source from GitHub. CSUBST is not currently published on
+PyPI, so the source URL is required:
 
 ```bash
-pip install csubst
-```
-
-Alternatively, install the latest source from GitHub:
-
-```bash
-pip install git+https://github.com/kfuku52/csubst
+python -m pip install git+https://github.com/kfuku52/csubst
 ```
 
 No separate pyvolve installation is required for `csubst simulate`.
@@ -36,10 +41,10 @@ Optional features can be installed with extras:
 
 ```bash
 # Open-source PyMOL support; MAFFT must be installed separately
-pip install 'csubst[structure]'
+python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"
 
 # VESM-35M support
-pip install 'csubst[vep]'
+python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
 ```
 
@@ -51,6 +56,7 @@ csubst dataset -h
 csubst download -h
 csubst doctor -h
 csubst search -h
+csubst scan -h
 csubst inspect -h
 csubst sites -h
 csubst simulate -h
@@ -63,7 +69,7 @@ the wiki uses the current command names `search` and `sites`.
 
 ## Test run (bundled PGK dataset)
 
-CSUBST ships with example datasets. The following commands should finish in a
+CSUBST ships with example datasets. Start in an empty working directory. The following commands should finish in a
 few minutes and write the main search outputs into `csubst_search/`.
 
 ```bash
@@ -77,7 +83,8 @@ csubst search \
   --foreground foreground.txt
 ```
 
-Main search outputs are written with the default prefix `csubst_`, for example:
+The default `--output_prefix` is `csubst`; search appends an underscore before
+the output kind. Examples:
 
 - `csubst_search/csubst_cb_2.tsv`
 - `csubst_search/csubst_cb_stats.tsv`
@@ -90,3 +97,5 @@ Main search outputs are written with the default prefix `csubst_`, for example:
 For usage details and output interpretation, see the
 [CSUBST Wiki](https://github.com/kfuku52/csubst/wiki), especially the
 [command-specific pages](https://github.com/kfuku52/csubst/wiki#csubst-commands).
+For input validation, scanning, and site inspection in one sequence, see the
+[typical workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow).

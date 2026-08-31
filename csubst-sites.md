@@ -35,26 +35,66 @@ Use `csubst sites` when you want to:
 
 The default mode is `intersection`.
 
-## Optional VESM-35M scoring
+<a id="optional-vesm-35m-scoring"></a>
 
-VESM-35M scores atomic amino-acid substitutions in selected branches:
+## VESM-35M variant-effect scoring
+
+Install the optional scoring dependencies and prefetch the model:
 
 ```bash
-pip install 'csubst[vep]'
+python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
+```
 
+`csubst sites` can score posterior-supported amino-acid substitutions on the
+selected branches with VESM-35M. Use the **full-length, codon-aligned CDS** as
+`--alignment_file`; do not pass an alignment from which columns were removed by
+trimAl or a similar program. CSUBST reconstructs the full-length ancestral
+protein context before applying its own internal site filters.
+When `--pdb` is also requested, `besthit` searching and PDB-to-alignment MAFFT
+mapping use the tip AA alignment translated directly from this original codon
+alignment. Internal removal of tip-invariant sites therefore does not shorten
+the structure-search query or change its alignment coordinates.
+
+Run the following PEPC example in a separate empty directory. The bundled
+PEPC dataset includes a suitable full-length alignment. Its ordinary
+`alignment.fa.gz` is trimmed, so use `untrimmed_cds.fa.gz` for VESM:
+
+```bash
+csubst dataset --name PEPC
+
+# Replace ANC,DES with numerical branch IDs reported by csubst inspect/search.
 csubst sites \
   --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
-  --branch_id 23,51 \
-  --vep_model vesm-35m
+  --mode lineage \
+  --branch_id ANC,DES \
+  --vep_model vesm-35m \
+  --vep_min_event_pp 0.8 \
+  --tree_site_plot_format png
 ```
 
-Use an aligned full-length CDS FASTA; removing columns removes the sequence
-context required by VESM. VESM currently supports `intersection` and `lineage`
-modes with `--nonsyn_recode no`. `--vep_min_event_pp` controls which atomic
-events are scored, and `--vep_plot yes` writes the VESM tree + branch-by-site
-plot.
+`--mode intersection` is also supported, including multiple branch IDs and
+`--branch_id fg`. VESM support for `--mode set` and nonsynonymous recoding is
+intentionally disabled in the initial implementation. The event threshold is
+inclusive: an atomic parent-AA/child-AA event is scored when the product of the
+two marginal state probabilities is at least `--vep_min_event_pp`.
+
+The run writes a long `*.vesm.tsv` event table, VESM columns in the ordinary
+wide sites table, and `*.vesm_tree_site.tsv` plus a tree/branch-by-site figure.
+In the figure, marker size is substitution posterior probability and color is
+the raw VESM log-likelihood ratio (LLR; lower values indicate a more deleterious
+substitution). With `--pdb`, mapped residues are colored on the same continuous
+red-white-blue scale in the PyMOL session. When multiple events
+map to one residue, `--vep_site_aggregate` controls the structure score.
+
+A GPU is not required. `--vep_device auto` prefers CUDA, then Apple MPS, and
+falls back to CPU. The first scoring run downloads the pinned model unless it
+was prefetched with `csubst download --resource vesm-35m`; subsequent runs reuse
+both the model and the interprocess-locked mutation-score cache.
+
+Cache locations and offline preparation are described in
+[csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download).
 
 For common options, run `csubst sites -h`. To include advanced options, run:
 
@@ -64,20 +104,25 @@ csubst sites --help-advanced
 
 ## Output files
 
-`csubst sites` writes branch-set-specific job directories such as:
+The CLI defaults are `--outdir csubst_sites --output_prefix csubst`.
+It writes branch-set-specific job directories under `--outdir`, for example:
 
-- `csubst_sites.branch_id23,51`
-- `csubst_sites.lineage.branch_id63,2`
-- `csubst_sites.set.any.expr23_minus_51`
+- `csubst_sites/csubst.branch_id23,51`
+- `csubst_sites/csubst.lineage.branch_id63,2`
+- `csubst_sites/csubst.set.any.expr23_minus_51`
 
 Common files inside a site-job directory include:
 
-- `csubst_sites.tsv`
-- `csubst_sites.pdf`
-- `csubst_sites.tree_site.pdf`
-- `csubst_sites.tree_site.tsv`
-- `csubst_sites.outputs.tsv`
-- optional `csubst_sites.vesm.tsv` and `csubst_sites.vesm_tree_site.*`
+- `csubst.tsv`
+- `csubst.pdf`
+- `csubst.tree_site.pdf`
+- `csubst.tree_site.tsv`
+- `csubst.outputs.tsv`
+- optional `csubst.vesm.tsv` and `csubst.vesm_tree_site.*`
+
+Changing `--output_prefix` changes both the job-directory stem and these file
+stems. The run log stays at `csubst_sites/csubst.log` with the default settings;
+use the per-job `csubst.outputs.tsv` manifest to locate generated artifacts.
 
 For output interpretation, see:
 [Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)

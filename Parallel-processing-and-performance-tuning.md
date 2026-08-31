@@ -44,7 +44,26 @@ csubst search \
 
 ### 2. Sweep worker counts
 
-Compare `--threads 1,2,4,8` with all other options fixed. More workers are not
+Compare separate runs with `--threads 1`, `--threads 2`, `--threads 4`, and
+`--threads 8`, keeping the scientific settings fixed. `--threads` takes a
+single integer, not a comma-separated list. For example:
+
+```bash
+for threads in 1 2 4 8; do
+  csubst search \
+    --alignment_file alignment.fa.gz \
+    --rooted_tree_file tree.nwk \
+    --foreground foreground.txt \
+    --threads "$threads" \
+    --blas_threads 1 \
+    --output_stat any2any,any2dif,any2spe \
+    --branch_dist no \
+    --calibrate_longtail no \
+    --outdir "threads_$threads"
+done
+```
+
+Distinct output directories preserve all four results. More workers are not
 always faster: small datasets can be dominated by process-startup and data
 transfer overhead, while large jobs can become limited by memory bandwidth or
 RAM.

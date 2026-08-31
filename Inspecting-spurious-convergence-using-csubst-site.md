@@ -6,8 +6,11 @@ This page keeps the historical URL, but the current command is `csubst sites`
 Typical spurious-convergence cases can be examined through the summary PDF
 written by `csubst sites`:
 
-- `csubst_sites.pdf`
-- `csubst_sites.<PDB_ID>.pdf` when `--pdb` is used
+- `csubst.pdf`
+- `csubst.<PDB_ID>.pdf` when `--pdb` is used
+
+These file names use the default `csubst` prefix and are inside the selected
+job directory, for example `csubst_sites/csubst.branch_id23,51/`.
 
 For a general guide to current `csubst sites` outputs, see:
 [Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)

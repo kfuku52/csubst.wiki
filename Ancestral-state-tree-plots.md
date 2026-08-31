@@ -37,7 +37,8 @@ plots, or 3Di smoke-mode diagnostics without running convergence statistics.
 Notes:
 
 - `all` writes one multi-page PDF covering all sites in the input alignment.
-- `yes`/`no` style toggles are no longer accepted for these options.
+- `no` disables the plot and is the default. `yes` is not accepted; use `all`
+  or a site specification to enable plotting.
 - Site numbers are the original 1-based codon positions in the input alignment.
   Alignment exports and state-tree plots are generated before CSUBST applies
   internal invariant-tip site filtering.

@@ -4,6 +4,8 @@
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
 
+[Typical workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow)
+
 [Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
 
 [Preparing CSUBST inputs](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
@@ -11,7 +13,7 @@
 ## CSUBST commands
 
 - [csubst dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset): generate bundled example datasets
-- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download): download and verify shared VESM-35M and ProstT5 model resources
+- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download): prepare VESM-35M and ProstT5 models, with resource-specific validation and offline checks
 - [csubst doctor](https://github.com/kfuku52/csubst/wiki/csubst-doctor): validate inputs and inferred IQ-TREE paths
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search): calculate convergence statistics (`csubst analyze` is a legacy alias)
 - [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan): list foreground recurrent amino-acid/state substitutions with rate-enrichment tests
