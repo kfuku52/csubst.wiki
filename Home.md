@@ -13,7 +13,7 @@
 ## CSUBST commands
 
 - [csubst dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset): generate bundled example datasets
-- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download): prepare VESM-35M and ProstT5 models, with resource-specific validation and offline checks
+- [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download): prepare VESM-35M and 3Di predictor models, with resource-specific validation and offline checks
 - [csubst doctor](https://github.com/kfuku52/csubst/wiki/csubst-doctor): validate inputs and inferred IQ-TREE paths
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search): calculate convergence statistics (`csubst analyze` is a legacy alias)
 - [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan): list foreground recurrent amino-acid/state substitutions with rate-enrichment tests
@@ -34,6 +34,8 @@
 [Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 
 [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
+
+[Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
 
 [Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings)
 

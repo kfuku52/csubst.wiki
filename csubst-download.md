@@ -10,7 +10,9 @@ and tokenizer. These are different validation contracts.
 - `vesm-35m` (default): model files for VESM-35M variant-effect scoring in
   `csubst sites`
 - `prostt5`: ProstT5 model files used by 3Di workflows
-- `all`: both resources
+- `prostt5-cnn`: ProstT5 encoder and the published 3Di CNN head
+- `esm3di-35m`: complete ESM3Di-35M checkpoint and base ESM2 configuration/tokenizer
+- `all`: all four resources
 
 ## Examples
 
@@ -21,7 +23,7 @@ csubst download
 # Download a specific resource
 csubst download --resource prostt5
 
-# Prepare both resources
+# Prepare all resources
 csubst download --resource all
 ```
 
@@ -39,12 +41,15 @@ than downloaded again.
 
 - VESM: every preparation checks file sizes and SHA-256 hashes, including
   `--no_download yes`. Missing or corrupt local files fail that offline check.
+- ESM3Di and the ProstT5 CNN head: the same mandatory size/SHA-256 checks apply.
+  The ESM3Di checkpoint contains the entire trained backbone; separate base
+  ESM2 weights are not downloaded.
 - ProstT5: the tokenizer/model must load with local-only Transformers calls
   for an offline check to succeed. CSUBST does not provide a SHA-256 verifier
   for this resource; successful loading is not a checksum guarantee.
 - Since 1.14.10, `--verify` is a deprecated compatibility option shown only in
   advanced help. VESM accepts both values with a warning; `--verify no` never
-  disables its mandatory verification. `--verify yes` with `prostt5` or `all`
+  disables its mandatory verification. `--verify yes` with `prostt5`, `prostt5-cnn` or `all`
   fails before preparing any resource because that checksum check is unsupported.
   For new commands, omit `--verify` and use `--no_download yes` for local checks.
 
@@ -53,6 +58,8 @@ than downloaded again.
 | Resource | Model/data location |
 | --- | --- |
 | VESM checkpoint and base model | `<CSUBST cache>/models/vesm-35m/v1/` |
+| ESM3Di-35M checkpoint/config/tokenizer | `<CSUBST cache>/models/3di/esm3di-35m/v1/` |
+| ProstT5 CNN head | `<CSUBST cache>/models/3di/prostt5-cnn/v1/` |
 | Downloaded protein structures | `<CSUBST cache>/structures/` |
 | ProstT5 weights and tokenizer | Hugging Face cache, or `--prostt5_local_dir` when specified |
 
@@ -95,6 +102,11 @@ Use the same `--prostt5_local_dir` in the consuming 3Di command and add
 ProstT5 weights from Hugging Face. All offline checks still require the model's
 Python dependencies to be installed.
 
+For ESM3Di, copy its complete CSUBST model directory including the manifest.
+For ProstT5-CNN, copy both the CNN directory in the CSUBST cache and the
+ProstT5 encoder/tokenizer files in the Hugging Face cache or explicit local
+directory. Check the selected resource using `--no_download yes`.
+
 ## Optional dependencies
 
 The downloader and the consuming workflow need their corresponding optional
@@ -104,6 +116,9 @@ Python dependencies. For VESM-35M:
 python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
 ```
+
+For the 3Di predictors, install `csubst[3di]` and see
+[Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors).
 
 Run `csubst download -h` for common options or `csubst download
 --help-advanced` to include cache-directory and lock controls.

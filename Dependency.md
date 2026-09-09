@@ -24,6 +24,10 @@ Biopython is not required by the current structure-search implementation.
 - VESM-35M scoring: `python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"` installs
   `huggingface-hub`, `sentencepiece`, PyTorch, and Transformers. Then run
   `csubst download --resource vesm-35m` to prepare the pinned model files.
+- 3Di predictors: `python -m pip install "csubst[3di] @ git+https://github.com/kfuku52/csubst"`
+  installs PyTorch >=2.6, Transformers, PEFT, SentencePiece, protobuf, and
+  huggingface-hub. See [Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
+  for ESM3Di-35M (the default), ProstT5-CNN, and ProstT5.
 
 ### Notes
 
@@ -31,7 +35,8 @@ Biopython is not required by the current structure-search implementation.
 - CSUBST exposes FASTA sequence input/output for that backend, not the other
   Pyvolve formats such as PHYLIP or NEXUS.
 - `csubst download --resource prostt5` prepares the optional ProstT5 resource
-  used by 3Di workflows; `--resource all` prepares ProstT5 and VESM-35M.
+  used by 3Di workflows; `--resource all` prepares ProstT5, ProstT5-CNN,
+  ESM3Di-35M, and VESM-35M.
 - Model cache locations and resource-specific validation are explained in
   [csubst download](https://github.com/kfuku52/csubst/wiki/csubst-download).
 - The wiki uses the current command names `search` and `sites`; `analyze` and `site` remain legacy aliases.

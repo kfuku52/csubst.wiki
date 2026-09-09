@@ -66,6 +66,7 @@ For output interpretation, see:
 ## Related pages
 
 - [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
+- [Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
 - [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
 - [Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 - [Parallel processing and performance tuning](https://github.com/kfuku52/csubst/wiki/Parallel-processing-and-performance-tuning)
