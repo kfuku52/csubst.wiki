@@ -18,6 +18,14 @@ start with `csubst_`. Common outputs include:
 - `csubst_branch_id.pdf` and related tree-label variants
 - `csubst_branch_map.tsv` plus trait-specific branch maps
 - `csubst_site_index_map.tsv` when site filtering changes the internal site axis
+- `csubst_combination_count.tsv`: exact topology-only counts through
+  `--combination_count_max_arity` (default 10), without enumerating combinations
+- `csubst_outputs.tsv`: generated-file manifest
+
+With `--plot_nonsyn_recode_pca yes`, inspection also writes
+`csubst_nonsyn_recoding_pca.png`. Add `--plot_nonsyn_recode_pca_3di20 yes`
+to include the predictor selected by `--sa_backend`; see the
+[recoding PCA guide](https://github.com/kfuku52/csubst/wiki/Recoding-PCA).
 
 Use `inspect` when you want branch maps, alignment exports, ancestral-state tree
 plots, or 3Di smoke-mode diagnostics without running convergence statistics.

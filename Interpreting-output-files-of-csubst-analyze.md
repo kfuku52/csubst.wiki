@@ -31,12 +31,14 @@ Optional auxiliary outputs:
 - `csubst_marginal_branch_<TRAIT>.txt`
 - `csubst_epistasis_structure_degree.tsv` when search-time epistasis structure mapping is used
 - `csubst_instantaneous_rate_matrix.tsv` when `--write_instantaneous_rate_matrix yes`
-- `csubst_nonsyn_recoding.tsv` and `csubst_nonsyn_recoding_pca.png` for recoding workflows
+- `csubst_nonsyn_recoding.tsv` for amino-acid grouping recodings
 
 ## Search no longer writes inspection artifacts
 
 Tree plots, branch maps, alignment exports, and ancestral-state tree PDFs are no
 longer part of `csubst search`. Those outputs now belong to `csubst inspect`.
+The optional `csubst_nonsyn_recoding_pca.png` is also an `inspect` output;
+see [Recoding PCA](https://github.com/kfuku52/csubst/wiki/Recoding-PCA).
 
 ## Output subset control (`--output_stat`)
 
@@ -65,6 +67,10 @@ Key columns:
 - `S_sub`, `N_sub`: synonymous and nonsynonymous substitutions on the branch
 - `branch_length`: branch length after the tree/alignment load path used by search
 - `is_fg`, `is_mg`: foreground and marginal annotations
+
+With named traits, foreground/marginal columns carry the trait suffix, such as
+`is_fg_C4`. The same suffix convention applies to trait-specific columns in
+the branch-combination and summary tables.
 
 The figure below is generated from the bundled PGK dataset:
 

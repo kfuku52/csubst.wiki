@@ -22,7 +22,13 @@ Typical checks include:
 - foreground specifications can be parsed
 - inferred IQ-TREE paths are sensible
 - the IQ-TREE executable is callable, unless `--check_iqtree_exe no` is used
-- 3Di-specific files and caches are available when `--nonsyn_recode 3di20` is used
+- 3Di backend settings, explicitly supplied local model directories, and
+  state-cache path requirements when `--nonsyn_recode 3di20` is used
+
+`doctor` does not load the 3Di models or verify their checkpoint contents.
+For an offline model-readiness check, also run
+`csubst download --resource esm3di-35m --no_download yes`, replacing the resource
+with the backend you will use.
 
 ## Output files
 

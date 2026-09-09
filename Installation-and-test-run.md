@@ -10,9 +10,13 @@ source support.
 conda install bioconda::csubst
 ```
 
-As checked on 2026-08-31, Bioconda provides CSUBST 1.14.4 for Python 3.10–3.13;
+As checked on 2026-09-10, Bioconda provides CSUBST 1.14.4 for Python 3.10–3.13;
 its recipe excludes Python 3.14 and later. For Python 3.14, use the GitHub
 source installation below until a compatible Bioconda build is published.
+The current GitHub release is
+[1.15.0](https://github.com/kfuku52/csubst/releases/tag/v1.15.0).
+Use the GitHub route for the 1.15.0 features documented in this Wiki, including
+the ESM3Di-35M default and ProstT5-CNN backend; those are not in Bioconda 1.14.4.
 Check the [package metadata](https://api.anaconda.org/package/bioconda/csubst)
 and [recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/csubst/meta.yaml)
 for subsequent changes. The version on `master` and a packaged release are not
@@ -31,6 +35,9 @@ PyPI, so the source URL is required:
 python -m pip install git+https://github.com/kfuku52/csubst
 ```
 
+To install the reviewed release rather than the moving `master` branch, append
+`@v1.15.0` to the GitHub URL. Check the installed version with `csubst --version`.
+
 No separate pyvolve installation is required for `csubst simulate`.
 
 The build metadata declares the required Python build dependencies, so a normal
@@ -46,6 +53,10 @@ python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst
 # VESM-35M support
 python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
+
+# 3Di prediction (ESM3Di-35M is the default backend)
+python -m pip install "csubst[3di] @ git+https://github.com/kfuku52/csubst"
+csubst download --resource esm3di-35m
 ```
 
 ## Check installation

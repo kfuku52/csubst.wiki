@@ -4,7 +4,11 @@ The use of gene trees is recommended; however, utilizing a species tree is also 
 
 ### Is the branch length significant in an input tree?
 
-In CSUBST, branch lengths undergo recalculation, allowing for the use of any trees as long as their topology is accurate and tip labels match sequence names in the input codon alignment.
+When CSUBST runs IQ-TREE, it estimates branch lengths on the supplied topology.
+When existing IQ-TREE files are reused or supplied explicitly, their fitted
+tree and ancestral states are used. Thus the rooted input tree primarily
+specifies topology and rooting, but the branch lengths in the reconstruction
+files still matter. Tip labels must match the codon alignment.
 
 ### Is CSUBST compatible with IQ-TREE 3 outputs?
 
@@ -12,11 +16,23 @@ CSUBST supports IQ-TREE 2.x and 3.x outputs. For some IQ-TREE 3 codon runs where
 
 ### I am encountering "*ω<sub>C</sub>* = Inf" in many branch pairs. Are these actual results?
 
-Yes, these are indeed actual estimates and not a result of any bug. The occurrence of very large *ω<sub>C</sub>* values is common in branch combinations where one or more branches have undergone only a small number of substitutions, resulting in no or a very small number of observed synonymous and nonsynonymous convergence (*O<sub>C</sub><sup>S</sup>* and *O<sub>C</sub><sup>N</sup>*): e.g., 0.001 in posterior probability. Even if *ω<sub>C</sub>* is very large, such convergence, like those with only 0.001 nonsynonymous convergence over the entire protein (*O<sub>C</sub><sup>N</sup>*), should not be considered biologically significant. This is because, in all likelihood, there is a 99.9% chance that there are no actual convergent substitutions. Typically, branch combinations of this nature are excluded by applying an *O<sub>C</sub><sup>N</sup>* cutoff. We recommend using this cutoff in conjunction with an *ω<sub>C</sub>* cutoff, as suggested in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
+An infinite or very large ratio can occur when its synonymous-rate denominator
+is zero or very small. It is not, by itself, evidence for strong convergence.
+Inspect `dNC*`, `dSC*`, `OCN*`, `OCS*`, and their expected counts together. A tiny
+`OCNany2spe` is a small posterior expected count, not strong support for a
+convergent event. Use an observed nonsynonymous-convergence cutoff together
+with an *ω<sub>C</sub>* cutoff, as in
+[Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7),
+and inspect the underlying branches and sites.
 
 ### Is there any way to characterize site-wise substitution/convergence?
 
-The `--s`, `--bs`, or `--cs` option may be useful. They produce site-wise total posteriors of substitutions (`--s`), site-wise total posteriors of paired substitutions (`--cs`), or site-wise posteriors of substitutions in individual branches (`--bs`).
+Use `csubst sites` to inspect selected branch sets. For optional search tables,
+`--s yes` sums single substitutions by site, `--bs yes` retains individual
+branches, `--cs yes` sums combinatorial substitutions across the evaluated
+branch sets, and `--cbs yes` retains each branch set. See
+[search outputs](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
+for their different row keys and site-coordinate conventions.
 
 ### The values displayed in CSUBST outputs like `csubst_cb_2.tsv` appear unreasonably high when viewed in Excel. What could be the issue?
 
@@ -24,7 +40,12 @@ CSUBST utilizes a dot (`.`) as the decimal separator. However, if your Excel is 
 
 ### Why does `foreground.txt` have the same ID for all foreground genes in the PEPC test dataset?
 
-When using the same ID in `foreground.txt` with the option `--fg_exclude_wg` set to `no`, it functions correctly. However, assigning different IDs to individual lineages is also possible, and in this case, the `--fg_exclude_wg` option is not necessary. Although both approaches yield similar analyses, there are subtle differences. For instance, in the first scenario, convergence within a lineage comprising multiple species is analyzed, which isn't the case in the second scenario.
+The shared ID groups all listed genes into one foreground lineage label. For
+`search`, pass `--fg_exclude_wg no` to allow comparisons among its disconnected
+foreground clades, or assign separate IDs to the clades. Whether within-clade
+branches are included is separately controlled by `--fg_stem_only` (default
+`yes`). In `scan`, `--scan_unit_mode clade` or `stem` splits disconnected
+foreground regions automatically.
 
 ### Should I list all the sequences that I want to test for convergence in `foreground.txt`?
 
@@ -32,7 +53,13 @@ Yes, you should list all genes of interest in `foreground.txt`. Omitting any gen
 
 ### If I have 10 sequences to compare and set `--max_arity` to `10`, will `csubst_cb_10.tsv` be generated if convergence occurred among all 10 species?
 
-The `csubst_cb_10.tsv` file will be generated under certain conditions. The file is generated if each of the 10 sequences is independent (i.e., there are no sister pairs among them) and if there's a 9- or 10-way convergence that meets the thresholds set by `--cutoff_stat` for higher-order convergence analysis.
+`--max_arity 10` sets an upper bound; it does not guarantee a K=10 table. The
+analysis concerns branches, and ancestor–descendant combinations are excluded;
+sister pairs are also excluded by default (`--exclude_sister_pair yes`).
+Above `--exhaustive_until`, candidate sets are built from qualifying lower-arity
+results, subject to `--max_combination`. If expansion stops earlier, no K=10
+table is written. A generated K=10 row need not itself pass `--cutoff_stat`:
+the cutoff drives further expansion, not a final filter on every output row.
 
 ### Do all branch combinations in `csubst_cb_K.tsv` meet the convergence metrics specified by `--cutoff_stat`?
 

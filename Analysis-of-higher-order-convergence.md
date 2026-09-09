@@ -80,17 +80,35 @@ This can become very expensive quickly. In practice, `csubst_cb_stats.tsv` is
 the file to monitor when deciding whether the higher-order search space is still
 tractable.
 
-## Example search-space summary (PEPC)
+## Historical search-space example (PEPC)
 
-The table below shows how quickly the number of possible combinations grows.
+The table below preserves the earlier PEPC analysis. Its discovered counts
+depend on that run's settings and are not newly measured 1.15.0 results.
+Candidate counts in that analysis should not be confused with the unrestricted
+binomial count of all non-root branch sets.
 
-| K (arity) | Number of all branch combinations | Convergent branch combinations discovered by the exhaustive search | Number of branch combinations analyzed by the heuristic search | Convergent branch combinations discovered by the heuristic search |
+| K (arity) | Candidate branch combinations in the historical analysis | Convergent branch combinations discovered by the exhaustive search | Number of branch combinations analyzed by the heuristic search | Convergent branch combinations discovered by the heuristic search |
 | --------- | --------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------- |
 | 2         | 8,308                             | 88                                                                 | -                                                              | -                                                                 |
 | 3         | 307,432                           | 66                                                                 | 347                                                            | 29                                                                |
 | 4         | 7,920,936                         | 21                                                                 | 34                                                             | 14                                                                |
 | 5         | 152,431,180                       | ? (too many to analyze)                                            | 8                                                              | 5                                                                 |
-| 6         | ? (too many to analyze)           | ? (too many to analyze)                                            | 1                                                              | 1                                                                 |
+| 6         | Not reported                     | ? (too many to analyze)                                            | 1                                                              | 1                                                                 |
+
+Current CSUBST can calculate exact topology-only counts without enumerating
+the branch combinations:
+
+```bash
+csubst inspect \
+  --alignment_file alignment.fa.gz \
+  --rooted_tree_file tree.nwk \
+  --combination_count_max_arity 10
+```
+
+`csubst_inspect/csubst_combination_count.tsv` reports unrestricted counts and
+independent counts with or without sister pairs. These topology counts do not
+apply foreground restrictions, missing ancestral-state exclusions, or
+convergence cutoffs, so they need not equal the number evaluated by `search`.
 
 ## Practical advice
 

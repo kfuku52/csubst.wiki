@@ -14,14 +14,15 @@ higher-arity `csubst_cb_K.tsv`) to pick a branch pair or branch set of
 interest.
 
 ```bash
-# Obtain an example dataset
-csubst dataset --name PGK
+# Obtain the PEPC example in an empty directory
+csubst dataset --name PEPC
 
 # Run csubst search
 csubst search \
   --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
-  --foreground foreground.txt
+  --foreground foreground.txt \
+  --fg_exclude_wg no
 ```
 
 Use a full-length codon alignment when the same alignment will be used for
@@ -29,8 +30,15 @@ structure search or residue mapping. Trimming columns shortens the protein query
 and removes residue-coordinate context. CSUBST treats gaps as missing data, so
 gapped columns do not need to be removed for this purpose.
 
-In the bundled PGK example, branch pair `23,51` is a convenient target for
-structure-aware inspection.
+PEPC supplies a full-length alignment of all 71 tree tips in
+`untrimmed_cds.fa.gz`. The similarly named PGK file contains only one human
+reference CDS and cannot be used as the PGK analysis alignment.
+
+The commands below use PEPC branch pair `23,51` to demonstrate the interface;
+replace it with a branch combination selected from your search results.
+The bundled IQ-TREE intermediates belong to the trimmed `alignment.fa.gz`.
+Using `untrimmed_cds.fa.gz` requires a separate IQ-TREE reconstruction, so the
+first full-length run takes longer than the basic bundled test.
 
 ## Structure mapping with PyMOL
 

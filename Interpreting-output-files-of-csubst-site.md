@@ -97,8 +97,10 @@ Interpretation:
   species-overlap node markers
 - right panel: amino-acid states at top-ranked convergent/divergent sites
 - the effective plotting threshold comes from:
-  - `--min_combinat_prob` in normal intersection/set modes
+  - `--min_combinat_prob` in multi-branch intersection mode
   - `--min_single_prob` in lineage mode and single-branch mode
+  - in set mode, `N_set_expr` after branch support is thresholded with
+    `--min_single_prob`; selected sites are ranked by `N_set_expr_prob`
 
 Relevant controls:
 

@@ -1,5 +1,10 @@
 # CSUBST Wiki
 
+Documentation revision **1.0.0**, reviewed against **CSUBST 1.15.0** on
+2026-09-10. Historical examples retain their stated datasets and settings.
+See [installation](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
+for differences between GitHub releases and Bioconda builds.
+
 ## Setting up
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
@@ -38,6 +43,8 @@
 [Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
 
 [PCA of recoding schemes and 3Di predictors](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
+
+[ESM3Di CPU/GPU benchmark](https://github.com/kfuku52/csubst/wiki/ESM3Di-CPU-GPU-benchmark)
 
 [Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings)
 

@@ -51,7 +51,8 @@ csubst simulate \
 csubst search \
   --alignment_file sim_run/simulate.fa \
   --rooted_tree_file tree.nwk \
-  --foreground foreground.txt
+  --foreground foreground.txt \
+  --outdir search_estimated
 
 # Re-run search with the truth-ASR bundle
 csubst search \
@@ -62,7 +63,8 @@ csubst search \
   --iqtree_treefile sim_run/simulate_true_asr.treefile \
   --iqtree_rate sim_run/simulate_true_asr.rate \
   --iqtree_iqtree sim_run/simulate_true_asr.iqtree \
-  --iqtree_log sim_run/simulate_true_asr.log
+  --iqtree_log sim_run/simulate_true_asr.log \
+  --outdir search_truth
 ```
 
 ## Important simulation options
@@ -110,6 +112,9 @@ Recommended workflow:
 2. run standard `csubst search` on the simulated alignment
 3. run `csubst search` again with the true-ASR bundle supplied via `--iqtree_*`
 4. compare `csubst_cb_2.tsv` or higher-arity `csubst_cb_K.tsv`
+
+The example uses separate `search_estimated/` and `search_truth/` output
+directories so both results remain available for comparison.
 
 Useful columns to compare include:
 

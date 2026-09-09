@@ -1,7 +1,7 @@
 ## Rooted tree
 
 ### Phylogenetic analysis
-Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](https://iqtree.github.io/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](https://www.atgc-montpellier.fr/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
+Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](https://iqtree.github.io/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](https://pbil.univ-lyon1.fr/software/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
 
 ### Tree rooting
 Unrooted trees can be rooted by several methods including midpoint rooting, the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstrapping with non-reversible models (e.g., [IQ-TREE](https://iqtree.github.io/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) supports MAD, ND (minimum-variance), midpoint, and outgroup rooting.
@@ -9,29 +9,29 @@ Unrooted trees can be rooted by several methods including midpoint rooting, the 
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
-Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest ORF candidates from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestorf` performs six-frame scanning and returns one longest ORF candidate per transcript. Note that `cdskit aggregate -x "-i"` collapses isoforms by sequence names.
+Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest ORF candidates from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestorf` performs six-frame scanning and returns one longest ORF candidate per transcript. The aggregation pattern below removes the `_i<number>` isoform suffix when grouping standard [Trinity identifiers](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Output-of-Trinity-Assembly), such as `TRINITY_DN1000_c115_g5_i1`. Adjust the pattern if you renamed the transcripts.
 ```
 seqkit rmdup --by-seq "Trinity.fasta" \
-| cdskit longestorf --codontable 1 \
+| cdskit longestorf --codon_table 1 \
 | cdskit pad \
 | seqkit sort --by-name \
-| cdskit aggregate -x "\-i[0-9].*" \
+| cdskit aggregate -x '_i[0-9]+.*$' \
 > "longest_orf.fa"
 ```
 ### Padding truncated sequences with Ns
 The complete CDSs, which start with a start codon and end with a stop codon, are ideal, but truncated CDSs are still analyzable. The code below shows how [`cdskit pad`](https://github.com/kfuku52/cdskit) can make truncated sequences in-frame and how `cdskit mask` can replace ambiguous/stop codons with `NNN`.
 ```
-cdskit pad --codontable 1 --seqfile "longest_orf.fa" \
-| cdskit mask --codontable 1 --outfile "longest_orf.inframe.fa"
+cdskit pad --codon_table 1 --seq_file "longest_orf.fa" \
+| cdskit mask --codon_table 1 --out_file "longest_orf.inframe.fa"
 ```
 ### Generating codon alignments
 With unaligned codon sequences and aligned protein sequences as input, in-frame codon alignments can be obtained with [`cdskit backalign`](https://github.com/kfuku52/cdskit/wiki/cdskit-backalign).
 
 ```
 cdskit translate \
---seqfile cds.unaligned.fasta \
---outfile pep.unaligned.fasta \
---codontable 1
+--seq_file cds.unaligned.fasta \
+--out_file pep.unaligned.fasta \
+--codon_table 1
 
 mafft \
 --auto \
@@ -40,9 +40,9 @@ pep.unaligned.fasta \
 > pep.aligned.fasta
 
 cdskit backalign \
---seqfile cds.unaligned.fasta \
+--seq_file cds.unaligned.fasta \
 --aa_aln pep.aligned.fasta \
---outfile cds.aligned.fasta
+--out_file cds.aligned.fasta
 ```
 
 ### Trimming poorly aligned codon sites
@@ -68,8 +68,8 @@ As an optional conservative preprocessing step, sites observed unambiguously in 
 
 ```
 cdskit hammer \
---seqfile cds.aligned.trimmed.fasta \
---outfile cds.aligned.further_trimmed.fasta \
---codontable 1 \
+--seq_file cds.aligned.trimmed.fasta \
+--out_file cds.aligned.further_trimmed.fasta \
+--codon_table 1 \
 --nail 4
 ```

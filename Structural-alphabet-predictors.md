@@ -34,17 +34,22 @@ for cache locations and offline preparation.
 
 ## Run on CPU
 
-For a codon alignment, matching rooted tree, and a full CDS alignment covering
-the same tips:
+For a full-length codon alignment and a matching rooted tree:
 
 ```bash
-csubst inspect --alignment_file alignment.fa --rooted_tree_file tree.nwk \
-  --full_cds_alignment_file full-cds.fa --nonsyn_recode 3di20 \
+csubst inspect --full_cds_alignment_file full-cds.fa --rooted_tree_file tree.nwk \
+  --nonsyn_recode 3di20 \
   --sa_asr_mode translate --sa_backend esm3di-35m --sa_device cpu \
   --blas_threads 4 --sa_batch_size 4 --sa_no_download yes
 ```
 
-The shared options also apply to `search` and `sites`. `--sa_asr_mode direct`
+With `--nonsyn_recode 3di20`, `--full_cds_alignment_file` is the analysis input.
+Omit `--alignment_file`; a different path supplied there is rejected. The full
+CDS file must be an in-frame alignment containing every tree tip, not a single
+reference sequence. See [bundled dataset contents](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+before using an example `untrimmed_cds.fa.gz` file.
+
+The shared options also apply to `search`, `scan`, and `sites`. `--sa_asr_mode direct`
 predicts tip 3Di sequences before IQ-TREE reconstruction; `translate` predicts
 3Di from reconstructed amino-acid sequences. Both use the selected backend.
 The optional 3Di PCA feature uses it too.

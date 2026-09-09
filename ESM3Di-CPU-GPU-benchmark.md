@@ -1,6 +1,7 @@
 # ESM3Di CPU/GPU benchmark
 
-Report version **1.0.0**. Measured on audrey1 on **2026-09-10 (JST)**, Slurm job **25616**.
+Report version **1.0.1** (release-status clarification; measurements unchanged).
+Measured on audrey1 on **2026-09-10 (JST)**, Slurm job **25616**.
 
 For the two proteins below (1378 residues total), median ESM3Di-35M inference
 time was **0.901931 seconds on CPU** and
@@ -8,11 +9,13 @@ time was **0.901931 seconds on CPU** and
 elapsed-time ratio**. Predictions were identical across CPU and CUDA and across
 all measured repetitions.
 
-This measured an **unreleased CSUBST development worktree**, based on commit
+At measurement time, this used an **unreleased CSUBST development worktree**, based on commit
 [`286ac2b`](https://github.com/kfuku52/csubst/commit/286ac2b7edcf83ca63e2ae8c1a0eba0d8ab37c24),
 with local 3Di predictor changes. It is not a benchmark of the published base
-commit alone. Source hashes are recorded below; this page does not imply that
-the new backend is already available in a released package.
+commit alone. The tested predictor source hashes below also match
+[CSUBST 1.15.0](https://github.com/kfuku52/csubst/releases/tag/v1.15.0), which has
+since been released on GitHub. Distribution availability is tracked in the
+[installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run).
 
 ## Timing results
 

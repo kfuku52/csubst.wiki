@@ -8,7 +8,21 @@ Using the `--foreground` option with `--fg_format 1` (default setting), you can 
 ```
 The first column specifies the unique identifier of lineages.
 
-The second column is the [regex](https://docs.python.org/3/howto/regex.html)-compatible leaf label specification. For example, `Homo_sapiens_.*` allows **CSUBST** to select all leaves with the prefix `Homo_sapiens_` and their ancestors as foreground branches.
+The second column is a [regex](https://docs.python.org/3/howto/regex.html)-compatible
+leaf-label specification. For example, `Homo_sapiens_.*` matches leaves with
+the prefix `Homo_sapiens_`.
+
+For `search`, `inspect`, and `sites`, `--fg_stem_only yes` is the default:
+CSUBST selects the stem of each fully foreground clade. With
+`--fg_stem_only no`, branches within those foreground clades are also included.
+An ancestor with background descendants is not automatically marked foreground
+just because one matching leaf is below it. Use `csubst inspect` and its branch
+maps to verify the selection. `scan` has its own `--scan_unit_mode` controls;
+see [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan).
+
+`--fg_exclude_wg yes` excludes within-lineage combinations from the foreground
+set. If disconnected foreground clades share one lineage ID and you want to
+compare them, use `--fg_exclude_wg no` or assign distinct lineage IDs.
 
 Other options can be combined to accurately specify complex foreground combinations as below.
 

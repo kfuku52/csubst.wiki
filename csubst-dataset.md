@@ -28,6 +28,21 @@ written as gzip-compressed files, for example:
 Some datasets also include additional foreground tables such as
 `foreground.tsv`.
 
+The meaning of `untrimmed_cds.fa.gz` depends on the dataset:
+
+| Dataset | `alignment.fa.gz` | `untrimmed_cds.fa.gz` |
+| --- | --- | --- |
+| PGK | 33 aligned sequences | One human reference CDS for coordinate mapping |
+| PEPC | 71 aligned sequences | Full-length codon alignment of the same 71 tips |
+
+The PGK reference file cannot replace the 33-tip analysis alignment. Use a
+full-length alignment covering every tree tip for VESM or 3Di; the bundled
+PEPC full alignment is suitable. `--untrimmed_cds` in `sites` is a separate
+reference-coordinate option.
+
+Existing dataset files are not overwritten by default. Use a fresh directory,
+or explicitly pass `--force yes` when you intend to replace them.
+
 Bundled IQ-TREE intermediate files are copied under `csubst_iqtree/` by
 default. Use `--iqtree_outdir PATH` to place them elsewhere.
 
