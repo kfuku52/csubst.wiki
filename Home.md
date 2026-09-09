@@ -37,6 +37,8 @@
 
 [Structural alphabet predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
 
+[PCA of recoding schemes and 3Di predictors](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
+
 [Benchmarking search settings](https://github.com/kfuku52/csubst/wiki/Benchmarking-search-settings)
 
 ## Site inspection and structures

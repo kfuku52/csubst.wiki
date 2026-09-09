@@ -1,0 +1,40 @@
+{
+  "validation": "passed",
+  "n_features": 190,
+  "n_schemes": 14,
+  "tips_per_backend": 33,
+  "valid_residues_per_backend": 13749,
+  "checks": [
+    "3Di features independently recomputed from saved AA/state alignments",
+    "PCA variance independently verified by Gram-matrix eigendecomposition",
+    "CSV labels and input SHA-256 verified",
+    "PNG visually inspected for labels and complete point coverage"
+  ],
+  "source_sha256": {
+    "recoding.py": "cd66995870bd23a11896737f9decebbd2bf071ffa982bee57be182f2d99c7a24",
+    "structural_alphabet.py": "3d59a124836076be2335cee5c9bdb1c9f1a762fddb63892d42e7fca9e2da7752",
+    "structural_prediction.py": "3abb859751cbbe80dfd689e90461c7a8a3035cbca97a591b7c57865d1a076948"
+  },
+  "inference_environment": {
+    "device": "NVIDIA RTX 6000 Ada",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.16.1",
+    "peft": "0.20.0"
+  },
+  "file_sha256": {
+    "PGK.alignment.fa": "f9fa71ef37cfcb1d8fc4364d26672c0de5489be99627b8ceddf6bd01a330ece3",
+    "PGK.tree.nwk": "f01a2aba24196290d94f5fae67329749502e274f8112998c27e8b8a1c94e045b",
+    "coordinates.csv": "21e776e5ccbbd886254152956298d95e119231b8a2f47c44253f81322b0add6b",
+    "esm3di-35m.json": "ecbf1a2a1d86f61dcf6201da29d16f09197e575d454fbc13ba5c7de65bede4e1",
+    "features.csv": "72c88eb3df173da246f1eca1e2c2cc031be3e2e860d4f60d569bfe3a44835340",
+    "fixed.json": "5b46ae101f57e30d377061adf4ec22672534830a3f6b99bdcfb8fd8c00e0ded5",
+    "infer.py": "f0e3e7b976119899dbb5ef4f97c5ece3e0ee895443563905d36f98d34b532ab9",
+    "plot.py": "c6dde490a64ef46610d2d9d33913042d9cee21edc9a5d0deacc722256f792906",
+    "prostt5-cnn.json": "34ddfff9db561e212d11d217c19e618d13a6327d88899e2e0f68b1ad72c7964c",
+    "prostt5.json": "5ca1e2124c2fca2617aa8b4d51e6c66cab745c7e5ecefe131056edb73c6934aa",
+    "recoding-pca-pgk.png": "0529aa4315b6d649073d63ccf59e8ef8f3e4f6819b0320e2757fd81d09e832d6",
+    "recoding-pca-pgk.svg": "bff45e576daf06a269d6d913c3e022219123f8049958f5d3761899f3123cb15b",
+    "summary.json": "8b3467da48caa52a9787aca1708f219b03cb69d4d5e5c0fb177917e90cd3846e"
+  },
+  "input_preservation": "PGK.alignment.fa retains the original terminal blank line to preserve its exact source checksum."
+}

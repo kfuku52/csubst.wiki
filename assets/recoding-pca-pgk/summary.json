@@ -1,0 +1,27 @@
+{
+  "figure_version": "1.0.0",
+  "source_commit": "dd37bee67b39199a1920600cf00c0ecb8566f477",
+  "input_sha256": "f9fa71ef37cfcb1d8fc4364d26672c0de5489be99627b8ceddf6bd01a330ece3",
+  "n_sequences": 33,
+  "aligned_codon_positions": 417,
+  "explained_variance_ratio": [
+    0.3013867340337115,
+    0.19415969604878766
+  ],
+  "schemes": [
+    "no",
+    "dayhoff6",
+    "sr6",
+    "kgb6",
+    "sr4",
+    "dayhoff9",
+    "dayhoff12",
+    "dayhoff15",
+    "dayhoff18",
+    "srchisq6",
+    "kgbauto6",
+    "prostt5",
+    "prostt5-cnn",
+    "esm3di-35m"
+  ]
+}

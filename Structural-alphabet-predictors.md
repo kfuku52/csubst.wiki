@@ -48,6 +48,8 @@ The shared options also apply to `search` and `sites`. `--sa_asr_mode direct`
 predicts tip 3Di sequences before IQ-TREE reconstruction; `translate` predicts
 3Di from reconstructed amino-acid sequences. Both use the selected backend.
 The optional 3Di PCA feature uses it too.
+See the [PGK recoding PCA comparison](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
+for a shared PCA containing all three predictors and the amino-acid recodings.
 IQ-TREE may omit states absent from its input alignment. CSUBST restores these
 as zero-probability columns and rejects missing columns for observed states.
 

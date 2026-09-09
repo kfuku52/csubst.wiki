@@ -53,6 +53,8 @@ include:
 
 ## Related pages
 
+- [PCA of recoding schemes and 3Di predictors](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
+
 - [Inspect outputs and ancestral state tree plots](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
 - [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 - [csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search)
