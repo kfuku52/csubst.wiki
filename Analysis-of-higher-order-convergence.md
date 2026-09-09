@@ -83,7 +83,7 @@ tractable.
 ## Historical search-space example (PEPC)
 
 The table below preserves the earlier PEPC analysis. Its discovered counts
-depend on that run's settings and are not newly measured 1.15.0 results.
+depend on that run's settings and are not measurements of the current release.
 Candidate counts in that analysis should not be confused with the unrestricted
 binomial count of all non-root branch sets.
 

@@ -47,7 +47,7 @@ than downloaded again.
 - ProstT5: the tokenizer/model must load with local-only Transformers calls
   for an offline check to succeed. CSUBST does not provide a SHA-256 verifier
   for this resource; successful loading is not a checksum guarantee.
-- Since 1.14.10, `--verify` is a deprecated compatibility option shown only in
+- `--verify` is a deprecated compatibility option shown only in
   advanced help. VESM accepts both values with a warning; `--verify no` never
   disables its mandatory verification. `--verify yes` with `prostt5`, `prostt5-cnn` or `all`
   fails before preparing any resource because that checksum check is unsupported.

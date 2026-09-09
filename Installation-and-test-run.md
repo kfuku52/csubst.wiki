@@ -2,25 +2,22 @@
 
 ## Recommended installation (conda)
 
-The current CSUBST source supports Python 3.10–3.14. Bioconda is convenient
-because it also installs IQ-TREE, but its published builds can lag behind
-source support.
+Bioconda is convenient because it also installs IQ-TREE, but its published
+builds can lag behind the GitHub source in features and supported Python versions.
 
 ```bash
 conda install bioconda::csubst
 ```
 
-As checked on 2026-09-10, Bioconda provides CSUBST 1.14.4 for Python 3.10–3.13;
-its recipe excludes Python 3.14 and later. For Python 3.14, use the GitHub
-source installation below until a compatible Bioconda build is published.
-The current GitHub release is
-[1.15.0](https://github.com/kfuku52/csubst/releases/tag/v1.15.0).
-Use the GitHub route for the 1.15.0 features documented in this Wiki, including
-the ESM3Di-35M default and ProstT5-CNN backend; those are not in Bioconda 1.14.4.
-Check the [package metadata](https://api.anaconda.org/package/bioconda/csubst)
+Check the [GitHub releases](https://github.com/kfuku52/csubst/releases),
+[Bioconda package metadata](https://api.anaconda.org/package/bioconda/csubst),
 and [recipe](https://github.com/bioconda/bioconda-recipes/blob/master/recipes/csubst/meta.yaml)
-for subsequent changes. The version on `master` and a packaged release are not
-necessarily the same; see the [release policy](https://github.com/kfuku52/csubst/blob/master/RELEASING.md).
+for current availability. Use the GitHub source route below when a documented
+feature or a compatible Python build is not yet available through Bioconda.
+Source requirements are maintained in
+[the package metadata](https://github.com/kfuku52/csubst/blob/master/pyproject.toml).
+The version on `master` and a packaged release are not necessarily the same;
+see the [release policy](https://github.com/kfuku52/csubst/blob/master/RELEASING.md).
 
 ## Alternative installation (pip)
 
@@ -35,8 +32,9 @@ PyPI, so the source URL is required:
 python -m pip install git+https://github.com/kfuku52/csubst
 ```
 
-To install the reviewed release rather than the moving `master` branch, append
-`@v1.15.0` to the GitHub URL. Check the installed version with `csubst --version`.
+To install a particular release rather than the moving `master` branch, append
+`@` followed by its tag from the [release list](https://github.com/kfuku52/csubst/releases)
+to the GitHub URL. Check the installed version with `csubst --version`.
 
 No separate pyvolve installation is required for `csubst simulate`.
 

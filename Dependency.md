@@ -1,7 +1,8 @@
 # CSUBST dependencies
 
-CSUBST requires Python 3.10 or later; the current source is tested on 3.10–3.14.
-Bioconda's published Python builds may cover a smaller range; see the
+Python requirements are maintained in
+[the package metadata](https://github.com/kfuku52/csubst/blob/master/pyproject.toml).
+Bioconda's published Python builds may cover a different range; see the
 [installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run).
 When installed via `conda` or a GitHub source URL with `pip`, core
 Python dependencies such as NumPy, SciPy, pandas, matplotlib, ETE, requests, and

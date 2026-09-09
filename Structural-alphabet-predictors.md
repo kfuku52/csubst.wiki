@@ -1,7 +1,5 @@
 # Structural alphabet predictors
 
-Guide for CSUBST source version **1.15.0**.
-
 Use `--nonsyn_recode 3di20` and choose the AA-to-3Di predictor with
 `--sa_backend`:
 
