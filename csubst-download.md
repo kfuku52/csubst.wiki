@@ -7,17 +7,18 @@ and tokenizer. These are different validation contracts.
 
 ## Available resources
 
-- `vesm-35m` (default): model files for VESM-35M variant-effect scoring in
+- `vesm-35m`: model files for VESM-35M variant-effect scoring in
   `csubst sites`
 - `prostt5`: ProstT5 model files used by 3Di workflows
 - `prostt5-cnn`: ProstT5 encoder and the published 3Di CNN head
-- `esm3di-35m`: complete ESM3Di-35M checkpoint and base ESM2 configuration/tokenizer
+- `esm3di-35m` (default): complete ESM3Di-35M checkpoint and base ESM2 configuration/tokenizer,
+  matching the default AA-to-3Di predictor
 - `all`: all four resources
 
 ## Examples
 
 ```bash
-# Download the default VESM-35M resource
+# Download the default ESM3Di-35M resource
 csubst download
 
 # Download a specific resource
@@ -31,7 +32,7 @@ Use `--no_download yes` to check that a resource is already available without
 network access:
 
 ```bash
-csubst download --resource vesm-35m --no_download yes
+csubst download --resource esm3di-35m --no_download yes
 ```
 
 The model revisions are pinned by CSUBST. Existing valid files are reused rather
