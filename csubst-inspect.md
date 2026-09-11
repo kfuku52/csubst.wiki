@@ -1,5 +1,8 @@
 # csubst inspect
 
+CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
+See that guide for changes from the marginal estimator and compatibility options.
+
 `csubst inspect` writes branch maps, tree plots, alignment exports, and
 ancestral-state tree plots without calculating convergence statistics. It is
 useful for checking how CSUBST interprets an input dataset before or after

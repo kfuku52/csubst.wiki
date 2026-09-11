@@ -1,5 +1,8 @@
 # csubst sites
 
+CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
+See that guide for changes from the marginal estimator and compatibility options.
+
 `csubst sites` summarizes site-wise substitution and convergence patterns for
 selected branches or branch sets. It is usually run after `csubst search`, once
 you have chosen branch IDs or branch combinations to inspect.
@@ -77,8 +80,9 @@ csubst sites \
 `--mode intersection` is also supported, including multiple branch IDs and
 `--branch_id fg`. VESM support for `--mode set` and nonsynonymous recoding is
 intentionally disabled in the initial implementation. The event threshold is
-inclusive: an atomic parent-AA/child-AA event is scored when the product of the
-two marginal state probabilities is at least `--vep_min_event_pp`.
+inclusive: an atomic parent-AA/child-AA event is scored when its `event_pp`
+is at least `--vep_min_event_pp`. This is a joint endpoint probability by
+default, or a product of node marginals with `--substitution_posterior marginal`.
 
 The run writes a long `*.vesm.tsv` event table, VESM columns in the ordinary
 wide sites table, and `*.vesm_tree_site.tsv` plus a tree/branch-by-site figure.

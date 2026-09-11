@@ -30,6 +30,8 @@ for differences between GitHub releases and Bioconda builds.
 
 ## Search guides
 
+[Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) — the default estimator in CSUBST 1.16.0, migration and interpretation
+
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
 [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)

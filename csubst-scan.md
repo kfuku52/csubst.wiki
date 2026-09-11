@@ -1,5 +1,8 @@
 # csubst scan
 
+CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
+See that guide for changes from the marginal estimator and compatibility options.
+
 `csubst scan` lists recurrent nonsynonymous-state substitutions shared by
 foreground clades. It is a direct scan for repeated amino-acid or recoded-state
 changes, separate from the `omegaC` branch-combination search used by
@@ -93,14 +96,16 @@ usually the most direct representation of convergent amino-acid substitutions.
 - `--scan_rate_event_mode posterior_sum|called`: event mass used for
   rate-enrichment tests. `posterior_sum` sums matching posterior event mass;
   `called` uses only events passing `--scan_min_event_pp`.
-- `--scan_rate_length raw|sn_rescaled|n_rescaled`: branch-length scale for
-  rate-enrichment tests. The default, `n_rescaled`, uses CSUBST
-  nonsynonymous-substitution branch lengths.
-- `--scan_rate_exposure q_weighted|state_aware|raw_branch_length`: exposure model
-  for rate-enrichment tests. `q_weighted` is the default and integrates the
-  candidate transition weight over the parent codon posterior using the codon Q
-  matrix. With `3di20`, it resolves to `state_aware` because the fitted codon Q
-  does not define 3Di-state transition rates.
+- `--scan_observation joint|marginal|bridge`: observation estimator. Joint is
+  the default; an explicit value overrides `--substitution_posterior`.
+- `--scan_rate_length raw|sn_rescaled|n_rescaled`: branch-length scale.
+  Unspecified values resolve to `raw` for joint/bridge and `n_rescaled` for
+  marginal observations.
+- `--scan_rate_exposure endpoint|q_weighted|state_aware|raw_branch_length`:
+  exposure model. Unspecified values resolve to `endpoint` for joint/bridge
+  and `q_weighted` for marginal observations. Joint/bridge requires raw model
+  lengths and endpoint exposure. Native 3Di scan requires marginal observations;
+  its q_weighted setting resolves to state_aware.
 - `--scan_other_scope all|sister`: control branch set for rate-enrichment tests.
   `all` uses all non-foreground branches; `sister` uses sister branches of the
   foreground units.
@@ -109,9 +114,10 @@ usually the most direct representation of convergent amino-acid substitutions.
   discovery for each size-binned, non-overlapping foreground-clade permutation.
 - `--scan_n_permutations`: number of foreground-clade permutations. Permutations
   are parallelized over `--threads`; multiprocessing workers reopen large
-  substitution and posterior-state arrays from shared read-only memmaps.
+  arrays through shared read-only storage. Large joint event/category arrays
+  use temporary site files.
 - `--nonsyn_recode`: scan standard amino-acid states or recoded nonsynonymous
-  states, including 3Di structural-alphabet recoding.
+  states. Native 3Di structural-alphabet recoding requires marginal scan.
 - `--scan_site_plot`: write a tree + detected-site summary plot using the
   `csubst sites` plotter. The default format is PDF. If multiple candidate
   patterns share one site, the best-supported candidate represents that site.

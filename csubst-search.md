@@ -1,5 +1,8 @@
 # csubst search
 
+CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
+See that guide for changes from the marginal estimator and compatibility options.
+
 `csubst search` is the main CSUBST command. It estimates substitution histories
 on a rooted tree and calculates convergence statistics for branch
 combinations.
