@@ -34,6 +34,12 @@ To analyze multiple traits in a single CSUBST run, use `--fg_format 2`. This for
 
 The table below shows an example of specifying lineages for different traits:
 
+Trait names remain unchanged in tables and plot labels. Unsafe filename
+characters are percent-encoded in per-trait output filenames: `C4/CAM` becomes
+`C4%2FCAM`, while the literal name `C4%2FCAM` becomes `C4%252FCAM`. Simple
+existing filenames remain unchanged. Standard URL percent decoding recovers
+the original trait name.
+
 name | C4 | C4_monocot | C4_dicot | crop
 -- | -- | -- | -- | --
 Alternanthera_ficoidea_.* | 0 | 0 | 0 | 0

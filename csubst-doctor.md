@@ -42,6 +42,11 @@ By default, `csubst doctor` writes into `csubst_doctor/`:
 The TSV is the quickest human-readable summary. The JSON keeps the same check
 results in a structured format.
 
+Report destinations are checked before the log is opened. A report must not
+alias an input or the log, including through symbolic or hard links; such a
+collision exits with status 2 without truncating either file. Manifest sizes
+are finalized after the log closes, including when diagnostic checks fail.
+
 ## Failure policy
 
 Use `--doctor_fail_level` to control when the command exits non-zero:

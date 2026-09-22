@@ -63,6 +63,15 @@ Common files include:
 - `csubst_b.tsv`
 - optional `csubst_s.tsv`, `csubst_bs.tsv`, `csubst_cs.tsv`, and `csubst_cbs.tsv`
 
+When rerunning in the same output directory and prefix, previous search tables
+are preserved in `.csubst_search_history/<run-id>/`. This also retires old
+higher-arity tables when the new run stops earlier. Unrelated files stay in
+place. `csubst_search_run.json` records the current tables, archived paths, and
+`running`, `complete`, or `failed` status. Consume only completed runs as final
+results; partial failed-run tables remain available for diagnosis. History is
+retained until you remove it. With a custom prefix, the run record is named
+`<prefix>_search_run.json`.
+
 For output interpretation, see:
 [Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 
