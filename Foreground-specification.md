@@ -12,12 +12,17 @@ The second column is a [regex](https://docs.python.org/3/howto/regex.html)-compa
 leaf-label specification. For example, `Homo_sapiens_.*` matches leaves with
 the prefix `Homo_sapiens_`.
 
-For `search`, `inspect`, and `sites`, `--fg_stem_only yes` is the default:
+For `search` and `inspect`, `--fg_stem_only yes` is the default:
 CSUBST selects the stem of each fully foreground clade. With
 `--fg_stem_only no`, branches within those foreground clades are also included.
 An ancestor with background descendants is not automatically marked foreground
 just because one matching leaf is below it. Use `csubst inspect` and its branch
-maps to verify the selection. `scan` has its own `--scan_unit_mode` controls;
+maps to verify the selection.
+
+`sites` instead accepts `--branch_id`; use `--branch_id fg` with
+`--cb_file csubst_search/csubst_cb_2.tsv` to read foreground combinations from
+the default search output. It does not accept `--foreground` or `--fg_stem_only`.
+`scan` has its own `--scan_unit_mode` controls;
 see [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan).
 
 `--fg_exclude_wg yes` excludes within-lineage combinations from the foreground

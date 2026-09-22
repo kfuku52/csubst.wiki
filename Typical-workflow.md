@@ -27,7 +27,7 @@ csubst scan \
   --scan_unit_mode clade \
   --scan_other_scope all \
   --scan_rate_event_mode posterior_sum \
-  --scan_rate_exposure q_weighted \
+  --scan_rate_exposure endpoint \
   --scan_pvalue_calibration full_scan \
   --scan_n_permutations 1000 \
   --threads 8
@@ -44,6 +44,12 @@ csubst sites \
 All analysis subcommands accept `--outdir`, `--output_prefix`, and `--log_file`.
 The `sites` command creates one branch-selection directory under `--outdir` for
 each requested branch set.
+
+The scan settings above use the default joint observation model and its required
+`endpoint` exposure. The 1,000 permutations are for the documented analysis;
+a small permutation count can check execution but is not sufficient for inference.
+For IQ-TREE reuse, doctor checks, and reruns, see
+[input and output behavior](https://github.com/kfuku52/csubst/blob/master/docs/CLI_SAFETY.md).
 
 The scan settings above request a calibrated foreground-vs-control analysis;
 see [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan) for its

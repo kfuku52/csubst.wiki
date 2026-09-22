@@ -65,7 +65,8 @@ than downloaded again.
 | ProstT5 weights and tokenizer | Hugging Face cache, or `--prostt5_local_dir` when specified |
 
 The CSUBST cache is selected by `--resource_cache_dir`, then `CSUBST_CACHE_DIR`,
-then `~/.cache/csubst`. This also controls CSUBST's shared resource locks, but
+then `$XDG_CACHE_HOME/csubst` when `XDG_CACHE_HOME` is set, otherwise
+`~/.cache/csubst`. This also controls CSUBST's shared resource locks, but
 does **not** relocate ProstT5 weights. Hugging Face normally uses
 `~/.cache/huggingface/hub`; its `HF_HOME` / `HF_HUB_CACHE` configuration and
 Transformers settings apply. See the
