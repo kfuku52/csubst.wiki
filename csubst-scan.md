@@ -65,6 +65,33 @@ placed in the non-foreground control.
 For foreground file details, see:
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
+### Support grouped by foreground ID
+
+The existing foreground table also defines grouped support. Assign the same
+nonzero lineage ID to paralogs or species assigned to one phenotypic origin,
+and distinct IDs to origins to be counted separately. No additional input
+file or option is needed. The IDs still define foreground clades under the
+usual rules; check the selected branches and `lineage_value` in
+`csubst_scan_units.tsv`.
+
+In every unit mode, `support_lineage_count` counts a foreground ID once if
+any of its units supports the candidate at the selected event threshold:
+`--scan_min_event_pp` for marginal/joint or `--scan_min_event_count` for bridge. Thus six
+supporting clade units with IDs `7,7,11,11,13,17` give four supporting
+lineage IDs. If every foreground row uses ID `1`, this count is at most one.
+
+`lineage_total` counts IDs with at least one analyzable candidate branch in
+the selected scan units. `support_lineage_fraction` divides grouped support
+by this total (undefined for a zero total), and `support_lineage_ids` lists
+the supporting original IDs in scan-unit order. The ID list uses CSV quoting
+when an ID contains a comma, quote or newline.
+
+This annotation describes the supplied grouping; it does not infer gene
+duplications or independent phenotypic origins. Existing support thresholds,
+scores and P/q values are unchanged. To use ID-level support for discovery,
+rerun with `--scan_unit_mode lineage`; `--fg_stem_only` then determines the
+branches being scanned.
+
 ## Recurrent substitution patterns
 
 Use `--scan_match` to choose which state-change pattern classes to scan:
@@ -177,6 +204,8 @@ Top foreground candidates:
   across foreground units
 - `support_unit_ids`, `support_branch_ids`: units and foreground branches
   supporting the candidate
+- `lineage_total`, `support_lineage_count`, `support_lineage_fraction`,
+  `support_lineage_ids`: support grouped by the original foreground lineage IDs
 - `target_event_count`, `other_event_count`: event mass in foreground and control
   branches. With `--scan_rate_event_mode posterior_sum`, these are posterior
   expected counts.

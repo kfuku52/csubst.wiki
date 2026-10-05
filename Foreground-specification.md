@@ -25,6 +25,12 @@ the default search output. It does not accept `--foreground` or `--fg_stem_only`
 `scan` has its own `--scan_unit_mode` controls;
 see [csubst scan](https://github.com/kfuku52/csubst/wiki/csubst-scan).
 
+In `scan`, repeated nonzero IDs also group the `support_lineage_*` output
+columns. Paralogs or species assigned to the same phenotypic origin can share
+one ID, even when they form disconnected gene-tree clades. Distinct origins
+must use distinct IDs for that interpretation; assigning ID `1` everywhere
+makes grouped support at most one. This uses the same foreground file.
+
 `--fg_exclude_wg yes` excludes within-lineage combinations from the foreground
 set. If disconnected foreground clades share one lineage ID and you want to
 compare them, use `--fg_exclude_wg no` or assign distinct lineage IDs.
