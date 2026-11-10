@@ -237,8 +237,6 @@ csubst scan \
   --scan_match any2spe \
   --scan_min_support 0.8 \
   --scan_rate_event_mode posterior_sum \
-  --scan_rate_exposure q_weighted \
-  --scan_rate_length n_rescaled \
   --scan_other_scope all \
   --scan_pvalue_calibration full_scan \
   --scan_n_permutations 1000 \
@@ -248,6 +246,8 @@ csubst scan \
 This command reports substitutions shared by at least 80% of foreground units,
 uses posterior expected counts for rate tests, and calibrates scan-wide
 significance with parallel foreground-clade permutations.
+The default `joint` observation model selects `endpoint` exposure and `raw`
+branch lengths when those options are omitted.
 
 P and Q columns are written in scientific notation independently of
 `--float_digit`; posterior counts and other continuous measurements continue to
