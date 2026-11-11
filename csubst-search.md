@@ -53,6 +53,13 @@ For common options, run `csubst search -h`. To include advanced options, run:
 csubst search --help-advanced
 ```
 
+For `--epistasis_pdb besthit` in exploratory structure weighting,
+`--database_search local` selects local BLAST+ and MMseqs2 searches.
+Choose providers with `--epistasis_database` and supply their database prefixes
+with `--blastp_db` and `--mmseqs_db`.
+See [local sequence searches](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures#local-sequence-searches)
+for database preparation and the scope of local mode.
+
 ## Output files
 
 By default, outputs are written under `csubst_search/` with prefix `csubst_`.

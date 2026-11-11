@@ -14,6 +14,12 @@ such as IQ-TREE in the same environment.
 - [IQ-TREE](https://iqtree.github.io/) (required: version 2.0.0 or later)
 - [PyMOL](https://pymol.org/2/) (optional: required for `csubst sites --pdb`; open-source builds are available via [conda](https://anaconda.org/conda-forge/pymol-open-source) or [brew](https://github.com/brewsci/homebrew-bio))
 - [MAFFT](https://mafft.cbrc.jp/alignment/software/) (optional: required for `csubst sites --pdb`)
+- [BLAST+](https://blast.ncbi.nlm.nih.gov/doc/blast-help/downloadblastdata.html) (optional for `--database_search local` with a UniProt-based provider)
+- [MMseqs2](https://github.com/soedinglab/MMseqs2) (optional for `--database_search local` with the PDB provider)
+
+Local similarity searches use prebuilt protein databases supplied through
+`--blastp_db` and `--mmseqs_db`. See
+[local sequence searches](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures#local-sequence-searches).
 
 Biopython is not required by the current structure-search implementation.
 `requests` is a core dependency and is installed with CSUBST.

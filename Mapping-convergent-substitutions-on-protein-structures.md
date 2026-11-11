@@ -94,6 +94,56 @@ The PyMOL session colors sites using the current probability thresholds:
 - dark gray: branch-specific substitutions above `--min_single_prob`
 - light gray: all other mapped sites
 
+## Local sequence searches
+
+Local search support is available in CSUBST 1.17.2 on `master`.
+Install the current source with `python -m pip install --upgrade "csubst[structure] @ git+https://github.com/kfuku52/csubst"`.
+Install the required search executables and prepare the target databases separately.
+
+Use `--database_search local` to keep the query sequence on the machine running
+CSUBST. The default `remote` uses online sequence-search services. Local mode
+uses executables on `PATH` and the prebuilt databases you supply.
+
+- For `swissmodel`, `alphafold`, or `alphafill`, pass the BLAST+ protein
+  database prefix with `--blastp_db`. Use a Swiss-Prot database that retains
+  canonical UniProt accessions, for example one prepared from Swiss-Prot FASTA
+  with `makeblastdb -dbtype prot -parse_seqids`. The providers share a single
+  BLAST+ search per query.
+- For `pdb`, pass the MMseqs2 protein database prefix with `--mmseqs_db`.
+  Use a protein-only PDB FASTA and preserve PDB entry identifiers when creating
+  the database with `mmseqs createdb`. Headers such as `4HHB_1`, `4HHB_A`,
+  and `pdb_00004hhb.A` identify entries. Local PDB hits are ranked by E-value
+  and bit score, then screened by the configured chain limit.
+
+For example, select the PDB and AlphaFold providers and supply both databases.
+The paths below are prefixes, with no index filename extension.
+
+```bash
+csubst sites \
+  --alignment_file alignment.fa.gz \
+  --rooted_tree_file tree.nwk \
+  --branch_id 23,51 \
+  --pdb besthit \
+  --database pdb,alphafold \
+  --database_search local \
+  --mmseqs_db /data/mmseqs/pdb \
+  --blastp_db /data/blast/swissprot
+```
+
+If you have only one search tool, use `--database pdb` for MMseqs2 or
+`--database alphafold` for BLAST+ and supply the corresponding DB prefix.
+The database release and local ranking affect which structure is selected.
+During one `sites` run, branch combinations with identical queries and local
+search settings reuse the search results in memory.
+Local search failures exit with an error, and empty results advance through the
+configured providers in local mode. Structure downloads and UniProt annotation
+requests can still use public hit identifiers online.
+BLAST+ usage reporting is disabled for local searches.
+
+The same local search options apply to `csubst search --epistasis_pdb besthit`
+for exploratory structure weighting. Use `--epistasis_database` to choose the
+provider order in that command.
+
 ## What to inspect in the TSV
 
 `csubst.<STRUCTURE_ID>.tsv` contains:

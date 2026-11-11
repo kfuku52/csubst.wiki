@@ -38,6 +38,10 @@ Use `csubst sites` when you want to:
 
 The default mode is `intersection`.
 
+For `--pdb besthit`, use `--database_search local` with an existing BLAST+
+or MMseqs2 protein database to keep the query sequence local.
+See [local sequence searches](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures#local-sequence-searches).
+
 <a id="optional-vesm-35m-scoring"></a>
 
 ## VESM-35M variant-effect scoring
