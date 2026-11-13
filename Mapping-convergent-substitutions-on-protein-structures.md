@@ -42,9 +42,8 @@ first full-length run takes longer than the basic bundled test.
 
 ## Structure mapping with PyMOL
 
-Before executing this command, ensure that the optional structure-mapping
-dependencies for `csubst sites` are installed. See:
-[Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
+Install [PyMOL and MAFFT](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run#structure-mapping)
+before running `csubst sites` with `--pdb`.
 
 ```bash
 csubst sites \
@@ -97,7 +96,8 @@ The PyMOL session colors sites using the current probability thresholds:
 ## Local sequence searches
 
 Local search support is available in CSUBST 1.17.2 on `master`.
-Install the current source with `python -m pip install --upgrade "csubst[structure] @ git+https://github.com/kfuku52/csubst"`.
+Follow the [structure mapping installation steps](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run#structure-mapping)
+to install the current source, PyMOL, and MAFFT.
 Install the required search executables and prepare the target databases separately.
 
 Use `--database_search local` to keep the query sequence on the machine running

@@ -26,8 +26,9 @@ Biopython is not required by the current structure-search implementation.
 
 ### Optional Python extras
 
-- Structure mapping: `python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"` installs the supported
-  open-source PyMOL package. MAFFT must still be installed separately.
+- Structure mapping uses the `structure` extra for PyMOL where a compatible
+  PyPI wheel is available. See the
+  [PyMOL and MAFFT installation steps](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run#structure-mapping).
 - VESM-35M scoring: `python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"` installs
   `huggingface-hub`, `sentencepiece`, PyTorch, and Transformers. Then run
   `csubst download --resource vesm-35m` to prepare the pinned model files.

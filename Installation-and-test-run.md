@@ -45,9 +45,6 @@ Cython first.
 Optional features can be installed with extras:
 
 ```bash
-# Open-source PyMOL support; MAFFT must be installed separately
-python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"
-
 # VESM-35M support
 python -m pip install "csubst[vep] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource vesm-35m
@@ -56,6 +53,42 @@ csubst download --resource vesm-35m
 python -m pip install "csubst[3di] @ git+https://github.com/kfuku52/csubst"
 csubst download --resource esm3di-35m
 ```
+
+## Structure mapping
+
+Structure mapping uses the PyMOL Python module and the MAFFT executable. The
+`structure` extra installs `pymol-open-source` from PyPI. Its current wheels
+cover CPython 3.10–3.13 on macOS (ARM64 on macOS 11+ and x86-64 on macOS 12+),
+Windows x86-64, and Linux x86-64 with glibc 2.35 or later. Install MAFFT
+separately when using this route. [PyPI release files](https://pypi.org/project/pymol-open-source/3.2.0a0/#files)
+
+```bash
+python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"
+python -c "from pymol import cmd; print(cmd.get_version()[0])"
+```
+
+Use conda-forge for PyMOL if the PyPI wheel is unavailable or fails to load.
+For example, the macOS ARM64 wheel installed on Python 3.13 but failed to load
+`libpng16.16.dylib` in a clean environment. PyPI currently has no CPython 3.14
+wheel for the `structure` extra. Activate a conda environment before running
+these commands. Use a fresh environment if the PyPI wheel failed to load, and
+use the base CSUBST install command so pip resolves only the core dependencies.
+[conda-forge PyMOL builds](https://anaconda.org/conda-forge/pymol-open-source)
+
+On macOS and Linux, install both tools together where conda-forge provides builds.
+
+```bash
+conda install conda-forge::pymol-open-source conda-forge::mafft
+python -m pip install git+https://github.com/kfuku52/csubst
+python -c "from pymol import cmd; print(cmd.get_version()[0])"
+mafft --version
+```
+
+The base CSUBST install command is needed for a new environment. If CSUBST is
+already installed there, add PyMOL and MAFFT and run the version checks.
+On Windows, you can install PyMOL with `conda install conda-forge::pymol-open-source`
+and obtain MAFFT separately. The Linux commands above also apply inside a Linux
+environment under WSL. [MAFFT for Windows](https://mafft.cbrc.jp/alignment/software/windows.html)
 
 ## Check installation
 
