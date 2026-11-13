@@ -57,22 +57,28 @@ csubst download --resource esm3di-35m
 ## Structure mapping
 
 Structure mapping uses the PyMOL Python module and the MAFFT executable. The
-`structure` extra installs `pymol-open-source` from PyPI. Its current wheels
-cover CPython 3.10–3.13 on macOS (ARM64 on macOS 11+ and x86-64 on macOS 12+),
-Windows x86-64, and Linux x86-64 with glibc 2.35 or later. Install MAFFT
-separately when using this route. [PyPI release files](https://pypi.org/project/pymol-open-source/3.2.0a0/#files)
+`structure` extra installs `pymol-open-source` from PyPI. Wheels are available
+for CPython 3.10–3.14 on macOS (ARM64 and x86-64), Windows x86-64, and Linux x86-64
+with glibc 2.35 or later. Install MAFFT separately when using this route.
+See the PyPI release files for the wheel tags and minimum macOS versions
+([3.2.0a0](https://pypi.org/project/pymol-open-source/3.2.0a0/#files),
+[3.2.0a0.post5859](https://pypi.org/project/pymol-open-source/3.2.0a0.post5859/#files)).
 
 ```bash
 python -m pip install "csubst[structure] @ git+https://github.com/kfuku52/csubst"
 python -c "from pymol import cmd; print(cmd.get_version()[0])"
 ```
 
+On RHEL 8 x86-64 (glibc 2.28), install base CSUBST and run
+`python -m pip install pymol-open-source-whl` in the same environment, because the
+`pymol-open-source` wheels used by the `structure` extra require glibc 2.35 or
+newer on Linux x86-64.
+
 Use conda-forge for PyMOL if the PyPI wheel is unavailable or fails to load.
 For example, the macOS ARM64 wheel installed on Python 3.13 but failed to load
-`libpng16.16.dylib` in a clean environment. PyPI currently has no CPython 3.14
-wheel for the `structure` extra. Activate a conda environment before running
-these commands. Use a fresh environment if the PyPI wheel failed to load, and
-use the base CSUBST install command so pip resolves only the core dependencies.
+`libpng16.16.dylib` in a clean environment. Activate a conda environment before
+running these commands. Use a fresh environment if the PyPI wheel failed to load,
+and use the base CSUBST install command so pip resolves only the core dependencies.
 [conda-forge PyMOL builds](https://anaconda.org/conda-forge/pymol-open-source)
 
 On macOS and Linux, install both tools together where conda-forge provides builds.
