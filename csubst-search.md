@@ -53,6 +53,14 @@ For common options, run `csubst search -h`. To include advanced options, run:
 csubst search --help-advanced
 ```
 
+Wallenius urn expectations default to `--urn_wallenius_expectation auto`,
+which uses exact calculations where available and a mean approximation
+otherwise. Use `quadrature` to check numerical precision for concentrated
+site weights. With joint endpoints, `--asrv file --asrv_posterior_draws N`
+averages expected overlaps over shared site-rate assignments for sensitivity
+analysis.
+See [urn expectations and calibration](https://github.com/kfuku52/csubst/blob/master/docs/URN_CALIBRATION.md).
+
 For `--epistasis_pdb besthit` in exploratory structure weighting,
 `--database_search local` selects local BLAST+ and MMseqs2 searches.
 Choose providers with `--epistasis_database` and supply their database prefixes
