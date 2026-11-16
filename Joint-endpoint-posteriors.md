@@ -152,10 +152,15 @@ Joint PP is exact for a single edge under the supplied fitted model, subject
 to numerical precision. It is conditional on estimated parameters; it does not
 integrate uncertainty in the tree or model fit.
 
-CB/CS/CBS still multiply per-branch scores. Those products are **not a joint
-posterior across multiple branches**. Endpoint changes also do not count all
-substitution histories: multiple hits and reversions can have unchanged
-endpoints. CTMC bridge counts and stochastic mapping answer different questions.
+By default, CB/CS/CBS multiply per-branch scores. For observed `any2spe`
+counts in `cb_2.tsv`, `search --pair_posterior joint --output_stat any2spe`
+integrates a shared ancestor state and rate category. The expected counts
+still use the fitted codon-model predictions. The option requires arity two,
+joint endpoints, codon-model expectations, and unthresholded, unreduced
+codons. It applies to branch-pair output and excludes CS/CBS output,
+site-filter count reports, long-tail calibration, and clade permutations.
+Endpoint changes count differences across a branch. Multiple hits and
+reversions within a branch require stochastic mapping.
 
 Joint PP alone does not establish calibrated omegaC P values or biological
 false-positive rates. Posterior thresholding and candidate discovery introduce

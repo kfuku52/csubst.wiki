@@ -45,6 +45,7 @@ Run `csubst doctor` first when working with a new dataset.
 - `--asrv`: among-site rate variation handling
 - `--pseudocount_mode`: pseudocount behavior
 - `--output_stat`: which convergence/divergence statistic groups to keep
+- `--pair_posterior joint --output_stat any2spe`: use joint observed counts for arity-two branch pairs
 - `--b`, `--s`, `--bs`, `--cs`, `--cbs`: optional output table controls
 
 For common options, run `csubst search -h`. To include advanced options, run:
