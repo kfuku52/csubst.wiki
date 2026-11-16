@@ -36,6 +36,7 @@ Use `csubst simulate` when you want to:
 - `--simulate_asrv no|file`
 - `--simulate_eq_freq auto|iqtree|alignment`
 - `--export_true_asr yes|no`
+- `--export_expected_omega yes|no`
 - `--simulate_seed`
 
 For common options, run `csubst simulate -h`. To include advanced options, run:
@@ -57,6 +58,19 @@ By default, `csubst simulate` writes into `csubst_simulate/` with prefix
 - `csubst_true_asr.iqtree`
 - `csubst_true_asr.log`
 - `csubst_true_asr.anc.fa`
+
+With `--export_expected_omega yes`, `simulate` also writes
+`csubst_expected_omega.tsv`. The table gives expected N and S convergence counts
+under the actual simulation and under background Q on the focal branches,
+plus their `omegaCany2spe_expected` ratio. With true-ASR export enabled, it also
+contains the realized N and S counts and their ratio using the same background
+denominators. See [the method and output columns](https://github.com/kfuku52/csubst/blob/master/docs/SIMULATE_EXPECTED_OMEGA.md).
+
+With `--simulate_asrv file`, IQ-TREE's posterior mean `Rate` is preferred
+when the file also contains `C_Rate`. A zero site rate preserves the root
+codon at every node. The true-ASR tree records baseline lengths after
+`--tree_scaling_factor`. Foreground length multipliers apply at convergent
+sites and are included in the Q-based table.
 
 ## Related pages
 

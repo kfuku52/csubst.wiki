@@ -44,7 +44,8 @@ Existing dataset files are not overwritten by default. Use a fresh directory,
 or explicitly pass `--force yes` when you intend to replace them.
 
 Bundled IQ-TREE intermediate files are copied under `csubst_iqtree/` by
-default. Use `--iqtree_outdir PATH` to place them elsewhere.
+default. Use `--iqtree_outdir PATH` to place them elsewhere. The bundled fits
+use `ECMK07+F+R4`, so select that model in `search` to reuse them.
 
 ## Typical next steps
 
@@ -63,7 +64,8 @@ Then run the main search:
 csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
-  --foreground foreground.txt
+  --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4
 ```
 
 ## Related pages

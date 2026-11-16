@@ -20,7 +20,8 @@ csubst dataset --name PGK
 csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
-  --foreground foreground.txt
+  --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4
 ```
 
 ## Output directory names (examples)

@@ -61,6 +61,24 @@ averages expected overlaps over shared site-rate assignments for sensitivity
 analysis.
 See [urn expectations and calibration](https://github.com/kfuku52/csubst/blob/master/docs/URN_CALIBRATION.md).
 
+For new IQ-TREE fits, the default `ECMK07_GY0K+F+R4` estimates one
+nonsynonymous rate multiplier on ECMK07's empirical exchangeabilities. Use
+`--iqtree_model ECMK07+F+R4` to fit with fixed ECMK07 exchangeabilities or
+reuse a compatible inferred fit made with that model, including the bundled
+PGK and PEPC fits.
+
+When reusing an IQ-TREE fit, keep its matching `.ckp.gz` and the verbose
+`.log` for `+F`. The multiplier in the checkpoint is used in both ancestral
+inference and the codon-model expectation. The text report's `omega_E` is a
+derived N/S ratio.
+
+If an inferred fit leaves the multiplier at its starting value of 1,
+CSUBST checks the likelihood at nearby multipliers. When the likelihood
+improves, CSUBST retries with a minimum codon frequency of 0.0001 and
+uses the refit after verifying its likelihood. Keep the fitted checkpoint
+with the IQ-TREE output files so CSUBST can recover the frequencies used in
+the fitted model.
+
 For `--epistasis_pdb besthit` in exploratory structure weighting,
 `--database_search local` selects local BLAST+ and MMseqs2 searches.
 Choose providers with `--epistasis_database` and supply their database prefixes

@@ -49,9 +49,12 @@ before running `csubst sites` with `--pdb`.
 csubst sites \
   --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
+  --iqtree_model ECMK07_GY0K+F+R4 \
   --branch_id 23,51 \
   --pdb besthit
 ```
+
+The `--iqtree_model` setting matches the default search fit above.
 
 This creates a directory such as `csubst_sites/csubst.branch_id23,51/`.
 This path uses the default `--outdir csubst_sites --output_prefix csubst`;
@@ -176,6 +179,7 @@ csubst download --resource vesm-35m
 csubst sites \
   --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
+  --iqtree_model ECMK07_GY0K+F+R4 \
   --branch_id 23,51 \
   --vep_model vesm-35m \
   --pdb besthit
@@ -195,6 +199,7 @@ If you want Chimera attribute files, run `csubst sites` with both
 csubst sites \
   --alignment_file untrimmed_cds.fa.gz \
   --rooted_tree_file tree.nwk \
+  --iqtree_model ECMK07_GY0K+F+R4 \
   --branch_id 23,51 \
   --untrimmed_cds untrimmed_cds.fa.gz \
   --export2chimera yes

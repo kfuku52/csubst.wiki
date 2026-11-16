@@ -119,6 +119,7 @@ the wiki uses the current command names `search` and `sites`.
 
 CSUBST ships with example datasets. Start in an empty working directory. The following commands should finish in a
 few minutes and write the main search outputs into `csubst_search/`.
+The example selects `ECMK07+F+R4` to reuse the bundled IQ-TREE fit.
 
 ```bash
 # Generate a test dataset
@@ -128,7 +129,8 @@ csubst dataset --name PGK
 csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
-  --foreground foreground.txt
+  --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4
 ```
 
 The default `--output_prefix` is `csubst`; search appends an underscore before
