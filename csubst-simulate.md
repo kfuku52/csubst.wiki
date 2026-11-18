@@ -33,7 +33,7 @@ Use `csubst simulate` when you want to:
 - `--background_omega`
 - `--foreground_omega`
 - `--foreground_scaling_factor`
-- `--simulate_asrv no|file`
+- `--simulate_asrv no|file|mixture`
 - `--simulate_eq_freq auto|iqtree|alignment`
 - `--export_true_asr yes|no`
 - `--export_expected_omega yes|no`

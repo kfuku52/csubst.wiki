@@ -35,14 +35,20 @@ Run `csubst doctor` first when working with a new dataset.
 - `--alignment_file`: in-frame codon alignment in FASTA format
 - `--rooted_tree_file`: rooted tree in Newick format
 - `--foreground`: foreground lineage file
-- `--iqtree_*`: optional paths to existing IQ-TREE intermediate files
+- `--iqtree_model` defaults to `ECMK07_GY0K+F+R4` for a new fit. IQ-TREE estimates
+  one multiplier for all nonsynonymous ECMK07 exchangeabilities across the alignment.
+- `--iqtree_*` paths can supply an existing fit. When reusing all five files
+  supplied explicitly, CSUBST uses their fitted model. Keep the matching checkpoint for
+  `ECMK07_GY0K`.
 
 ## Common options
 
 - `--max_arity`: maximum number of branches in a combination
 - `--foreground`, `--fg_format`, `--fg_exclude_wg`: foreground definition
-- `--expectation_method codon_model|urn`: expectation model
-- `--asrv`: among-site rate variation handling
+- `--expectation_method`: `codon_model` by default. The experimental urn requires `--expectation_method urn`.
+- `--asrv auto`: for supported Wallenius urn analyses, `empirical_all` learns site weights
+  and destination rates from all eligible branches and fixes each branch's observed
+  nonsynonymous and synonymous totals separately.
 - `--pseudocount_mode`: pseudocount behavior
 - `--output_stat`: which convergence/divergence statistic groups to keep
 - `--pair_posterior joint --output_stat any2spe`: use joint observed counts for arity-two branch pairs
