@@ -34,12 +34,12 @@ csubst simulate \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
   --num_simulated_site 500 \
-  --percent_convergent_site 20 \
-  --percent_biased_sub 90 \
+  --percent_foreground_sites 20 \
+  --target_bias_strength 90 \
   --background_omega 0.2 \
   --foreground_omega 5 \
-  --foreground_scaling_factor 2 \
-  --convergent_amino_acids random1 \
+  --foreground_branch_length_scale 2 \
+  --target_amino_acids random1 \
   --simulate_eq_freq auto \
   --simulate_asrv no \
   --export_true_asr yes \

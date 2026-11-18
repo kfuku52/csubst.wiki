@@ -60,6 +60,10 @@ For common options, run `csubst search -h`. To include advanced options, run:
 csubst search --help-advanced
 ```
 
+For joint codon Wallenius expectations, `--asrv auto` selects `empirical_all`
+for destination-based statistics at every arity, including pairs. Settings
+such as source-specific statistics or count P values select `each` under `auto`.
+
 Wallenius urn expectations default to `--urn_wallenius_expectation auto`,
 which uses exact calculations where available and a mean approximation
 otherwise. Use `quadrature` to check numerical precision for concentrated

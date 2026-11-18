@@ -75,7 +75,7 @@ Yes. CSUBST accepts both plain FASTA files (`.fa`, `.fasta`) and gzip-compressed
 
 ### Are epistasis and empirical omega p-value options production-stable?
 
-Not yet. In current CLI help, epistasis-related options and `--calc_omega_pvalue` options are marked as **Experimental feature** and default to off unless explicitly enabled.
+Not yet. In current CLI help, epistasis-related options and `--calc_omegaC_pvalue` options are marked as **Experimental feature** and default to off unless explicitly enabled.
 
 ### How to find v0.20.17 used in Fukushima & Pollock (2023)?
 The latest release is recommended for general use. If you need the legacy version v0.20.17 referenced in [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7), it is available at the link below.
