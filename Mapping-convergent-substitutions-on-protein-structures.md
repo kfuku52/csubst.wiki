@@ -147,6 +147,22 @@ The same local search options apply to `csubst search --epistasis_pdb besthit`
 for exploratory structure weighting. Use `--epistasis_database` to choose the
 provider order in that command.
 
+## AlphaFold DB model versions
+
+Both best-hit commands default to `--alphafold_version latest`. CSUBST asks
+the AlphaFold DB prediction API for the current F1 model of each candidate
+accession and downloads its PDB file into the shared structure cache. Branch
+jobs in one run can share the metadata lookup. A new run checks the API again.
+The log reports the selected model ID and version. The cache manifest beside
+the PDB records the download URL.
+
+To repeat a run with the same model version, add `--alphafold_version 6`.
+A pin reuses the matching cached PDB without contacting AlphaFold DB. On a
+cache miss, CSUBST requests that version. If the file is unavailable, CSUBST
+reports the accession and version and continues to the next hit or provider.
+To repeat the analysis with the exact same structure regardless of BLAST
+ranking, pass the saved PDB path to `--pdb` or `--epistasis_pdb`.
+
 ## What to inspect in the TSV
 
 `csubst.<STRUCTURE_ID>.tsv` contains:
