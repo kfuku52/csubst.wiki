@@ -37,7 +37,7 @@ For a full-length codon alignment and a matching rooted tree:
 ```bash
 csubst inspect --full_cds_alignment_file full-cds.fa --rooted_tree_file tree.nwk \
   --nonsyn_recode 3di20 \
-  --sa_asr_mode translate --sa_backend esm3di-35m --sa_device cpu \
+  --sa_asr_mode direct --sa_backend esm3di-35m --sa_device cpu \
   --blas_threads 4 --sa_batch_size 4 --sa_no_download yes
 ```
 
@@ -46,6 +46,11 @@ Omit `--alignment_file`; a different path supplied there is rejected. The full
 CDS file must be an in-frame alignment containing every tree tip, not a single
 reference sequence. See [bundled dataset contents](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
 before using an example `untrimmed_cds.fa.gz` file.
+
+`inspect` defaults to `--substitution_posterior joint`, which requires
+`--sa_asr_mode direct` for 3Di. To use `--sa_asr_mode translate` with `inspect`,
+also set `--substitution_posterior marginal`. For `search` with `translate`,
+set both `--substitution_posterior marginal` and `--expectation_method urn`.
 
 The shared options also apply to `search`, `scan`, and `sites`. `--sa_asr_mode direct`
 predicts tip 3Di sequences before IQ-TREE reconstruction; `translate` predicts
