@@ -59,6 +59,7 @@ csubst search \
   --alignment_file sim_run/simulate.fa \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
+  --substitution_posterior marginal \
   --iqtree_state sim_run/simulate_true_asr.state \
   --iqtree_treefile sim_run/simulate_true_asr.treefile \
   --iqtree_rate sim_run/simulate_true_asr.rate \
@@ -69,7 +70,7 @@ csubst search \
 
 ## Important simulation options
 
-- `--simulate_asrv no|file`
+- `--simulate_asrv no|file|mixture`
 - `--simulate_eq_freq auto|iqtree|alignment`
 - `--export_true_asr yes|no`
 - `--true_asr_prefix PATH_PREFIX`
@@ -110,7 +111,7 @@ Recommended workflow:
 
 1. run `csubst simulate`
 2. run standard `csubst search` on the simulated alignment
-3. run `csubst search` again with the true-ASR bundle supplied via `--iqtree_*`
+3. run `csubst search --substitution_posterior marginal` with the true-ASR bundle so the exported internal states are used
 4. compare `csubst_cb_2.tsv` or higher-arity `csubst_cb_K.tsv`
 
 The example uses separate `search_estimated/` and `search_truth/` output

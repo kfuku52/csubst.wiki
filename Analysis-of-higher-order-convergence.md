@@ -23,6 +23,7 @@ csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4 \
   --fg_exclude_wg no \
   --cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
   --max_arity 10
@@ -50,6 +51,7 @@ csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4 \
   --fg_exclude_wg no \
   --cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
   --max_arity 10 \
@@ -70,6 +72,7 @@ csubst search \
   --alignment_file alignment.fa.gz \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt \
+  --iqtree_model ECMK07+F+R4 \
   --fg_exclude_wg no \
   --cutoff_stat 'OCNany2spe,2.0|omegaCany2spe,5.0' \
   --max_arity 10 \

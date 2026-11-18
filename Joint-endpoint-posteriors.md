@@ -95,7 +95,7 @@ for bridge support and calibration options.
 - Joint inference recomputes ancestral uncertainty from tip observations and
   the fitted model. It requires a rooted tree and compatible IQ-TREE model
   files. `--ml_anc yes` is incompatible.
-- Supported codon models include ECMK07, ECMrest, GY, MG and MGK with uniform
+- Supported codon models include ECMK07, ECMK07_GY0K with +F or +FQ, ECMrest, GY, MG and MGK with uniform
   rates or a supported discrete rate-category table. MG/MGK require the fitted
   F1X4/F3X4 nucleotide-frequency context. Mixtures of different Q matrices and
   ascertainment-corrected models are rejected, without silently switching to
@@ -152,10 +152,11 @@ Joint PP is exact for a single edge under the supplied fitted model, subject
 to numerical precision. It is conditional on estimated parameters; it does not
 integrate uncertainty in the tree or model fit.
 
-CB/CS/CBS still multiply per-branch scores. Those products are **not a joint
-posterior across multiple branches**. Endpoint changes also do not count all
-substitution histories: multiple hits and reversions can have unchanged
-endpoints. CTMC bridge counts and stochastic mapping answer different questions.
+By default CB, CS and CBS multiply per-branch scores. For observed pairwise
+`any2spe` counts, `search --pair_posterior joint --output_stat any2spe`
+integrates over the shared ancestry and rate category of the two branches.
+Multiple hits and reversions can leave endpoints unchanged. CTMC bridge counts
+and stochastic mapping account for substitutions along the branch.
 
 Joint PP alone does not establish calibrated omegaC P values or biological
 false-positive rates. Posterior thresholding and candidate discovery introduce
