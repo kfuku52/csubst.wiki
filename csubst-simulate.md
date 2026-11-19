@@ -87,7 +87,9 @@ By default, `csubst simulate` writes into `csubst_simulate/` with prefix
 With `--export_expected_omegaC yes`, `simulate` also writes
 `csubst_expected_omega.tsv`. The table gives expected N and S convergence counts
 under the actual simulation and under background Q on the focal branches,
-plus their `omegaCany2spe_expected` ratio. With true-ASR export enabled, it also
+plus their `omegaCany2spe_expected` ratio and the distance between branch
+parents (`dist_bl`, also available as `dist_parent_bl`). Zero background or foreground omega allows
+synonymous-only evolution on the affected branches. With true-ASR export enabled, it also
 contains the realized N and S counts and their ratio using the same background
 denominators. See [the method and output columns](https://github.com/kfuku52/csubst/blob/master/docs/SIMULATE_EXPECTED_OMEGA.md).
 

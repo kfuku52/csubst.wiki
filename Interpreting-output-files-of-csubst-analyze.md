@@ -92,8 +92,17 @@ Important column groups:
 
 - `branch_id_1`, `branch_id_2`, ...:
   branch IDs participating in each combination
-- `dist_bl`, `dist_node_num`:
-  inter-branch distances; for K>2 the reported value is the maximum pairwise value
+- `dist_bl` and its alias `dist_parent_bl` give the patristic distance between
+  branch parents. Sister branches have distance zero. For K>2 the table gives
+  the largest pairwise value, in units of the analysis tree's branch lengths.
+- `dist_bl_legacy` reproduces the historical `dist_bl` column. It uses the
+  child-node path minus the length of the second branch, then takes the
+  maximum at K>2. Use it when reproducing historical distance-based selection
+  or plots. [Definitions and literature](https://github.com/kfuku52/csubst/blob/master/docs/HIGHER_ORDER_SEARCH.md#measuring-distance-between-branches)
+- `count_ratio_omegaC*` uses the direct four-count ratio, including tiny positive
+  counts. `ocs_status_*` reports `missing`, `zero`, `below_tolerance`, `below_one`
+  or `at_least_one` for the matching observed synonymous mass.
+- `dist_node_num` gives the topological distance, taking the maximum at K>2.
 - `branch_num_fg`, `branch_num_mg`, `is_fg`, `is_mf`, `is_mg`:
   foreground/marginal composition of the combination
 - `omegaC*`:
@@ -120,11 +129,20 @@ Mnemonic:
 
 This file summarizes the search process for each arity.
 
+When `--min_ocn_site_pp` is positive, the summary records that probability
+threshold. The corresponding cb table reports a `cutoff_OCN<stat>` column
+for each OCN cutoff. It sums qualifying site-level probabilities across the
+branch combination and supplies the OCN value for the qualified-row counts.
+
 Useful columns:
 
 - `arity`
 - `mode`: `foreground`, `exhaustive`, or `branch_and_bound`
 - `cutoff_stat`
+- `high_order_pruning` gives the effective method at each heuristic arity.
+- `expansion_eligible` counts eligible K−1 subsets before the cap.
+- `expansion_cap_dropped` counts eligible subsets discarded by `--max_combination`.
+- `num_generated` counts independent K combinations generated from the retained subsets.
 - `elapsed_sec`
 - `fg_enrichment_factor`
 - `dSC_calibration`

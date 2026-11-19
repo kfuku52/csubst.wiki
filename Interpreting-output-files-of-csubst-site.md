@@ -79,7 +79,9 @@ the target branches:
 
 - upper panels: total probabilities/counts by ancestral/derived state pairs
 - middle panels: site-specificity profiles (`site_tsi`, based on Yanai's tau)
-- lower panels: inter-branch distance distributions for substitution categories
+- lower panels: the maximum patristic distance between branch parents in each
+  substitution category (`max_dist_bl`, also available as `max_dist_parent_bl`).
+  The historical values are in `max_dist_bl_legacy`.
 
 The TSV files are the raw data for this plot.
 

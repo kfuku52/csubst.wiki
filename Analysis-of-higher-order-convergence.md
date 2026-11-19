@@ -12,7 +12,22 @@ In this example we analyze PEPC genes associated with C4 photosynthesis.
 ## Exhaustive pairwise analysis followed by higher-order branch-and-bound
 
 With `--max_arity 10`, CSUBST will keep extending branch combinations while
-qualified combinations exist under `--cutoff_stat`.
+eligible subsets remain. The default, `--high_order_pruning all_cutoffs`,
+expands subsets that meet every cutoff (by default OCNany2spe ≥ 2 and
+omegaCany2spe ≥ 5). With `ocn_bound`, the OCN minimum is sufficient for
+expansion. This can recover combinations whose ωC first crosses 5 at higher
+arity. The final hit criterion still requires both thresholds.
+`auto` uses `ocn_bound` for a literal OCNany2spe minimum with an optional
+omegaCany2spe minimum and uses `all_cutoffs` for other expressions.
+
+Many subsets can reach a fixed OCN minimum on a long alignment or a large
+tree. Once `--max_combination` fills, high-OCN subsets with low ωC can
+displace subsets that meet both thresholds. Either mode can then miss hits
+found by the other. In `csubst_cb_stats.tsv`, `expansion_eligible` counts
+eligible subsets, `expansion_cap_dropped` counts those removed by the cap,
+and `num_generated` gives the resulting number of K combinations.
+A cap of 10,000 subsets can generate many more than 10,000 combinations.
+`ocn_bound_pruned` counts generated rows skipped before expectation calculation.
 
 ```bash
 # Obtain an example dataset

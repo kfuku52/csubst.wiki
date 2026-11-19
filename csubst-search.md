@@ -44,11 +44,22 @@ Run `csubst doctor` first when working with a new dataset.
 ## Common options
 
 - `--max_arity`: maximum number of branches in a combination
+- `--min_ocn_site_pp 0.5` restricts OCN cutoff sums to sites with combination-level
+  event probability ≥ 0.5. Each retained site contributes its probability.
+  Use `cutoff_OCNany2spe` to reproduce the default OCN cutoff from an output
+  table. Ordinary OCN and ωC use the original posterior mass. The default is 0.
+- `--high_order_pruning all_cutoffs` (default) expands subsets that pass every
+  cutoff. With `ocn_bound`, the OCN minimum alone determines subset eligibility
+  and hits must meet all cutoffs. The broader pool can exceed `--max_combination`
+  and displace subsets with high ωC. `auto` chooses by cutoff expression.
 - `--foreground`, `--fg_format`, `--fg_exclude_wg`: foreground definition
 - `--expectation_method`: `codon_model` by default. The experimental urn requires `--expectation_method urn`.
 - `--asrv auto`: for supported Wallenius urn analyses, `empirical_all` learns site weights
   and destination rates from all eligible branches and fixes each branch's observed
   nonsynonymous and synonymous totals separately.
+- `--urn_n_regions 1-100,201-300` optionally fixes each branch's N total in
+  each prespecified interval and in the remaining sites with the experimental
+  `empirical_all` urn. Use 1-based inclusive codon positions from the original alignment.
 - `--pseudocount_mode`: pseudocount behavior
 - `--output_stat`: which convergence/divergence statistic groups to keep
 - `--pair_posterior joint --output_stat any2spe`: use joint observed counts for arity-two branch pairs

@@ -42,6 +42,10 @@ Use `csubst scan` when you want to:
 
 Run `csubst doctor` first when working with a new dataset.
 
+For fitted bootstrap calibration, `--scan_bootstrap_workers 2 --threads 4`
+runs two independent IQ-TREE refits concurrently with two threads each.
+The default is one worker. Each replicate keeps its own seed and directory.
+
 ## Foreground units
 
 `--scan_unit_mode` defines independent foreground support units:
