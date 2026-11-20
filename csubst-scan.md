@@ -143,8 +143,14 @@ usually the most direct representation of convergent amino-acid substitutions.
 - `--scan_pvalue_calibration none|candidate_fixed|full_scan`: empirical
   calibration for rate-enrichment P values. `full_scan` reruns candidate
   discovery for each size-binned, non-overlapping foreground-clade permutation.
-- `--scan_n_permutations`: number of foreground-clade permutations. Permutations
-  are parallelized over `--threads`; multiprocessing workers reopen large
+- `--fg_trait_tree PATH`: use a fitted binary-trait CTMC with `full_scan` and
+  `--scan_unit_mode stem` or `clade`. Supply a rooted ultrametric time tree
+  with the same topology and tips as the analysis tree. Replicates preserve the number of
+  analyzable foreground origins and optionally the number of positive tips
+  (`--fg_trait_match_tip_count yes`). See the
+  [trait model and input conventions](https://github.com/kfuku52/csubst/blob/master/docs/SCAN_CALIBRATION.md#binary-trait-evolution-on-a-time-tree).
+- `--scan_n_permutations`: number of calibration replicates. They are
+  parallelized over `--threads`; multiprocessing workers reopen large
   arrays through shared read-only storage. Large joint event/category arrays
   use temporary site files.
 - `--nonsyn_recode`: scan standard amino-acid states or recoded nonsynonymous

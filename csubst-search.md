@@ -108,6 +108,16 @@ with `--blastp_db` and `--mmseqs_db`.
 See [local sequence searches](https://github.com/kfuku52/csubst/wiki/Mapping-convergent-substitutions-on-protein-structures#local-sequence-searches)
 for database preparation and the scope of local mode.
 
+## Foreground trait simulation
+
+With `--fg_clade_permutation N`, add `--fg_trait_tree PATH` to use a fitted
+two-state trait model on a rooted ultrametric time tree. The tree must match
+the rooted analysis topology and tips. The model draws clade stems with the observed
+number of analyzable origins. Use `--fg_trait_match_tip_count yes` to also
+preserve the positive tip count. This option requires an exhaustive search
+through `--max_arity`. See the
+[trait CTMC and search calibration details](https://github.com/kfuku52/csubst/blob/master/docs/HIGHER_ORDER_SEARCH.md#foreground-clade-permutations).
+
 ## Output files
 
 By default, outputs are written under `csubst_search/` with prefix `csubst_`.
