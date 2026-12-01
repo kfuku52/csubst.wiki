@@ -137,6 +137,13 @@ results; partial failed-run tables remain available for diagnosis. History is
 retained until you remove it. With a custom prefix, the run record is named
 `<prefix>_search_run.json`.
 
+After a forced stop, copy the output directory with its hidden history before
+retrying. To recover a previous complete run, use the table list in its
+archived run record. Recover into a separate directory and verify every listed
+table belongs to that run. The [manual recovery procedure](https://github.com/kfuku52/csubst/blob/master/docs/CLI_SAFETY.md)
+covers interrupted archive moves. If any table cannot be identified, start
+from the original inputs in a fresh output directory.
+
 For output interpretation, see:
 [Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
 

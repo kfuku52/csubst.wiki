@@ -71,6 +71,14 @@ Key outputs include:
 - `csubst.tree_site.pdf/png/svg`
 - `csubst.state.pdf` and related TSVs in intersection mode
 
+In the structure and variant-event TSVs, find the author residue identifier in
+`pdb_residue_label_<object>_<chain>`. For example, `10`, `10A`, and `11` are
+three distinct residues. Zero and negative author numbers are valid, and a
+blank field means unmapped. Rows restored after site filtering can carry the
+standard TSV missing value `NA`. Import this column as text. PyMOL coloring and
+contact calculations use the exact label in its chain. The existing integer
+`codon_site_pdb_<object>_<chain>` column is retained for older scripts.
+
 By default, `--pdb besthit` searches the configured structure databases in the
 priority order given by `--database` (default:
 `swissmodel,pdb,alphafold,alphafill`).
