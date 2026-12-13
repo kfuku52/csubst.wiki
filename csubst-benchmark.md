@@ -19,8 +19,9 @@ csubst benchmark \
 Each comma-delimited `--benchmark_*` option defines one dimension of the
 benchmark grid. For every combination, CSUBST launches a corresponding
 `csubst search` run and records summary metrics.
-New IQ-TREE fits use the `search` default, `ECMK07_GY0K+F+R4`. To reuse the
-bundled PGK or PEPC fit, pass `--iqtree_model ECMK07+F+R4`.
+New IQ-TREE fits use the same [default codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
+as `search`, `ECMK07_GY0K+F+R4`. To reuse the bundled PGK or PEPC fit,
+pass `--iqtree_model ECMK07+F+R4`.
 
 ## Common benchmark dimensions
 

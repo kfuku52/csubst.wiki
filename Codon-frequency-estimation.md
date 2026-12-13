@@ -1,11 +1,22 @@
 ## Overview
 
-CSUBST requires codon equilibrium frequencies for codon-model analyses.
-It uses codon frequencies reported by IQ-TREE when available, and falls back
-to alignment-based empirical estimation when they are missing in some
-IQ-TREE 3 codon outputs.
+CSUBST uses codon equilibrium frequencies to reconstruct the fitted
+substitution process. The source of these frequencies depends on the
+IQ-TREE model and the files saved with the fit.
+
+## The default search model
+
+For `ECMK07_GY0K+F+R4`, keep the matching IQ-TREE checkpoint (`.ckp.gz`)
+and verbose log. CSUBST uses the checkpoint's fitted codon frequencies
+when available, or the full-precision frequencies in the verbose log.
+If IQ-TREE 3 omits frequencies from the report, CSUBST counts fully
+resolved sense codons to check the fitted frequencies for this model.
+See [Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
+for how the model affects convergence estimates.
 
 ## Frequency source priority
+
+For other empirical models such as `ECMK07+F+R4`, CSUBST follows these steps.
 
 1. Parse codon `pi(...)` values from the IQ-TREE `.iqtree` report.
 2. If codon `pi(...)` values are unavailable in IQ-TREE 3 output, estimate
@@ -13,14 +24,10 @@ IQ-TREE 3 codon outputs.
 
 ## Alignment-based empirical estimation
 
-When fallback estimation is used, CSUBST:
-
-- reads all codons from the input in-frame alignment,
-- converts `U` to `T`,
-- skips missing or undefined codons,
-- expands IUPAC ambiguous symbols into compatible codons,
-- splits ambiguous counts equally across compatible codons, and
-- normalizes counts so the total frequency is 1.
+For the ordinary `+F` fallback outside the hybrid model, CSUBST reads
+the alignment in frame, converts `U` to `T` and skips missing or undefined
+codons. It splits counts for IUPAC ambiguities equally among compatible
+codons and normalizes the frequencies to sum to 1.
 
 ## Notes
 

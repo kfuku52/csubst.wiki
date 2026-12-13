@@ -87,7 +87,8 @@ For new IQ-TREE fits, the default `ECMK07_GY0K+F+R4` estimates one
 nonsynonymous rate multiplier on ECMK07's empirical exchangeabilities. Use
 `--iqtree_model ECMK07+F+R4` to fit with fixed ECMK07 exchangeabilities or
 reuse a compatible inferred fit made with that model, including the bundled
-PGK and PEPC fits.
+PGK and PEPC fits. See [Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
+for a worked comparison of observed counts, expected counts and ωC.
 
 When reusing an IQ-TREE fit, keep its matching `.ckp.gz` and the verbose
 `.log` for `+F`. The multiplier in the checkpoint is used in both ancestral

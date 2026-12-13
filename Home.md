@@ -34,6 +34,8 @@ for differences between GitHub releases and Bioconda builds.
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
+[Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model) — how the IQ-TREE model affects expected counts and ωC, and why the default includes GY0K
+
 [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
 
 [Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
