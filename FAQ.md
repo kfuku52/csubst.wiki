@@ -24,6 +24,15 @@ convergent event. Use an observed nonsynonymous-convergence cutoff together
 with an *ω<sub>C</sub>* cutoff, as in
 [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7),
 and inspect the underlying branches and sites.
+See [Interpreting extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
+for a PGK example where a small positive synonymous count prints as `0.0000`.
+
+### Does passing the default search cutoffs mean that convergence is significant?
+
+The cutoffs prioritize branch combinations for further analysis. The
+appropriate test depends on whether you selected a pair in advance,
+defined a foreground or searched for the highest order of convergence.
+See [Statistical significance of molecular convergence](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence).
 
 ### Is there any way to characterize site-wise substitution/convergence?
 

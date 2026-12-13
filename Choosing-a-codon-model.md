@@ -41,6 +41,8 @@ states may differ. CSUBST infers the observed counts from
 so fractional counts are normal. With the default
 `--expectation_method codon_model`, the fitted model also predicts the
 expected counts. Changing the model can therefore change all four counts.
+To keep the IQ-TREE fit fixed and vary how CSUBST predicts the background,
+see [Choosing an expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model).
 
 | Measure for branches 23 and 51 | `ECMK07+F+R4` | `ECMK07_GY0K+F+R4` |
 | --- | ---: | ---: |

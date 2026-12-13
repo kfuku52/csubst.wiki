@@ -62,9 +62,17 @@ trimal \
 Use a full-length codon alignment when the complete protein context or original residue coordinates are needed. In particular, do not remove alignment columns when using VESM-35M with `csubst sites`. A full-length CDS alignment is also required for 3Di analysis via `--full_cds_alignment_file`. For protein-structure search or mapping, using a full-length alignment preserves the complete search query and residue-coordinate context.
 
 ### Further optional trimming of sparsely observed sites
-CSUBST handles gaps and ambiguous codons as missing data, and by default it internally drops codon sites that are invariant across non-missing tips (`--drop_invariant_tip_sites tip_invariant`). Whether a sparsely observed site is informative for convergence depends on where the observed sequences occur in the tree and which branches are analyzed, rather than on a fixed minimum number of OTUs.
+CSUBST keeps all columns by default (`--drop_invariant_tip_sites no`).
+Whether a sparsely observed site informs a branch pair depends on where
+the observed tips occur in the tree. Even a site with identical observed
+codons can contribute to expected convergence. See
+[Effects of alignment filtering](https://github.com/kfuku52/csubst/wiki/Effects-of-alignment-filtering)
+to measure what the optional `tip_invariant` and `zero_sub_mass` filters remove.
 
-As an optional conservative preprocessing step, sites observed unambiguously in fewer than four OTUs can still be removed with [`cdskit hammer`](https://github.com/kfuku52/cdskit) to reduce runtime and memory usage:
+If your analysis requires at least four unambiguously observed OTUs per site,
+[`cdskit hammer`](https://github.com/kfuku52/cdskit) can remove sparser
+columns before fitting the model. Save the original alignment and a map of
+the retained positions for downstream site comparisons.
 
 ```
 cdskit hammer \

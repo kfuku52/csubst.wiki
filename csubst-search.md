@@ -10,6 +10,11 @@ combinations.
 `csubst analyze` remains available as a legacy alias, but the wiki uses
 `csubst search`.
 
+For worked PGK examples, see [alignment filtering](https://github.com/kfuku52/csubst/wiki/Effects-of-alignment-filtering),
+[expectation models](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model),
+[extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
+and [statistical significance](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence).
+
 ## Minimal command
 
 ```bash

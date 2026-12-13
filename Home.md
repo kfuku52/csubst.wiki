@@ -34,11 +34,19 @@ for differences between GitHub releases and Bioconda builds.
 
 [Foreground specification](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
 
+[Effects of alignment filtering](https://github.com/kfuku52/csubst/wiki/Effects-of-alignment-filtering) — how missing codons and invariant sites affect observed and expected counts
+
 [Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model) — how the IQ-TREE model affects expected counts and ωC, and why the default includes GY0K
 
 [Codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
 
+[Choosing an expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model) — compare codon-model and urn expectations using the same IQ-TREE fit
+
 [Interpreting output files of `csubst search`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
+
+[Interpreting extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values) — diagnose sparse counts, infinite ratios and missing estimates
+
+[Statistical significance of molecular convergence](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence) — choose a test for a branch pair, a foreground or a higher-order search
 
 [Analysis of higher-order convergence](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
 

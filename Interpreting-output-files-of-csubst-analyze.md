@@ -10,6 +10,11 @@ The most important file for many users is `csubst_cb_K.tsv`, where
 `omegaCany2spe` and `OCNany2spe` correspond to the main convergence statistics
 discussed in [Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
+When ranking rows, [inspect extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
+alongside the four count columns. For `pomegaCany2spe`, `qomegaCany2spe` and
+foreground permutation results, see
+[Statistical significance of molecular convergence](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence).
+
 Current analyses default to joint endpoint posteriors, whereas the legacy
 marginal estimator can give different counts and rankings. See
 [joint endpoint posteriors](https://github.com/kfuku52/csubst/blob/master/docs/ENDPOINT_POSTERIORS.md)
