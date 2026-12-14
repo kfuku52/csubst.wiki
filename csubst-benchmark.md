@@ -1,8 +1,14 @@
 # csubst benchmark
 
-`csubst benchmark` runs `csubst search` repeatedly on the same input while
-varying selected search settings. Use it to compare runtime, output size, and
-convergence-score behavior across parameter choices.
+Use `csubst benchmark` to measure how a choice such as the
+[expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model) affects a
+convergence search. The command runs `csubst search` repeatedly on the
+same alignment and rooted tree, recording runtime, output size and
+summary statistics for each configuration.
+
+The example below varies how CSUBST computes expected counts, weights
+sites in the urn model and handles sparse counts. To examine one
+setting in isolation, compare runs that agree on the other settings.
 
 ## Minimal command
 
@@ -20,8 +26,8 @@ Each comma-delimited `--benchmark_*` option defines one dimension of the
 benchmark grid. For every combination, CSUBST launches a corresponding
 `csubst search` run and records summary metrics.
 New IQ-TREE fits use the same [default codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
-as `search`, `ECMK07_GY0K+F+R4`. To reuse the bundled PGK or PEPC fit,
-pass `--iqtree_model ECMK07+F+R4`.
+as `search`, `ECMK07_GY0K+F+R4`. To reuse the fit supplied with either
+[example dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset), pass `--iqtree_model ECMK07+F+R4`.
 
 ## Common benchmark dimensions
 

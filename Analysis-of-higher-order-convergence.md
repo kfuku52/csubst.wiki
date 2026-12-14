@@ -1,11 +1,21 @@
 # Analysis of higher-order convergence
 
-Higher-order convergence means convergence on more than two branches. The
-challenge is the combinatorial explosion of candidate branch sets, so CSUBST
-uses exhaustive search at low arity and branch-and-bound pruning at higher
-arity.
+When three or more independent branches acquire the same amino acid at
+the same site, the pattern is called **higher-order convergence**.
+The number of branches in a combination is its **arity**, denoted by K.
+For example, K = 2 is a pair and K = 3 is a triplet.
 
-In this example we analyze PEPC genes associated with C4 photosynthesis.
+The example uses 71 plant phosphoenolpyruvate carboxylase (PEPC)
+sequences to look for shared changes in lineages with C4 photosynthesis.
+The [foreground file](https://github.com/kfuku52/csubst/wiki/Foreground-specification) identifies the
+lineages of interest. Because the number of possible sets grows rapidly
+with K, the default search evaluates pairs first and uses their scores
+to decide which larger sets to try.
+
+Two scores guide this decision. `OCNany2spe` estimates the number of
+convergent amino acid changes. `omegaCany2spe` measures their excess
+relative to the background, using synonymous changes as a reference.
+See [how to interpret these scores](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values).
 
 <img width="669" alt="image" src="https://user-images.githubusercontent.com/19270515/159524983-1f8937fc-3b6a-49bb-ae7b-894167485f91.png">
 

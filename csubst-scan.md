@@ -1,16 +1,16 @@
 # csubst scan
 
-CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
-See that guide for changes from the marginal estimator and compatibility options.
+Use `csubst scan` to identify specific amino acid changes that recur
+in lineages of interest. For example, several lineages may have
+independently acquired serine at alignment position 778. A scan reports
+which lineages support that change and tests whether it occurs more
+frequently there than on control branches.
 
-`csubst scan` lists recurrent nonsynonymous-state substitutions shared by
-foreground clades. It is a direct scan for repeated amino-acid or recoded-state
-changes, separate from the `omegaC` branch-combination search used by
-`csubst search`.
-
-Use it when you want a candidate list such as "site 778 changed to S in many
-foreground clades", together with foreground support, control-branch rate
-enrichment, site evolutionary rate, and conservation summaries.
+Start with a codon alignment, a rooted gene tree and a
+[foreground file](https://github.com/kfuku52/csubst/wiki/Foreground-specification) naming the lineages
+of interest. Each candidate refers to a site and a target state. To
+summarize convergence across all sites for a particular combination
+of branches, use [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search).
 
 ## Minimal command
 
@@ -25,6 +25,9 @@ The default scan writes outputs under `csubst_scan/`, uses `--scan_unit_mode
 clade` and `--scan_match any2spe`, tests foreground branches against all
 non-foreground branches, and calibrates rate-enrichment P values with full
 foreground-clade permutations.
+
+For the default method of estimating substitution support since version
+1.16.0, see [joint endpoint probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors).
 
 ## When to use it
 
@@ -182,8 +185,9 @@ itself is `csubst_scan.tsv`.
 
 ## PEPC sample output
 
-The historical example below was generated from the bundled PEPC sample data
-with an independent foreground file, `--scan_unit_mode lineage`,
+The historical example uses the bundled alignment of plant
+phosphoenolpyruvate carboxylase (PEPC) genes and a separate foreground
+file defining the lineages. The settings were `--scan_unit_mode lineage`,
 `--fg_stem_only yes`, `--scan_match any2spe`, `--scan_min_event_pp 0.5`,
 `--scan_min_support 2`, `--scan_pvalue_calibration none`, and
 `--tree_site_plot_format png`. The run reported 78 candidate substitutions from

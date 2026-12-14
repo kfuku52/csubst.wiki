@@ -1,14 +1,35 @@
+# Preparing CSUBST inputs
+
+A convergence analysis needs two files describing the same set of
+gene sequences. The **codon alignment** in FASTA format tells CSUBST
+which positions to compare. The **rooted gene tree** in Newick format
+tells it which branches connect ancestors to descendants. Each sequence
+identifier must match a tip label in the tree.
+
+If you want to compare particular lineages, also prepare a
+[foreground file](https://github.com/kfuku52/csubst/wiki/Foreground-specification). Use [`csubst doctor`](https://github.com/kfuku52/csubst/wiki/csubst-doctor)
+to check the files together. The [example datasets](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+show how the names match across files.
+
 ## Rooted tree
 
 ### Phylogenetic analysis
-Phylogenetic trees obtained by ML, Bayes, NJ, or other methods can be used as input for CSUBST. Phylogenetic analysis software, such as [IQ-TREE](https://iqtree.github.io/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), and [PhyloBayes](https://pbil.univ-lyon1.fr/software/phylobayes/), usually returns an unrooted Newick tree, so subsequent tree rooting will be necessary.
+
+CSUBST accepts trees estimated by maximum likelihood, Bayesian
+inference, neighbor joining and other methods. Check the rooting of
+trees exported by [IQ-TREE](https://iqtree.github.io/),
+[RAxML-NG](https://github.com/amkozlov/raxml-ng) or
+[PhyloBayes](https://pbil.univ-lyon1.fr/software/phylobayes/).
+If the tree is unrooted, choose a root before running CSUBST.
 
 ### Tree rooting
+
 Unrooted trees can be rooted by several methods including midpoint rooting, the minimal ancestor deviation ([MAD](https://www.nature.com/articles/s41559-017-0193)), [outgroup rooting](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7149615/#:~:text=Outgroup%20Rooting,-There%20are%20several&text=Outgroup%20method%20assumes%20that%20one,2011%2C%20Williams%2C%202014), rootstrapping with non-reversible models (e.g., [IQ-TREE](https://iqtree.github.io/doc/Rootstrap)), and phylogeny reconciliation (e.g., [GeneRax](https://github.com/BenoitMorel/GeneRax) and [NOTUNG](http://www.cs.cmu.edu/~durand/Lab/Notung/)). Reconciliation-based methods are recommended if a species tree is available. [NWKIT](https://github.com/kfuku52/nwkit) supports MAD, ND (minimum-variance), midpoint, and outgroup rooting.
 
 ## In-frame codon alignment
 
 ### Extracting coding sequences from transcripts
+
 Transcripts (i.e., mRNA) contain both protein-coding sequences (CDSs) and untranslated regions (UTRs), and the former should be extracted for CSUBST. The code below shows an example of how [SeqKit](https://bioinf.shenwei.me/seqkit/) and [CDSKIT](https://github.com/kfuku52/cdskit) can be combined to extract the longest ORF candidates from a transcriptome assembly by [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) containing isoforms. Here, `cdskit longestorf` performs six-frame scanning and returns one longest ORF candidate per transcript. The aggregation pattern below removes the `_i<number>` isoform suffix when grouping standard [Trinity identifiers](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Output-of-Trinity-Assembly), such as `TRINITY_DN1000_c115_g5_i1`. Adjust the pattern if you renamed the transcripts.
 ```
 seqkit rmdup --by-seq "Trinity.fasta" \

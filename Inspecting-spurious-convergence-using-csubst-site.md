@@ -1,25 +1,27 @@
 # Inspecting spurious convergence using `csubst sites`
 
-This page keeps the historical URL, but the current command is `csubst sites`
-(`csubst site` remains a legacy alias).
+If an alignment places unrelated residues in the same column,
+substitutions on different branches can appear to converge. Before
+interpreting a high [convergence ratio](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values),
+check which sites contribute to it and whether they align reliably.
 
-Typical spurious-convergence cases can be examined through the summary PDF
-written by `csubst sites`:
+Select the branches of interest from `csubst_cb_2.tsv` and run
+[`csubst sites`](https://github.com/kfuku52/csubst/wiki/csubst-sites). Open the summary PDF in the
+directory for that branch pair.
 
 - `csubst.pdf`
 - `csubst.<PDB_ID>.pdf` when `--pdb` is used
 
-These file names use the default `csubst` prefix and are inside the selected
-job directory, for example `csubst_sites/csubst.branch_id23,51/`.
+For branches 23 and 51 in the [phosphoglycerate kinase example](https://github.com/kfuku52/csubst/wiki/csubst-dataset),
+the default directory is `csubst_sites/csubst.branch_id23,51/`.
+See the [site output guide](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
+to match the bars in the plot to codons in the alignment.
 
-For a general guide to current `csubst sites` outputs, see:
-[Interpreting output files of `csubst sites`](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site)
-
-## Reliable pattern
+## A reference pattern for comparison
 
 <img width="659" alt="image" src="https://github.com/kfuku52/csubst/assets/19270515/106c8ca4-3f04-40f5-8fb8-4c6cda11fcda">
 
-## Spurious case 1: Unnaturally localized convergent/divergent substitutions
+## A suspicious cluster of convergent and divergent changes
 
 This pattern often appears in misaligned sequences, including cases where
 splicing variants are represented inconsistently among species. In these

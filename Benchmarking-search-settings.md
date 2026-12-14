@@ -1,6 +1,9 @@
 # Benchmarking search settings
 
-Benchmarking is a two-step workflow:
+Changing the search settings can affect both the time a run takes and
+the branch pairs it highlights. To measure the effect of a particular
+choice, keep the same alignment and rooted tree and vary one setting
+at a time. CSUBST separates running the comparisons from plotting them.
 
 1. Run [`csubst benchmark`](https://github.com/kfuku52/csubst/wiki/csubst-benchmark)
    to launch multiple `csubst search` runs on the same input while varying
@@ -8,9 +11,6 @@ Benchmarking is a two-step workflow:
 2. Run [`csubst benchmark-plot`](https://github.com/kfuku52/csubst/wiki/csubst-benchmark-plot)
    to collect existing benchmark summaries and write comparison tables and an
    overview figure.
-
-This page is a workflow index. The command-specific pages above keep the
-examples, options, and output-file descriptions in one place.
 
 ## Suggested workflow
 

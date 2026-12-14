@@ -1,13 +1,15 @@
 # CSUBST dependencies
 
-Python requirements are maintained in
-[the package metadata](https://github.com/kfuku52/csubst/blob/master/pyproject.toml).
-Bioconda's published Python builds may cover a different range; see the
-[installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run).
-When installed via `conda` or a GitHub source URL with `pip`, core
-Python dependencies such as NumPy, SciPy, pandas, matplotlib, ETE, requests, and
-defusedxml are installed automatically. Bioconda also installs external tools
-such as IQ-TREE in the same environment.
+For a basic analysis, install CSUBST and IQ-TREE in the same
+environment. Bioconda installs both. If you install CSUBST with `pip`,
+install IQ-TREE separately. Structure mapping, local sequence searches
+and protein prediction require additional tools listed below.
+
+Both installation routes include the core Python packages NumPy,
+SciPy, pandas, matplotlib, ETE, requests and defusedxml. See the
+[package metadata](https://github.com/kfuku52/csubst/blob/master/pyproject.toml)
+for Python requirements and the [installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
+for available builds.
 
 ### External tools
 

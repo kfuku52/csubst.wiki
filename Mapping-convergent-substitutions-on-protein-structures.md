@@ -1,17 +1,18 @@
 # Mapping convergent substitutions on protein structures
 
-CSUBST maps site-wise convergence signals onto protein structures through
-`csubst sites`. The current workflow is:
-
-1. run `csubst search` to identify interesting branch combinations
-2. run `csubst sites --pdb ...` on a selected branch set
-3. inspect the generated PDF/TSV/PyMOL outputs inside the site-job directory
+Residues far apart in a sequence can lie close together in a folded
+protein. After identifying convergent amino acid changes, you can
+use [`csubst sites`](https://github.com/kfuku52/csubst/wiki/csubst-sites) to map their alignment positions
+to residues in a Protein Data Bank (PDB) structure and inspect the
+result in PyMOL.
 
 ## Preparation
 
-First, run `csubst search` and inspect `csubst_search/csubst_cb_2.tsv` (or
-higher-arity `csubst_cb_K.tsv`) to pick a branch pair or branch set of
-interest.
+This example uses the [phosphoenolpyruvate carboxylase (PEPC) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset),
+which contains 71 plant gene sequences. Start by identifying branches
+on its own gene tree. The search uses the full-length alignment to
+preserve residue positions. Its foreground file assigns the same label
+to several clades, so `--fg_exclude_wg no` allows comparisons between them.
 
 ```bash
 # Obtain the PEPC example in an empty directory
@@ -30,12 +31,15 @@ structure search or residue mapping. Trimming columns shortens the protein query
 and removes residue-coordinate context. CSUBST treats gaps as missing data, so
 gapped columns do not need to be removed for this purpose.
 
-PEPC supplies a full-length alignment of all 71 tree tips in
-`untrimmed_cds.fa.gz`. The similarly named PGK file contains only one human
-reference CDS and cannot be used as the PGK analysis alignment.
+The PEPC file `untrimmed_cds.fa.gz` covers all 71 tree tips. The
+similarly named file in the phosphoglycerate kinase (PGK) dataset
+contains a single human coding sequence for coordinate mapping.
 
-The commands below use PEPC branch pair `23,51` to demonstrate the interface;
-replace it with a branch combination selected from your search results.
+The commands below use PEPC branches `23,51` to demonstrate the
+interface. Those numbers refer to different branches on the PGK tree.
+Choose your pair from `csubst_search/csubst_cb_2.tsv` for the tree
+you are analyzing.
+
 The bundled IQ-TREE intermediates belong to the trimmed `alignment.fa.gz`.
 Using `untrimmed_cds.fa.gz` requires a separate IQ-TREE reconstruction, so the
 first full-length run takes longer than the basic bundled test.

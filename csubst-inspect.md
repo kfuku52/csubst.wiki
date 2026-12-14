@@ -1,12 +1,13 @@
 # csubst inspect
 
-CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
-See that guide for changes from the marginal estimator and compatibility options.
+Use `csubst inspect` to check how CSUBST reads your codon alignment
+and rooted tree. The branch map connects numerical branch IDs to
+sequences and clades, so you can verify which branches belong to your
+[foreground](https://github.com/kfuku52/csubst/wiki/Foreground-specification) before a convergence search.
 
-`csubst inspect` writes branch maps, tree plots, alignment exports, and
-ancestral-state tree plots without calculating convergence statistics. It is
-useful for checking how CSUBST interprets an input dataset before or after
-running `csubst search`.
+You can also plot ancestral states at a site and export the alignments
+used in the analysis. The [plot guide](https://github.com/kfuku52/csubst/wiki/Ancestral-state-tree-plots)
+shows how to follow a substitution along the tree.
 
 ## Minimal command
 
@@ -16,6 +17,9 @@ csubst inspect \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
+
+Since version 1.16.0, `inspect` uses [joint endpoint probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors)
+by default when inferring substitutions.
 
 ## When to use it
 

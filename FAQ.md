@@ -1,6 +1,10 @@
 ### Can a species tree be used for genome-wide analysis instead of gene trees?
 
-The use of gene trees is recommended; however, utilizing a species tree is also permissible, under the condition that the analysis is limited to single-copy genes and orthogroups with lineage-specific duplications are not the focus of the study. It is also important to be aware that discordance in gene trees may adversely affect the outcomes if a species tree is used, although CSUBST is designed to mitigate such artifacts.
+Prefer a gene tree for each alignment. A species tree can be useful
+for single-copy genes if lineage-specific duplications are outside the
+scope of the analysis. When a gene's history differs from the species
+tree, a change inherited from a common ancestor can appear to have
+occurred independently on multiple branches.
 
 ### Is the branch length significant in an input tree?
 
@@ -12,7 +16,12 @@ files still matter. Tip labels must match the codon alignment.
 
 ### Is CSUBST compatible with IQ-TREE 3 outputs?
 
-CSUBST supports IQ-TREE 2.x and 3.x outputs. For some IQ-TREE 3 codon runs where `.iqtree` does not print codon `pi(...)` entries, CSUBST estimates empirical codon frequencies from the input alignment by normalized codon counts (matching IQ-TREE's `State frequencies: (empirical counts from alignment)` convention) [[Minh et al., 2020](https://doi.org/10.1093/molbev/msaa015)]. Ambiguous IUPAC nucleotide symbols are expanded over compatible codons with equal weights [[Cornish-Bowden, 1985](https://doi.org/10.1093/nar/13.9.3021)].
+Yes. CSUBST reads IQ-TREE 2.x and 3.x output. Some IQ-TREE 3 reports
+omit codon frequencies. For the current default model, keep the
+matching checkpoint and verbose log. With other empirical models,
+CSUBST can estimate frequencies from the alignment when the report
+omits them. See [codon frequency estimation](https://github.com/kfuku52/csubst/wiki/Codon-frequency-estimation)
+for the model-specific treatment of ambiguous codons.
 
 ### I am encountering "*ω<sub>C</sub>* = Inf" in many branch pairs. Are these actual results?
 
@@ -25,7 +34,7 @@ with an *ω<sub>C</sub>* cutoff, as in
 [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7),
 and inspect the underlying branches and sites.
 See [Interpreting extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
-for a PGK example where a small positive synonymous count prints as `0.0000`.
+for a phosphoglycerate kinase example where a small positive synonymous count prints as `0.0000`.
 
 ### Does passing the default search cutoffs mean that convergence is significant?
 
@@ -49,7 +58,8 @@ CSUBST utilizes a dot (`.`) as the decimal separator. However, if your Excel is 
 
 ### Why does `foreground.txt` have the same ID for all foreground genes in the PEPC test dataset?
 
-The shared ID groups all listed genes into one foreground lineage label. For
+The [phosphoenolpyruvate carboxylase (PEPC) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+uses a shared ID to group all listed genes under one foreground label. For
 `search`, pass `--fg_exclude_wg no` to allow comparisons among its disconnected
 foreground clades, or assign separate IDs to the clades. Whether within-clade
 branches are included is separately controlled by `--fg_stem_only` (default
@@ -58,7 +68,9 @@ foreground regions automatically.
 
 ### Should I list all the sequences that I want to test for convergence in `foreground.txt`?
 
-Yes, you should list all genes of interest in `foreground.txt`. Omitting any gene can complicate the process of identifying relevant foreground branch combinations in the CSUBST output files.
+Make sure every intended foreground sequence matches an entry.
+One [name pattern](https://github.com/kfuku52/csubst/wiki/Foreground-specification) can cover multiple
+sequences. Check the resulting branch assignments with `csubst inspect`.
 
 ### If I have 10 sequences to compare and set `--max_arity` to `10`, will `csubst_cb_10.tsv` be generated if convergence occurred among all 10 species?
 

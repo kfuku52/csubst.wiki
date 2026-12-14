@@ -1,17 +1,34 @@
 # Choosing an expectation model
 
-Start with `--expectation_method codon_model`, the default for
-[`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search). Try the experimental `urn`
-if you want to ask how often substitutions would coincide **given the
-amount of change observed on each branch**. Choose the background that
-matches your question before looking at the largest ratios.
+Two branches of a gene tree can independently acquire the same amino
+acid at the same site simply because some sites change often. To
+estimate how much convergence exceeds this background,
+[`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search) compares the number of shared
+changes inferred from the sequences with the number predicted by an
+**expectation model**.
 
-Two choices affect this comparison. [`--iqtree_model`](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
-determines the codon model used to infer substitutions in both approaches.
-`--expectation_method` determines the expected nonsynonymous and synonymous
-counts (ECN and ECS) used to normalize the observed counts (OCN and OCS).
+For the usual `any2spe` statistic, CSUBST makes this comparison twice.
+It counts nonsynonymous changes to the same amino acid (N) and
+synonymous changes to the same codon (S). The observed counts OCN and
+OCS sum support for shared changes across sites. ECN and ECS are the
+corresponding expected counts. Dividing each observed count by its
+expectation and taking the ratio gives `ωC = (OCN / ECN) / (OCS / ECS)`.
 
-## What does each calculation hold fixed?
+## Choosing the background
+
+Use the default `--expectation_method codon_model` to predict changes
+from the fitted evolutionary process. Use the experimental
+`--expectation_method urn` to estimate how often changes would coincide
+at the same sites given the amount of change inferred on each branch.
+
+Both approaches use a [codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model) to
+reconstruct substitutions. Holding `--iqtree_model` and its fitted
+parameters fixed lets you isolate the effect of changing the expectation.
+
+The urn treats eligible sites as items with different probabilities of
+being chosen. For each destination, CSUBST estimates how often all
+branches would choose the same sites. The `--asrv` setting controls
+how the urn accounts for rate variation across sites.
 
 | Setting | How it predicts overlap at the same sites |
 | --- | --- |
@@ -19,25 +36,26 @@ counts (ECN and ECS) used to normalize the observed counts (OCN and OCS).
 | `urn --asrv empirical_all` | Keeps each branch's observed N and S totals separately. Allocates those totals to destinations and sites using opportunities learned across eligible branches. |
 | `urn --asrv each` | For `any2spe`, keeps each branch's observed totals by destination and estimates destination-specific site weights. This conditions on which states the branches reached as well as how much they changed. |
 
-The [codon calculation](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) averages
-predictions over uncertainty in ancestral states and rates. An urn
-represents eligible sites as items with different probabilities of
-being chosen. For each destination, CSUBST estimates how often all
-branches would choose the same sites. The counts can be fractional
-because they come from posterior probabilities.
-
+Observed totals can be fractional because they sum [posterior
+probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) of substitutions.
 With `empirical_all`, the focal branches contribute to learning the
 background even when you supply a foreground file. A pattern concentrated
-on those branches can therefore raise its own expectation. For pairs,
-`--asrv empirical` offers a four-fold comparison that excludes both
-branches' folds from training. It also changes how N and S totals are
+on those branches can therefore raise its own expectation. For a branch pair, `--asrv empirical`
+splits the branches into four groups and learns from the groups
+that contain neither member of the pair. It also changes how N and S totals are
 assigned. See [urn assumptions and calibration](https://github.com/kfuku52/csubst/blob/master/docs/URN_CALIBRATION.md).
 
-## One PGK pair, three backgrounds
+## Comparing three backgrounds for one branch pair
 
-For branches 23 and 51, all three searches find **OCN = 5.062 and
-OCS = 11.869** for `any2spe`. They reuse a single `ECMK07_GY0K+F+R4`
-fit and the same joint endpoint probabilities.
+The [phosphoglycerate kinase (PGK) example](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+uses 33 vertebrate sequences aligned over 417 codons and a rooted
+gene tree. The supplied foreground file selects branch 23, leading to
+one opossum gene copy, and branch 51, leading to the common ancestor
+of eight placental mammal sequences.
+
+All three searches reuse the same `ECMK07_GY0K+F+R4` fit. For this
+pair the observed counts stay at **OCN = 5.062 and OCS = 11.869**.
+Only the predicted background changes.
 
 | Expectation | ECN | ECS | dNC = OCN/ECN | dSC = OCS/ECS | ω<sub>C</sub> = dNC/dSC |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -51,17 +69,20 @@ large a relative excess as for N. The ratio moves close to one even
 though the evidence for the observed amino acid changes is unchanged.
 
 **Check the effective `asrv` in `csubst_urn_provenance.json`.**
-For ordinary joint codon searches with the Wallenius urn and default
-statistics, `--asrv auto` selects `empirical_all`. Requesting
+The default urn uses Wallenius sampling, which lets sites have
+different weights and samples without replacement. For the usual
+codon search with joint endpoint probabilities and default statistics,
+`--asrv auto` selects `empirical_all`. Requesting
 [count P values](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence)
 or long-tail calibration switches `auto` to `each`. Asking for P values
 can therefore change the estimate itself.
 
 ## What simulations tell us
 
-[Nine PEPC simulations](https://github.com/kfuku52/csubst/blob/29a528e31bacceda8e39605212f33f09aa283e8a/reports/omega_low_count_20261116/EMPIRICAL_URN_ECMK07.md)
-used 71 tips, 520 codons and three replicates per condition. The generator
-used ECMK07. Both searches used the same `ECMK07_GY0K+F` fit for each
+A [simulation study](https://github.com/kfuku52/csubst/blob/29a528e31bacceda8e39605212f33f09aa283e8a/reports/omega_low_count_20261116/EMPIRICAL_URN_ECMK07.md)
+used the 71-tip tree from the plant phosphoenolpyruvate carboxylase
+(PEPC) example. The study generated nine alignments of 520 codons
+under ECMK07, three per condition. Both searches used the same `ECMK07_GY0K+F` fit for each
 alignment, with `+R4` for mixed rates. The table gives pooled ω<sub>C</sub>
 after summing each of the four count columns across pairs and replicates.
 

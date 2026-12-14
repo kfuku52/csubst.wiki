@@ -1,7 +1,13 @@
 # Structural alphabet predictors
 
-Use `--nonsyn_recode 3di20` and choose the AA-to-3Di predictor with
-`--sa_backend`:
+A structural alphabet represents the local three-dimensional environment
+of each residue by a symbol. The **3Di** alphabet has 20 such states.
+With `--nonsyn_recode 3di20`, CSUBST can look for independent changes
+to the same predicted structural state, even when the amino acids differ.
+
+CSUBST predicts a 3Di sequence from an amino acid sequence. Use
+`--sa_backend` to select the predictor. The choice can affect the
+inferred substitutions as well as the time needed for prediction.
 
 | Value | Predictor | Notes |
 | --- | --- | --- |
@@ -9,11 +15,9 @@ Use `--nonsyn_recode 3di20` and choose the AA-to-3Di predictor with
 | `prostt5-cnn` | ProstT5 encoder plus CNN | Encoder-only prediction; CPU and GPU execution |
 | `esm3di-35m` (default) | ESM2-35M plus trained ESM3Di classifier | Small model; released weights trained on viral BFVD data; full-length inference tested through 8192 residues |
 
-The predictors can return different 3Di sequences. Their effect on ancestral
-reconstruction and convergence statistics must be evaluated; changing the
-backend is not a numerically equivalent acceleration of the original model.
-In particular, general-protein accuracy of the viral-trained ESM3Di checkpoint
-is not established by its speed. ESM3Di-35M is the default. Use `--sa_backend prostt5` to reproduce the
+ESM3Di-35M is the default. Its checkpoint was trained on viral
+proteins, so evaluate its predictions on your protein family when
+choosing a model. Use `--sa_backend prostt5` to reproduce the
 previous predictor.
 
 ## Install and prepare
@@ -56,8 +60,8 @@ The shared options also apply to `search`, `scan`, and `sites`. `--sa_asr_mode d
 predicts tip 3Di sequences before IQ-TREE reconstruction; `translate` predicts
 3Di from reconstructed amino-acid sequences. Both use the selected backend.
 The optional 3Di PCA feature uses it too.
-See the [PGK recoding PCA comparison](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
-for a shared PCA containing all three predictors and the amino-acid recodings.
+See the [principal component analysis of recoding schemes](https://github.com/kfuku52/csubst/wiki/Recoding-PCA)
+for a comparison of all three predictors using phosphoglycerate kinase genes.
 IQ-TREE may omit states absent from its input alignment. CSUBST restores these
 as zero-probability columns and rejects missing columns for observed states.
 

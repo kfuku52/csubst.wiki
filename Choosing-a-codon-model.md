@@ -1,9 +1,18 @@
 # Choosing a codon model
 
-On the bundled PGK alignment, both the previous and current defaults give
-about **five convergent amino acid changes** for branches 23 and 51.
-Their estimated ω<sub>C</sub> changes from **1.93 to 12.34** because the
-two models predict very different background counts.
+A codon model describes how one three-letter codon changes into another
+along a branch of a gene tree. Given a coding-sequence alignment and a
+rooted tree, [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search) uses the fitted model
+to infer which substitutions occurred on each branch. By default, it
+also uses that model to predict how often two branches would independently
+acquire the same amino acid at the same site.
+
+The distinction matters when interpreting convergence. Two models can
+agree closely on how many changes occurred and disagree on how many
+to expect. This page compares the previous and current defaults on the
+same alignment, then uses simulated data to check the predictions.
+
+## Which model to use
 
 Starting with [CSUBST 1.18.0](https://github.com/kfuku52/csubst/blob/v1.18.0/csubst/cli.py#L1439-L1471),
 [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search)
@@ -16,9 +25,9 @@ model explicitly, for example `--iqtree_model ECMK07+F+R4`.
 
 [ECMK07](https://pubmed.ncbi.nlm.nih.gov/17400572/) describes how readily
 each pair of codons interchanges, including pairs that differ at two or
-three nucleotide positions. The balance of nonsynonymous (N) and synonymous
-(S) changes in this empirical matrix may differ from that of the gene you
-are studying.
+three nucleotide positions. Nonsynonymous (N) changes alter the encoded amino
+acid. Synonymous (S) changes preserve it. The balance of N and S changes
+in this empirical matrix may differ from that of the gene you are studying.
 
 The `_GY0K` suffix keeps ECMK07's pattern of exchangeabilities and adds **one
 multiplier for all nonsynonymous codon pairs**. IQ-TREE estimates it from
@@ -32,17 +41,26 @@ four fitted FreeRate categories (`+R4`). IQ-TREE re-estimates branch
 lengths, category rates and weights for each fit. See the
 [IQ-TREE codon models](https://iqtree.github.io/doc/Substitution-Models#codon-models).
 
-## Reading the PGK result
+## Comparing two fits on the same gene tree
 
-For `any2spe`, the two branches change to the same amino acid (N) or
-undergo synonymous changes to the same codon (S) at a site. Their ancestral
-states may differ. CSUBST infers the observed counts from
-[branch endpoint probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors),
-so fractional counts are normal. With the default
-`--expectation_method codon_model`, the fitted model also predicts the
-expected counts. Changing the model can therefore change all four counts.
-To keep the IQ-TREE fit fixed and vary how CSUBST predicts the background,
-see [Choosing an expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model).
+The [phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+contains 33 vertebrate gene sequences aligned across 417 codons.
+Its foreground file identifies two branches of interest on the rooted
+gene tree. Branch 23 leads to one opossum gene copy. Branch 51 leads
+to the common ancestor of eight placental mammal sequences. We fit
+each model to the same alignment and tree topology, then compare the
+same branch pair.
+
+The `any2spe` columns count substitutions that reach the same destination
+at the same site on both branches. For N the destination is an amino acid.
+For S it is a codon. The starting states can differ. Observed counts
+(OC) sum [posterior support for substitutions](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors)
+over sites, so they can be fractional. Expected counts (EC) describe the
+background predicted by the model.
+
+Dividing each observed count by its expectation gives dNC and dSC.
+Their ratio, ω<sub>C</sub>, measures the excess of amino acid convergence
+relative to synonymous convergence.
 
 | Measure for branches 23 and 51 | `ECMK07+F+R4` | `ECMK07_GY0K+F+R4` |
 | --- | ---: | ---: |
@@ -54,9 +72,10 @@ see [Choosing an expectation model](https://github.com/kfuku52/csubst/wiki/Choos
 | `dSCany2spe` = OCS / ECS | 2.5759 | 1.1547 |
 | **`omegaCany2spe` = dNC / dSC** | **1.9257** | **12.3370** |
 
-Here the hybrid predicts fewer matching N changes, so dNC rises. It also
-predicts more matching S changes, so dSC falls. Both effects raise
-ω<sub>C</sub>. The direction and size of the change depend on the alignment
+Both fits give about **five convergent amino acid changes**. Adding GY0K
+reduces the expected N count from 1.02 to 0.36, so dNC rises. It also
+raises the expected S count from 4.22 to 10.28, so dSC falls. Together
+these changes raise **ω<sub>C</sub> from 1.93 to 12.34**. The direction and size of the change depend on the alignment
 and branch pair. A larger ratio alone does not establish stronger evidence
 for adaptive convergence.
 
@@ -69,14 +88,20 @@ describes convergence on this particular pair of branches.
 
 ## Why the default changed
 
-Simulations let us check whether the fitted model recovers the expected
-counts when the underlying process is known. In six simulations on the
-PEPC tree with variable site rates and no directional bias, the generating
-process predicts a pooled ω<sub>C</sub> of **1**. The table compares the
-same 50,262 branch-pair observations across the six replicates. Each
-expected-count column is divided by its known background value, so **1**
-means agreement. We summed each count before computing the pooled ratio.
-All four models used the same tree topology and four FreeRate categories.
+The background expectation is unknown for real sequences. Simulating
+sequences under a known substitution process lets us measure how far
+each fitted model's predictions deviate from that reference.
+
+In this comparison, six simulated alignments used the gene tree from
+the plant phosphoenolpyruvate carboxylase (PEPC) dataset. Sites evolved
+at different rates, with no directional bias toward particular amino
+acids on the focal branches. Under this process the expected pooled
+ω<sub>C</sub> is **1**.
+
+All four fits used the same topology and four rate categories. We summed
+each count over the same 50,262 branch-pair observations across the six
+replicates before computing ratios. In the first two numeric columns,
+a value of 1 means that the predicted count matches the known background.
 
 | Fitted model | ECN / reference | ECS / reference | Pooled ω<sub>C</sub> |
 | --- | ---: | ---: | ---: |
@@ -127,6 +152,10 @@ settings and expectation method the same. Match rows by branch IDs.
 Check the four counts and `ocs_status_any2spe` before interpreting the
 ratio, especially when observed synonymous counts are small.
 See [Interpreting search output](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze).
+
+The comparison above uses `--expectation_method codon_model` throughout.
+To keep the IQ-TREE fit fixed and change how CSUBST predicts background
+counts, see [Choosing an expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model).
 
 ## Reusing a fit
 

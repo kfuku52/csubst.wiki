@@ -1,26 +1,54 @@
 # Statistical significance of molecular convergence
 
-The PGK foreground pair has OCN = 5.062 and ω<sub>C</sub> = 12.337.
-It passes the default search thresholds. Yet in **164 of 999** matched
-clade draws, the foreground median was at least this large. Deciding
-which result to report starts with the question you asked before
-examining the data.
+Suppose two lineages independently evolved the same trait. You can use
+[`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search) to ask whether their proteins
+also acquired the same amino acids at the same sites. To assess how
+surprising that pattern is, you need to specify which branches you
+chose and what you would expect to see by chance.
+
+A **foreground** is the set of branches you want to study, for example
+the branches where the trait arose. A foreground chosen before looking
+at the sequences poses a different statistical question from a pair
+chosen because it ranked first in a search of the entire tree.
+
+## What the search thresholds mean
+
+K is the number of branches in a comparison. For a pair (K = 2),
+`OCNany2spe` estimates how many sites show convergence to the same
+amino acid. It sums support across sites, so it can be fractional.
+The ratio
+[ω<sub>C</sub>](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values) compares that
+count with its expectation, using synonymous convergence as a reference.
+By default, CSUBST uses OCN ≥ 2 and ω<sub>C</sub> ≥ 5 to decide which
+combinations to extend to larger sets of branches.
+
+These thresholds describe the size of an effect. A **P value** measures
+how often a specified null model produces a statistic at least as extreme
+as the one observed. The appropriate null depends on the question.
 
 | Question | Where to look |
 | --- | --- |
-| Which branch combinations merit inspection? | The observed counts and [effect sizes](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values) in `csubst_cb_2.tsv` for pairs. The default expansion thresholds are `OCNany2spe` ≥ 2 and `omegaCany2spe` ≥ 5. |
-| Is the median unusually high for my predefined foreground at a given number of branches K? | `--fg_clade_permutation` with the default search strategy. |
+| Which branch combinations merit inspection? | Compare observed and expected counts alongside ω<sub>C</sub> in `csubst_cb_2.tsv` for pairs. |
+| Is the median ω<sub>C</sub> unusually high for a predefined foreground at a given K? | `--fg_clade_permutation` with the default search strategy. |
 | Is an individual pair's ratio unusual under a fitted count model? | Experimental urn count tests with `--calc_omegaC_pvalue yes`. |
 | How unusual is the highest qualifying K found across my search? | The [site-indexed maximum-K test](https://github.com/kfuku52/csubst/blob/master/docs/HIGHER_ORDER_SEARCH.md) reports `p_max_k` for one trait and cutoff configuration. |
 | Which particular substitutions are enriched in foreground clades? | [`csubst scan`](https://github.com/kfuku52/csubst/wiki/csubst-scan) evaluates recurrent states at individual sites. |
 
-## Example 1. Test a predefined foreground
+## Example 1. Compare a predefined foreground with other clades
 
-[Define the foreground](https://github.com/kfuku52/csubst/wiki/Foreground-specification) independently of the
-molecular results. With the default expansion strategy, CSUBST draws
-foreground clades that preserve the number of stems in each clade-size
-bin. At each K, it compares the observed median `omegaCany2spe` to
-medians from valid draws. The molecular fit stays fixed.
+The [phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+contains a rooted gene tree and 33 vertebrate sequences aligned over
+417 codons. Its [foreground file](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
+selects the branch leading to one opossum gene copy (23) and the
+branch leading to the common ancestor of eight placental mammal
+sequences (51). Here the question is whether these branches show
+unusually high convergence compared with other branches on this tree.
+
+For each permutation, CSUBST selects a new foreground, matching the
+number of branches entering clades in each clade-size range. It keeps
+the molecular fit fixed and calculates the median ω<sub>C</sub> among
+eligible foreground combinations at each K. With only two foreground
+branches, the observed median at K = 2 is simply the value for that pair.
 
 Start in an empty directory with IQ-TREE on your path. Both examples
 used CSUBST 1.19.10 and IQ-TREE 3.1.4.
@@ -33,12 +61,14 @@ csubst search --alignment_file alignment.fa.gz --rooted_tree_file tree.nwk \
   --float_digit 12 --fg_clade_permutation 999 --outdir clade
 ```
 
-The PGK foreground contains one eligible pair (23, 51), so the K = 2
-median is that pair's ratio. The median of the 999 null medians was
-0.662. The upper-tail fraction was **164/999 = 0.164**. Check the
-reported numerator and denominator in `clade/csubst.log` and the
+Branches 23 and 51 have **OCN = 5.062 and ω<sub>C</sub> = 12.337**.
+They pass both search thresholds. The median of the simulated foreground
+medians was 0.662, but 164 of 999 draws reached or exceeded 12.337.
+The resulting upper-tail fraction, **164/999 = 0.164**, exceeds 0.05.
+Under this test, the foreground median is not significant at the 5% level.
+
+Check the numerator and denominator in `clade/csubst.log` and the
 `median_omegaCany2spe_fg` column of `clade/csubst_cb_stats.tsv`.
-A large median alone can be misleading when the null has a long upper tail.
 
 This fraction applies to the clade-size matching scheme at K = 2.
 Adding `--fg_trait_tree` selects a different
@@ -47,10 +77,17 @@ with its own sampling assumptions and plus-one correction.
 
 ## Example 2. Test a pair under a count model
 
-Run this in the same directory to reuse the IQ-TREE fit. This example
-changes the [expectation model](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model)
-to `urn --asrv each` because count P values require a compatible urn
-configuration. The ordinary codon-model estimate has no such count test.
+Here the branches stay fixed. The test simulates convergence counts
+for this pair under a fitted background, then compares the observed
+ratio with the simulated ratios. CSUBST supports this test with a
+compatible [urn expectation](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model).
+In this example, `--asrv each` fixes how much change led to each
+destination on each branch and estimates where those changes might
+coincide.
+
+Run the command in the same directory to reuse the IQ-TREE fit. The
+switch from the codon model to the urn changes the expected counts
+and thus the value of ω<sub>C</sub> being tested.
 
 ```bash
 csubst search --alignment_file alignment.fa.gz --rooted_tree_file tree.nwk \
@@ -62,7 +99,9 @@ csubst search --alignment_file alignment.fa.gz --rooted_tree_file tree.nwk \
   --outdir test
 ```
 
-Read the row for branches 23 and 51 in `test/csubst_cb_2.tsv`.
+Read the row for branches 23 and 51 in `test/csubst_cb_2.tsv`. The
+table includes both a P value for the pair and a Q value adjusted for
+the multiple pairs tested together.
 
 | Column | Value | Meaning |
 | --- | ---: | --- |
@@ -95,7 +134,7 @@ columns = ["omegaCany2spe", "pomegaCany2spe", "qomegaCany2spe"]
 print(pairs.set_index(["branch_id_1", "branch_id_2"]).loc[(23, 51), columns])
 ```
 
-## Account for how many results you searched
+## How selecting a pair affects the result
 
 In a [historical null simulation](https://github.com/kfuku52/csubst/blob/29a528e31bacceda8e39605212f33f09aa283e8a/reports/issue46_pipeline_20260910/README.md),
 each of 200 independent alignments had eight tips, 400 codons and no
@@ -109,11 +148,14 @@ imposed convergence. Each search evaluated 52 branch pairs.
 
 These are the long-tree `hypergeom_pp005` runs with CSUBST 1.15.2,
 marginal ancestral probabilities, `--asrv each` and `--min_sub_pp 0.05`.
-No triplets were generated. The results illustrate how selection changes
-the question. They leave the error rate for today's joint estimator and
-the power to detect true convergence open.
+No triplets were generated. The jump from 1% to 13% illustrates the
+consequences of selecting a pair after examining many results. These
+simulations did not evaluate the current joint estimator or the power
+to detect true convergence.
 
-Report the trait definition, K, cutoffs, expectation and null model,
-number of valid draws and set of tests adjusted together. Separate Q
-values at each K leave searches across genes, traits, arities and
-alternative thresholds to be accounted for in the study design.
+CSUBST applies the multiple-testing adjustment separately for each
+statistic and each K. When reporting results, describe the foreground,
+the cutoffs, the expectation model, the null distribution, the number
+of valid draws and which tests were adjusted together. If you also
+searched across genes, traits, values of K or cutoffs, explain how
+you accounted for those additional comparisons.

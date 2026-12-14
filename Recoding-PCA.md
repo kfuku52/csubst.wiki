@@ -1,11 +1,21 @@
 # PCA of recoding schemes and 3Di predictors
 
-Figure version **1.0.0**, generated with CSUBST **1.15.0**.
+Amino acid recoding groups residues into fewer states. Two different
+amino acids can then count as the same destination in a convergence
+analysis. A [3Di predictor](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
+instead assigns a structural state to each position using its protein
+sequence context.
 
-This comparison adds **ProstT5-CNN** and **ESM3Di-35M** to the original
-ProstT5 predictor, alongside the amino-acid recoding schemes. All three 3Di
-predictors use the same bundled PGK dataset: **33 sequences and 417 aligned
-codon positions**.
+The figure uses **principal component analysis (PCA)** to compare how
+often different methods group the same pairs of amino acids. Each
+point represents one method. Nearby points have similar patterns in
+the two dimensions shown. The plot describes similarity between methods,
+so distance from the center says little about predictive accuracy.
+
+The three 3Di predictors, ProstT5, ProstT5-CNN and ESM3Di-35M, used
+the same [phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+of 33 vertebrate sequences and 417 aligned codons. The figure is
+version **1.0.0**, generated with CSUBST **1.15.0**.
 
 ![PCA of recoding schemes on PGK, with full view and enlarged views of the main group and three 3Di predictors](https://raw.githubusercontent.com/wiki/kfuku52/csubst/assets/recoding-pca-pgk/recoding-pca-pgk.png)
 

@@ -1,16 +1,19 @@
 # csubst search
 
-CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
-See that guide for changes from the marginal estimator and compatibility options.
+`csubst search` estimates how often
+independent branches of a gene tree acquired the same amino acid at
+the same site. Start with a rooted tree and an alignment of coding
+sequences. Supply a [foreground file](https://github.com/kfuku52/csubst/wiki/Foreground-specification)
+to label lineages of particular interest.
 
-`csubst search` is the main CSUBST command. It estimates substitution histories
-on a rooted tree and calculates convergence statistics for branch
-combinations.
+By default, the search writes one row per evaluated branch pair in
+`csubst_search/csubst_cb_2.tsv`. Read `OCNany2spe` for the estimated
+number of convergent amino acid changes and `omegaCany2spe` for the
+convergence ratio relative to synonymous changes.
 
-`csubst analyze` remains available as a legacy alias, but the wiki uses
-`csubst search`.
-
-For worked PGK examples, see [alignment filtering](https://github.com/kfuku52/csubst/wiki/Effects-of-alignment-filtering),
+The [typical workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow) analyzes vertebrate
+phosphoglycerate kinase (PGK) genes. The same dataset illustrates
+[alignment filtering](https://github.com/kfuku52/csubst/wiki/Effects-of-alignment-filtering),
 [expectation models](https://github.com/kfuku52/csubst/wiki/Choosing-an-expectation-model),
 [extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
 and [statistical significance](https://github.com/kfuku52/csubst/wiki/Statistical-significance-of-molecular-convergence).
@@ -23,6 +26,11 @@ csubst search \
   --rooted_tree_file tree.nwk \
   --foreground foreground.txt
 ```
+
+The command assumes the [input files](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
+are in the current directory. Since version 1.16.0, the default
+estimator uses [joint endpoint probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors).
+Older workflows may use the alias `csubst analyze`.
 
 ## When to use it
 
@@ -92,7 +100,7 @@ For new IQ-TREE fits, the default `ECMK07_GY0K+F+R4` estimates one
 nonsynonymous rate multiplier on ECMK07's empirical exchangeabilities. Use
 `--iqtree_model ECMK07+F+R4` to fit with fixed ECMK07 exchangeabilities or
 reuse a compatible inferred fit made with that model, including the bundled
-PGK and PEPC fits. See [Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
+PGK and plant phosphoenolpyruvate carboxylase (PEPC) fits. See [Choosing a codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model)
 for a worked comparison of observed counts, expected counts and ωC.
 
 When reusing an IQ-TREE fit, keep its matching `.ckp.gz` and the verbose

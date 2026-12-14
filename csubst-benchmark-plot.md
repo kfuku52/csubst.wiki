@@ -1,8 +1,12 @@
 # csubst benchmark-plot
 
-`csubst benchmark-plot` collects existing `csubst benchmark` summaries,
-compares parameter-wise performance, and writes an overview figure. It does not
-rerun `csubst search`.
+After running [`csubst benchmark`](https://github.com/kfuku52/csubst/wiki/csubst-benchmark), use
+`csubst benchmark-plot` to compare results across settings. It reads
+saved summaries and produces a figure and tables, so you can explore
+different metrics without repeating the searches.
+
+Run the example from a directory containing one or more benchmark
+output folders. The dot in `--benchmark_dir .` selects that directory.
 
 ## Minimal command
 

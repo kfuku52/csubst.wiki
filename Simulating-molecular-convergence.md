@@ -1,14 +1,15 @@
 # Simulating molecular convergence
 
-`csubst simulate` evolves codon sequences on the rooted tree in
-`--rooted_tree_file`, with convergent pressure applied to taxa specified by
-`--foreground`.
+A simulation lets you check whether your analysis recovers convergence
+when you know which branches evolved under a shared preference for
+particular amino acids. [`csubst simulate`](https://github.com/kfuku52/csubst/wiki/csubst-simulate)
+generates coding sequences along a rooted tree and records the
+ancestral states that produced them. You can then compare those states
+with ones inferred from the simulated tip sequences.
 
-The simulation backend is bundled with CSUBST; no separate pyvolve installation
-is required.
-
-For a command overview, see:
-[csubst simulate](https://github.com/kfuku52/csubst/wiki/csubst-simulate)
+The examples use `--foreground` to choose the lineages under convergent
+pressure. CSUBST includes the simulation software, so a separate
+Pyvolve installation is unnecessary.
 
 ## Current defaults
 
@@ -23,6 +24,11 @@ If you prefer historical file names such as `simulate.fa`, set
 `--output_prefix simulate` explicitly.
 
 ## Example run with explicit file names
+
+Start in an empty directory. This example uses the rooted tree and
+[foreground lineages of the phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset).
+The new alignment has 500 codons. The simulation applies convergent
+pressure at 20% of the sites on the selected branches.
 
 ```bash
 # Obtain a dataset
@@ -126,7 +132,10 @@ Useful columns to compare include:
 
 ## Example benchmark figure
 
-The figure below shows a PEPC truth-vs-estimated-ASR benchmark in log10 space:
+This separate benchmark uses the plant phosphoenolpyruvate carboxylase
+(PEPC) tree. Each plot compares ω<sub>C</sub> calculated from the
+known simulated ancestors with ω<sub>C</sub> calculated from inferred
+ancestors. Both axes use a base-10 logarithmic scale.
 
 ![PEPC omegaC truth-vs-estimated scatterplots (log10)](https://raw.githubusercontent.com/kfuku52/csubst/master/reports/issue93_truth_asr_vs_estimated_asr/pepc/omegaC_truth_vs_estimated_scatter_log10_panel_3x2_ocn_ge1_color.png)
 

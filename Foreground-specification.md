@@ -1,12 +1,28 @@
 ## Specifying foreground lineages
 
-Using the `--foreground` option with `--fg_format 1` (default setting), you can specify focal lineages, whose branch combinations are identified in the CSUBST output files. You can also start the pairwise and higher-order search from foreground-targeted branch combinations with `--exhaustive_until 1` (see [here](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)). The input file of `--foreground` should be a tsv containing 2 columns without a header:
+The **foreground** consists of the branches you want to compare.
+For example, if a trait evolved independently in two groups of species,
+you might choose the branches leading to those groups. Supply the names
+of the sampled sequences in each group. CSUBST uses their positions
+in the rooted gene tree to identify the branches.
+
+By default, `csubst search` labels foreground combinations in its
+output. To start the search with foreground combinations only, see
+[the higher-order search guide](https://github.com/kfuku52/csubst/wiki/Analysis-of-higher-order-convergence)
+for `--exhaustive_until 1`.
+
+## One trait
+
+Use `--foreground foreground.txt` with the default `--fg_format 1`.
+The file has two tab-separated columns and no header. These three
+rows specify three lineages by matching sequence names.
+
 ```
 1	Homo_sapiens_.*
 2	Mus_musculus_.*
 3	Danio_rerio_.*
 ```
-The first column specifies the unique identifier of lineages.
+The first column assigns a lineage ID. Repeat an ID to group multiple sequences.
 
 The second column is a [regex](https://docs.python.org/3/howto/regex.html)-compatible
 leaf-label specification. For example, `Homo_sapiens_.*` matches leaves with
@@ -35,15 +51,17 @@ makes grouped support at most one. This uses the same foreground file.
 set. If disconnected foreground clades share one lineage ID and you want to
 compare them, use `--fg_exclude_wg no` or assign distinct lineage IDs.
 
-Other options can be combined to accurately specify complex foreground combinations as below.
+The diagram shows how the branch selection changes when you combine these options.
 
 ![foreground](https://user-images.githubusercontent.com/19270515/86127416-1e2e1a80-bae0-11ea-9a1f-31c19c81e948.png)
 
 ## Specifying foreground lineages for multiple traits
 
-To analyze multiple traits in a single CSUBST run, use `--fg_format 2`. This format allows `--foreground` to accept a TSV file with a header line indicating foreground lineages for multiple traits. In this context, lineage ID `0` denotes a background lineage. Example files for `--fg_format 1` (named `foreground.txt`) and `--fg_format 2` (named `foreground.tsv`) can be found with `csubst dataset --name PEPC`.
-
-The table below shows an example of specifying lineages for different traits:
+Use `--fg_format 2` for a table with one column per trait. A zero
+marks background sequences for that trait. The [plant phosphoenolpyruvate
+carboxylase (PEPC) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset) includes both
+`foreground.txt` (format 1) and `foreground.tsv` (format 2). In the
+table below a sequence can belong to several foregrounds.
 
 Trait names remain unchanged in tables and plot labels. Unsafe filename
 characters are percent-encoded in per-trait output filenames: `C4/CAM` becomes

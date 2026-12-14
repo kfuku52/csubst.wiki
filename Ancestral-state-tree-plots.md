@@ -1,10 +1,13 @@
 # Inspect outputs and ancestral state tree plots
 
-This page keeps the historical URL, but the current workflow is based on
-`csubst inspect`, not `csubst search`.
+A tree of inferred ancestral states helps you trace a substitution at
+one alignment position. If several tips share an amino acid, inspect
+the nodes above them to see whether the change may have occurred once
+in a common ancestor or independently on separate branches.
 
-For a command overview, see:
-[csubst inspect](https://github.com/kfuku52/csubst/wiki/csubst-inspect)
+Use [`csubst inspect`](https://github.com/kfuku52/csubst/wiki/csubst-inspect) to label branches, check
+the alignment and plot codons or amino acids at selected positions.
+The plots show estimates based on the alignment and fitted model.
 
 ## What `csubst inspect` writes
 
@@ -68,6 +71,10 @@ trait names are supplied, placeholder trait names may be omitted from the final
 file name.
 
 ## Example run
+
+In an empty directory, copy the [phosphoglycerate kinase (PGK) example](https://github.com/kfuku52/csubst/wiki/csubst-dataset).
+The alignment has 417 codons. The command requests amino acid plots for
+all sites and a codon plot for the last site.
 
 ```bash
 # Prepare bundled test data

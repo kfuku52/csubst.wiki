@@ -1,10 +1,16 @@
 # Joint endpoint posterior probabilities
 
-CSUBST 1.16.0 makes **joint endpoint posterior probabilities (joint PP)** the
-default for search/analyze, sites, inspect, benchmark and scan. This changes
-the estimator of substitution support, so counts, candidate rankings and
-downstream statistics can differ from earlier runs. It is a scientific-method
-change as well as an implementation change.
+To infer a substitution on a branch, CSUBST needs to know which codon
+was present at each end of that branch. At internal nodes, several
+codons may be plausible. A **joint endpoint posterior probability**
+(joint PP) measures the support for one particular parent and child
+codon pair given the alignment, tree and fitted substitution model.
+
+This uncertainty is why an observed count in [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search)
+can be fractional. Since CSUBST 1.16.0, `search` (also called `analyze`),
+`sites`, `inspect`, `benchmark` and `scan` use joint PP by default.
+The example below shows how the previous method can give a different
+count even on a branch of length zero.
 
 ## What joint PP means
 

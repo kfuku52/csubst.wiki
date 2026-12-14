@@ -1,15 +1,30 @@
 # CSUBST Wiki
 
-This Wiki describes the current CSUBST source. Historical examples retain
-their stated datasets and settings.
-See [installation](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
+CSUBST analyzes **molecular convergence**. Given a codon alignment and
+a rooted gene tree, it identifies branches that independently acquired
+the same amino acid at the same site. You can compare the amount of
+convergence with a model prediction, inspect the sites involved and
+map them onto a protein structure.
+
+## Where to start
+
+- **New to CSUBST?** Follow the [typical workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow)
+  to analyze phosphoglycerate kinase (PGK) genes from vertebrates.
+  The [example datasets](https://github.com/kfuku52/csubst/wiki/csubst-dataset) include the sequences,
+  tree and file defining the branches of interest.
+- **Analyzing your own gene?** [Prepare the alignment and rooted tree](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs)
+  and [define the foreground](https://github.com/kfuku52/csubst/wiki/Foreground-specification) if you have
+  particular lineages in mind.
+- **Reading a result?** Start with the [branch combination table](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-analyze)
+  and check [which sites contribute to the estimate](https://github.com/kfuku52/csubst/wiki/Interpreting-output-files-of-csubst-site).
+
+This Wiki follows the current source. Historical examples identify
+the settings used at the time. See the [installation guide](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
 for differences between GitHub releases and Bioconda builds.
 
 ## Setting up
 
 [Installation and test run](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run)
-
-[Typical workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow)
 
 [Dependency](https://github.com/kfuku52/csubst/wiki/Dependency)
 

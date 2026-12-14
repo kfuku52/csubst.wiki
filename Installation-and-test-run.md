@@ -1,5 +1,11 @@
 # Installation and test run
 
+A basic convergence analysis uses CSUBST to compare branches of a
+gene tree and IQ-TREE to fit a model of sequence evolution. The
+[example at the end of this page](https://github.com/kfuku52/csubst/wiki/Installation-and-test-run#test-run-bundled-pgk-dataset)
+includes a small alignment, a rooted tree and a saved model fit so
+you can check the installation before preparing your own data.
+
 ## Recommended installation (conda)
 
 Bioconda is convenient because it also installs IQ-TREE, but its published
@@ -117,9 +123,14 @@ the wiki uses the current command names `search` and `sites`.
 
 ## Test run (bundled PGK dataset)
 
-CSUBST ships with example datasets. Start in an empty working directory. The following commands should finish in a
-few minutes and write the main search outputs into `csubst_search/`.
-The example selects `ECMK07+F+R4` to reuse the bundled IQ-TREE fit.
+The [phosphoglycerate kinase (PGK) example](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+contains 33 vertebrate sequences aligned over 417 codons. The search
+compares pairs of branches to find sites where both independently
+acquired the same amino acid. The supplied foreground file marks
+one pair of particular interest.
+
+Start in an empty working directory. The example selects `ECMK07+F+R4`
+to reuse the saved IQ-TREE fit and writes results into `csubst_search/`.
 
 ```bash
 # Generate a test dataset

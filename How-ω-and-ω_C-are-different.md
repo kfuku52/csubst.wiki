@@ -1,11 +1,30 @@
-CSUBST estimates ***ω<sub>C</sub>***, the rate of protein convergence. ***ω<sub>C</sub>*** was a derivative of ***ω***, the rate of protein evolution, but they measure totally different aspects of molecular evolution. 
+# How ω and ω<sub>C</sub> differ
 
-Among the first to introduce the framework of non-synonymous per synonymous substitution rate (***ω***, *K<sub>A</sub>/K<sub>S</sub>*, or *dN/dS*) were [Miyata & Yasunaga (1980)](https://doi.org/10.1007/BF01732067) and [Perler et al. (1980)](https://doi.org/10.1016/0092-8674(80)90641-8). In a phylogenetic tree, ***ω***  can be measured per branch. Although there are some options for the unit of analysis (per branch, per site, per branch-site...), we developed ***ω<sub>C</sub>*** based on the per-branch ***ω*** framework.
+Two branches can accumulate amino acid changes at similar rates while
+changing at entirely different sites. Conversely, a few substitutions
+on each branch can include several changes to the same amino acids at
+the same sites. These are different properties of sequence evolution.
 
-One important difference is that ***ω*** yields a single value for a single branch, whereas ***ω<sub>C</sub>*** yields a single value for a combination of multiple branches. And ***ω<sub>C</sub>*** measures how much the proteins of separate lineages have evolved "in similar directions" rather than how much they have evolved "at similar rates".
+| Statistic | Unit in a branch analysis | What it measures |
+| --- | --- | --- |
+| ω (dN/dS or K<sub>A</sub>/K<sub>S</sub>) | One branch | The rate of nonsynonymous substitution relative to synonymous substitution |
+| ω<sub>C</sub> (dNC/dSC) | Two or more independent branches | The excess of convergent amino acid changes relative to synonymous convergence, after accounting for their expected counts |
+
+For example, if two branches both acquire serine at the same site,
+that site contributes to amino acid convergence. Changes on the same
+two branches at different sites can contribute to each branch's dN
+without contributing to convergence between them.
+
+The use of synonymous substitutions as a reference for protein evolution
+goes back to [Miyata & Yasunaga (1980)](https://doi.org/10.1007/BF01732067)
+and [Perler et al. (1980)](https://doi.org/10.1016/0092-8674(80)90641-8).
+CSUBST applies a related comparison to substitutions shared by branches.
+See [a worked calculation of ω<sub>C</sub>](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values).
 
 <img width="490" alt="image" src="https://user-images.githubusercontent.com/19270515/228562958-0aa8f900-84fa-4c3c-bb87-3eca5159a15c.png">
 
-In [Fukushima & Pollock (2023)](https://doi.org/10.1038/s41559-022-01932-7), we examined the impact of ***ω*** on the ***ω<sub>C</sub>*** estimation by simulation. The fact that ***ω*** had almost no effect on ***ω<sub>C</sub>*** in the range of 0.1 to 5 indicates that they are distinct indicators.
+In simulations reported by [Fukushima & Pollock (2023)](https://doi.org/10.1038/s41559-022-01932-7),
+varying ω from 0.1 to 5 had little effect on the estimated ω<sub>C</sub>
+under the conditions tested.
 
 <img width="602" alt="image" src="https://user-images.githubusercontent.com/19270515/228564625-6e4179b4-6ba3-457c-891f-74685d73c5e1.png">

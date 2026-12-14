@@ -1,18 +1,24 @@
 # `csubst sites` modes
 
-This page keeps the historical file name, but the current command is
-`csubst sites` (`csubst site` remains a legacy alias).
-
-For a command overview, see:
-[csubst sites](https://github.com/kfuku52/csubst/wiki/csubst-sites)
+[`csubst sites`](https://github.com/kfuku52/csubst/wiki/csubst-sites) can summarize the sites shared by
+a pair of branches, trace changes along a path through a tree or
+compare sites across sets of branches. Choose a mode according to
+the relationship between the branches you want to examine.
 
 ## Supported modes
 
-- `intersection` (default)
-- `lineage`
-- `set,SUBTYPE,EXPR`
+| Mode | Example question |
+| --- | --- |
+| `intersection` (default) | At which sites did both selected branches change? |
+| `lineage` | Where did changes occur along the path from an ancestor to a descendant? |
+| `set,SUBTYPE,EXPR` | Which sites changed on one branch but not on another? |
 
 ## Preparation (PGK example)
+
+Start in an empty directory. The [phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+includes a rooted gene tree with 33 vertebrate sequences. The search
+assigns the branch IDs used below. The foreground branches lead to an opossum gene copy (23) and a clade
+of eight placental mammal sequences (51). For other trees, look up the IDs in `csubst_b.tsv`.
 
 ```bash
 # Prepare bundled test data and run search once

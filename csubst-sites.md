@@ -1,16 +1,17 @@
 # csubst sites
 
-CSUBST 1.16.0 uses [Joint endpoint posterior probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors) by default.
-See that guide for changes from the marginal estimator and compatibility options.
-
-`csubst sites` summarizes site-wise substitution and convergence patterns for
-selected branches or branch sets. It is usually run after `csubst search`, once
-you have chosen branch IDs or branch combinations to inspect.
-
-`csubst site` remains available as a legacy alias, but the wiki uses
-`csubst sites`.
+Once you have identified a branch pair with [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search),
+use `csubst sites` to see which alignment positions contributed to its
+convergence estimate. The output shows the inferred substitutions at
+each site and their support on the selected branches.
 
 ## Minimal command
+
+This example uses the [phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset).
+The supplied foreground pair comprises the branch leading to one
+opossum gene copy (23) and the branch entering a clade of eight
+placental mammal sequences (51). Use the IDs from your own
+`csubst_b.tsv` when working with a different tree.
 
 ```bash
 csubst sites \
@@ -18,6 +19,9 @@ csubst sites \
   --rooted_tree_file tree.nwk \
   --branch_id 23,51
 ```
+
+The command uses [joint endpoint probabilities](https://github.com/kfuku52/csubst/wiki/Joint-endpoint-posteriors)
+by default since version 1.16.0. Its legacy alias is `csubst site`.
 
 ## When to use it
 
@@ -63,9 +67,10 @@ mapping use the tip AA alignment translated directly from this original codon
 alignment. Internal removal of tip-invariant sites therefore does not shorten
 the structure-search query or change its alignment coordinates.
 
-Run the following PEPC example in a separate empty directory. The bundled
-PEPC dataset includes a suitable full-length alignment. Its ordinary
-`alignment.fa.gz` is trimmed, so use `untrimmed_cds.fa.gz` for VESM:
+For this example, switch to the plant phosphoenolpyruvate carboxylase
+(PEPC) dataset in a separate empty directory. Its `alignment.fa.gz` is
+trimmed. Use `untrimmed_cds.fa.gz` for the full-length alignment
+required by VESM.
 
 ```bash
 csubst dataset --name PEPC

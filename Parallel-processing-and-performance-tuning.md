@@ -1,7 +1,14 @@
 # Parallel processing and performance tuning
 
-This page explains the user-facing performance controls in current CSUBST
-releases and how to benchmark `csubst search` reproducibly.
+Start with a representative alignment and record the runtime and peak
+memory of one `csubst search` run. To see whether additional workers
+help, repeat the same analysis with a different `--threads` value.
+Keep the set of branches, statistics and output tables fixed so the
+runs perform comparable work.
+
+CSUBST can distribute work across processes. Each process can also
+use multiple threads for numerical operations. These two settings
+share the same CPU resources.
 
 ## Current performance controls
 

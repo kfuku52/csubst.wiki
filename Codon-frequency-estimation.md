@@ -1,8 +1,13 @@
 ## Overview
 
-CSUBST uses codon equilibrium frequencies to reconstruct the fitted
-substitution process. The source of these frequencies depends on the
-IQ-TREE model and the files saved with the fit.
+A codon model assigns each codon an equilibrium frequency, its expected
+proportion over a long period of evolution under the model. These
+frequencies affect which changes the model predicts. To reproduce a
+search, CSUBST needs the frequencies used in the original IQ-TREE fit.
+
+The files to keep depend on the [codon model](https://github.com/kfuku52/csubst/wiki/Choosing-a-codon-model).
+In particular, two models with `+F` in their names can differ in how
+CSUBST recovers their fitted frequencies.
 
 ## The default search model
 

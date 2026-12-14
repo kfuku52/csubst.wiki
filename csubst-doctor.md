@@ -1,8 +1,13 @@
 # csubst doctor
 
-`csubst doctor` checks input files, inferred IQ-TREE paths, foreground settings,
-and optional 3Di-related settings before running heavier workflows. Use it
-whenever you are setting up a new dataset or changing input paths.
+Before running a convergence search, check that the names in your
+codon alignment match the tips of your rooted tree. `csubst doctor`
+checks the [input files](https://github.com/kfuku52/csubst/wiki/Preparing-CSUBST-inputs), the foreground
+labels and the IQ-TREE paths CSUBST will use.
+
+The example assumes you have the files from
+[`csubst dataset`](https://github.com/kfuku52/csubst/wiki/csubst-dataset) in the current directory.
+Substitute your own paths when checking a new analysis.
 
 ## Minimal command
 

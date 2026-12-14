@@ -1,10 +1,16 @@
 # csubst simulate
 
-`csubst simulate` generates a codon alignment under a user-defined convergent
-evolution scenario on the input tree. It can also export a true ancestral-state
-reconstruction bundle that can be supplied to `csubst search` for validation.
+Use `csubst simulate` to generate coding sequences under a known
+evolutionary scenario. Provide a rooted tree and identify the branches
+that should experience a shared preference for particular amino acids.
+You can save the simulated ancestral sequences alongside the tip
+alignment and [test how well a search recovers the changes](https://github.com/kfuku52/csubst/wiki/Simulating-molecular-convergence).
 
 ## Minimal command
+
+The following example simulates 500 codons. At 20% of the sites, the
+foreground branches share a randomly chosen target amino acid for
+that site.
 
 ```bash
 csubst simulate \

@@ -1,14 +1,15 @@
 # Interpreting output files of `csubst search`
 
-This page keeps the historical `...csubst-analyze` URL for compatibility, but
-the current primary command is `csubst search` (`csubst analyze` remains a
-legacy alias).
+After [`csubst search`](https://github.com/kfuku52/csubst/wiki/csubst-search), start with
+`csubst_search/csubst_cb_2.tsv`. Each row represents a pair of
+branches from the rooted gene tree. Use `branch_id_1` and
+`branch_id_2` to look up the branches in `csubst_b.tsv`.
 
-By default, `csubst search` writes into `csubst_search/` with
-`--output_prefix csubst`; an underscore separates the prefix from the output kind.
-The most important file for many users is `csubst_cb_K.tsv`, where
-`omegaCany2spe` and `OCNany2spe` correspond to the main convergence statistics
-discussed in [Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
+Two columns summarize convergence to the same amino acid at the
+same site. `OCNany2spe` estimates how many such changes the pair
+shares. `omegaCany2spe` compares their observed and expected counts
+relative to synonymous convergence. These are the main statistics in
+[Fukushima and Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7).
 
 When ranking rows, [inspect extreme ωC values](https://github.com/kfuku52/csubst/wiki/Interpreting-extreme-omegaC-values)
 alongside the four count columns. For `pomegaCany2spe`, `qomegaCany2spe` and
@@ -22,8 +23,9 @@ for estimator definitions and observation eligibility, including `NA` values
 and `S_eligible_count` / `N_eligible_count`. Do not interpret an unavailable
 observation as an observed zero.
 
-For a command overview, see:
-[csubst search](https://github.com/kfuku52/csubst/wiki/csubst-search)
+For K branches, the corresponding file is `csubst_cb_K.tsv`. The
+examples use the default output directory `csubst_search/` and prefix
+`csubst`. Older workflows may call the same command `csubst analyze`.
 
 ## Current output layout
 
@@ -84,7 +86,8 @@ With named traits, foreground/marginal columns carry the trait suffix, such as
 `is_fg_C4`. The same suffix convention applies to trait-specific columns in
 the branch-combination and summary tables.
 
-The figure below is generated from the bundled PGK dataset:
+The figure shows branch-level counts for the 33-sequence
+[phosphoglycerate kinase (PGK) dataset](https://github.com/kfuku52/csubst/wiki/csubst-dataset).
 
 ![PGK branch-wise substitutions from csubst_b.tsv](analyze-output-example-pgk-b-scatter.png)
 

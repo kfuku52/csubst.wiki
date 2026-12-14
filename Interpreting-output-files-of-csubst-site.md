@@ -1,12 +1,15 @@
 # Interpreting output files of `csubst sites`
 
-This page keeps the historical `...csubst-site` URL for compatibility, but the
-current primary command is `csubst sites` (`csubst site` remains a legacy
-alias).
+After [`csubst sites`](https://github.com/kfuku52/csubst/wiki/csubst-sites), open `csubst.pdf` to see
+how support for substitutions varies along the alignment. Use
+`csubst.tsv` to read the values for individual sites. Each selection
+of branches has its own results directory.
 
-With the CLI defaults `--outdir csubst_sites --output_prefix csubst`,
-`csubst sites` writes branch-set-specific results into per-job directories such
-as:
+The [phosphoglycerate kinase (PGK) example](https://github.com/kfuku52/csubst/wiki/csubst-dataset)
+compares branch 23, leading to one opossum gene copy, with branch
+51, leading to a clade of eight placental mammal sequences. Look
+for the first directory below for that pair. The other two illustrate
+how [site modes](https://github.com/kfuku52/csubst/wiki/csubst-site-modes) affect directory names.
 
 - `csubst_sites/csubst.branch_id23,51`
 - `csubst_sites/csubst.lineage.branch_id63,2`
@@ -17,10 +20,10 @@ File names below are relative to that job directory and use the default
 stems. The run log is outside these job directories, at `csubst_sites/csubst.log`
 by default.
 
-For a command overview, see:
-[csubst sites](https://github.com/kfuku52/csubst/wiki/csubst-sites)
-
 ## Basic run
+
+Use the files from the [PGK workflow](https://github.com/kfuku52/csubst/wiki/Typical-workflow).
+The legacy command name `csubst site` still works.
 
 ```bash
 # Example (after csubst search)

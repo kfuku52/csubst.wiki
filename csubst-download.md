@@ -1,9 +1,14 @@
 # csubst download
 
-`csubst download` prepares model resources used by optional CSUBST workflows.
-Downloading once lets later jobs reuse local files. VESM files are always
-SHA-256 verified; ProstT5 availability is checked by loading the local model
-and tokenizer. These are different validation contracts.
+Use `csubst download` to prepare models for two optional analyses.
+[VESM-35M](https://github.com/kfuku52/csubst/wiki/csubst-sites#vesm-35m-variant-effect-scoring) scores
+the effects of amino acid substitutions. [3Di predictors](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors)
+convert protein sequences into structural states. You can skip this
+step for a standard codon-based convergence search.
+
+Download the resources once and reuse them in later jobs. CSUBST
+checks the SHA-256 hashes of VESM files and checks that the local
+ProstT5 model and tokenizer can be loaded.
 
 ## Available resources
 

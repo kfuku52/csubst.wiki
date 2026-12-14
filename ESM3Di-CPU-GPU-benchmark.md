@@ -1,13 +1,20 @@
 # ESM3Di CPU/GPU benchmark
 
-Report version **1.0.1** (release-status clarification; measurements unchanged).
-Measured on audrey1 on **2026-09-10 (JST)**, Slurm job **25616**.
+[ESM3Di-35M](https://github.com/kfuku52/csubst/wiki/Structural-alphabet-predictors) predicts a structural
+state for each position of a protein sequence. This benchmark times
+that prediction step for a batch of two proteins, human phosphoglycerate
+kinase (PGK) and maize phosphoenolpyruvate carboxylase (PEPC), with
+1,378 residues in total.
 
-For the two proteins below (1378 residues total), median ESM3Di-35M inference
-time was **0.901931 seconds on CPU** and
-**0.015422 seconds on CUDA**: a **58.48× CPU/GPU
-elapsed-time ratio**. Predictions were identical across CPU and CUDA and across
-all measured repetitions.
+Median time per batch was **0.901931 seconds on CPU** and
+**0.015422 seconds on a CUDA GPU**. The CPU run took **58.48 times**
+as long on this hardware. Predictions were identical across devices
+and repetitions. The timing applies to these two sequences and covers
+only the prediction step of a CSUBST analysis.
+
+Report version **1.0.1** clarifies the release status and retains the
+original measurements from audrey1 on **2026-09-10 (JST)**, Slurm job
+**25616**.
 
 At measurement time, this used an **unreleased CSUBST development worktree**, based on commit
 [`286ac2b`](https://github.com/kfuku52/csubst/commit/286ac2b7edcf83ca63e2ae8c1a0eba0d8ab37c24),
