@@ -70,12 +70,25 @@ Run `csubst doctor` first when working with a new dataset.
 - `--asrv auto`: for supported Wallenius urn analyses, `empirical_all` learns site weights
   and destination rates from all eligible branches and fixes each branch's observed
   nonsynonymous and synonymous totals separately.
-- `--urn_n_site_rates n|ns` can be set explicitly only for the `empirical_all`
-  and `empirical` urn modes. Since CSUBST 1.19.16, these modes learn the N
-  site profile from N changes alone by default (`--urn_n_site_rates n`).
-  Use `--urn_n_site_rates ns` to reproduce the previous N+S profile. Both
-  settings use combined N+S exposure to estimate amino acid route rates
-  and treat S changes the same way.
+- `--urn_estimator` applies only to `empirical_all`. Since CSUBST 1.19.17,
+  omitting both `--urn_estimator` and `--urn_n_site_rates` selects
+  `--urn_estimator independent`. With shared endpoint posteriors and masks,
+  it fits site weights, branch effort and parent-to-destination rates
+  separately for nonsynonymous (N) and synonymous (S) changes. Each fit
+  uses its own changes and selects shrinkage toward uniform site weights
+  by leave-one-branch-out validation. Rates use a 0.5-count destination
+  prior for changes between amino acids (N) or within synonymous codon
+  families (S).
+  Explicit `--urn_estimator independent` conflicts with either value of
+  `--urn_n_site_rates`.
+- `--urn_n_site_rates n|ns` applies only to `empirical_all` and `empirical`.
+  With `empirical_all`, `--urn_estimator pooled` or `--urn_n_site_rates n`
+  selects the 1.19.16 default, with pooled N+S exposure for amino acid
+  route rates and N-only site weights for nonsynonymous changes.
+  `--urn_n_site_rates ns` also pools N+S for those weights (1.19.15 default).
+- `--asrv empirical` holds out both branches of each pair when fitting.
+  It accepts `--urn_n_site_rates n` (default) or `--urn_n_site_rates ns`
+  but does not accept `--urn_estimator`.
 - `--urn_n_regions 1-100,201-300` optionally fixes each branch's N total in
   each prespecified interval and in the remaining sites with the experimental
   `empirical_all` urn. Use 1-based inclusive codon positions from the original alignment.
