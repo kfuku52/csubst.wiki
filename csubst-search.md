@@ -70,6 +70,12 @@ Run `csubst doctor` first when working with a new dataset.
 - `--asrv auto`: for supported Wallenius urn analyses, `empirical_all` learns site weights
   and destination rates from all eligible branches and fixes each branch's observed
   nonsynonymous and synonymous totals separately.
+- `--urn_n_site_rates n|ns` can be set explicitly only for the `empirical_all`
+  and `empirical` urn modes. Since CSUBST 1.19.16, these modes learn the N
+  site profile from N changes alone by default (`--urn_n_site_rates n`).
+  Use `--urn_n_site_rates ns` to reproduce the previous N+S profile. Both
+  settings use combined N+S exposure to estimate amino acid route rates
+  and treat S changes the same way.
 - `--urn_n_regions 1-100,201-300` optionally fixes each branch's N total in
   each prespecified interval and in the remaining sites with the experimental
   `empirical_all` urn. Use 1-based inclusive codon positions from the original alignment.
